@@ -25,6 +25,18 @@
     plausible.init()
   </script>
   <script defer src="/static/track.js?v=1"></script>
+  <style>
+    .ed-lead { max-width: 980px; margin: 0 auto 20px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 40px; padding: 28px; border-radius: 28px; background: #0E0B12; color: #F5F2F8; text-decoration: none; box-shadow: inset 0 0 0 2px transparent; transition: box-shadow .2s; }
+    .ed-lead:hover { box-shadow: inset 0 0 0 2px #FFC145; }
+    .ed-lead img.shot { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; display: block; }
+    .ed-lead .who { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .ed-lead .who img { width: 52px; height: 52px; border-radius: 12px; }
+    .ed-lead .who span { font-size: 13px; color: #FFC145; }
+    .ed-lead h2, .ed-lead h3 { font-size: 40px; line-height: 1.05; letter-spacing: -.02em; margin: 0 0 10px; color: #F5F2F8; }
+    .ed-lead p { color: #A9B2BB; margin: 0; }
+    .ed-lead .go { display: inline-block; margin-top: 20px; padding: 10px 20px; border-radius: 980px; background: #FFC145; color: #201300; font-weight: 600; font-size: 15px; }
+    @media (max-width: 734px) { .ed-lead { grid-template-columns: 1fr; gap: 22px; padding: 18px 18px 26px; border-radius: 22px; text-align: center; } .ed-lead .who { justify-content: center; } .ed-lead h2, .ed-lead h3 { font-size: 32px; } }
+  </style>
 </head>
 <body>
 
@@ -59,6 +71,15 @@
 </section>
 
 <section class="sec" id="apps-pick" aria-label="Choose an app">
+  <a class="ed-lead" href="/edit-desk/" data-rise>
+    <img class="shot" src="/static/edit-desk/desk-night-edit.webp" alt="Edit Desk on an iPad: drives and stacks of prints for each show on a walnut desk" width="1600" height="1200">
+    <div>
+      <div class="who"><img src="/static/edit-desk/icon.png" alt="" width="52" height="52"><span>For iPhone and iPad, coming to the App Store</span></div>
+      <h2>Edit Desk</h2>
+      <p>From drive to done. Trim a recorded talk, fix its sound, see what it flags and put the finished video back on the drive.</p>
+      <span class="go">See Edit Desk</span>
+    </div>
+  </a>
   <div class="app-picks">
     <a class="app-pick" href="#show-builder" aria-expanded="false" aria-controls="panel-show-builder" data-app="show-builder" data-rise>
       <img src="/static/apps/show-builder.webp?v=2" alt="Show Builder, with a page of ATEM keys laid out on a Stream Deck" width="2000" height="1146">
@@ -94,15 +115,6 @@
         <h2>Downstage Find</h2>
         <p>Finds the Downstage devices on your network and opens their apps.</p>
         <span class="more"><span class="pick-open">See details</span><span class="pick-close">Close</span></span>
-      </div>
-    </a>
-    <a class="app-pick" href="/edit-desk/" data-rise>
-      <img src="/static/edit-desk/desk-night-edit.webp" alt="Edit Desk on an iPad: drives and stacks of prints for each show on a walnut desk" width="1600" height="1200" style="aspect-ratio:4/3">
-      <div>
-        <p class="later">iPhone and iPad app, coming to the App Store</p>
-        <h2>Edit Desk</h2>
-        <p>Trim a recorded talk, fix its sound and put it back on the drive.</p>
-        <span class="more">See Edit Desk</span>
       </div>
     </a>
   </div>
