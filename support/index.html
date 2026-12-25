@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Downstage Support</title>
-  <meta name="description" content="Setup, how to use it and answers for each of our Mac apps.">
+  <meta name="description" content="Setup, how to use it and answers for Edit Desk and each of our Mac apps.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
@@ -20,6 +20,18 @@
     plausible.init()
   </script>
   <script defer src="/static/track.js?v=1"></script>
+  <style>
+    .ed-lead { max-width: 980px; margin: 0 auto 20px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 40px; padding: 28px; border-radius: 28px; background: #0E0B12; color: #F5F2F8; text-decoration: none; box-shadow: inset 0 0 0 2px transparent; transition: box-shadow .2s; }
+    .ed-lead:hover { box-shadow: inset 0 0 0 2px #FFC145; }
+    .ed-lead img.shot { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; display: block; }
+    .ed-lead .who { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .ed-lead .who img { width: 52px; height: 52px; border-radius: 12px; }
+    .ed-lead .who span { font-size: 13px; color: #FFC145; }
+    .ed-lead h2, .ed-lead h3 { font-size: 40px; line-height: 1.05; letter-spacing: -.02em; margin: 0 0 10px; color: #F5F2F8; }
+    .ed-lead p { color: #A9B2BB; margin: 0; }
+    .ed-lead .go { display: inline-block; margin-top: 20px; padding: 10px 20px; border-radius: 980px; background: #FFC145; color: #201300; font-weight: 600; font-size: 15px; }
+    @media (max-width: 734px) { .ed-lead { grid-template-columns: 1fr; gap: 22px; padding: 18px 18px 26px; border-radius: 22px; text-align: center; } .ed-lead .who { justify-content: center; } .ed-lead h2, .ed-lead h3 { font-size: 32px; } }
+  </style>
 </head>
 <body>
 
@@ -51,19 +63,28 @@
 <section class="sec support-hero" aria-labelledby="sup-h">
   <div class="head" data-rise>
     <h1 id="sup-h">Downstage Support</h1>
-    <p>Help for our Mac apps.</p>
+    <p>Help for our apps.</p>
   </div>
   <div class="pills" data-rise style="--i:1">
-    <a class="pill" href="#apps">Mac apps</a>
+    <a class="pill" href="#apps">Apps</a>
     <a class="pill ghost" href="#contact">Contact us</a>
   </div>
 </section>
 
 <section class="sec light" id="apps" aria-labelledby="apps-h">
   <div class="head" data-rise>
-    <h2 id="apps-h">Mac apps.</h2>
+    <h2 id="apps-h">Apps.</h2>
     <p>Setup steps, how to use each app, and answers.</p>
   </div>
+  <a class="ed-lead" href="/support/apps/edit-desk/" data-rise>
+    <img class="shot" src="/static/edit-desk/desk-night-edit.webp" alt="Edit Desk on an iPad: drives and stacks of prints for each show on a walnut desk" width="1600" height="1200">
+    <div>
+      <div class="who"><img src="/static/edit-desk/icon.png" alt="" width="52" height="52"><span>For iPhone and iPad</span></div>
+      <h3>Edit Desk</h3>
+      <p>Getting started, how to trim and export a talk, and answers to common questions.</p>
+      <span class="go">Open Edit Desk help</span>
+    </div>
+  </a>
   <div class="tuts" data-rise>
       <!-- app-support cards -->
       <a class="tut ready" href="/support/apps/show-builder/">
