@@ -18,7 +18,7 @@
   <link rel="preload" href="/static/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/static/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/static/site.css?v=59">
-  <link rel="stylesheet" href="/static/edit-desk.css?v=2">
+  <link rel="stylesheet" href="/static/edit-desk.css?v=3">
   <!-- Privacy-friendly analytics by Plausible -->
   <script async src="https://plausible.io/js/pa-8Agy4m7WfwwPipnyAifq0.js"></script>
   <script>
@@ -145,6 +145,17 @@
         <li>Opening Keynote trimmed.srt <span>Captions</span></li>
         <li>Opening Keynote trimmed.txt <span>Transcript</span></li>
       </ul>
+    </article>
+    <article class="app-feat wide" id="suggested" data-rise>
+      <h3>Suggested start and end times</h3>
+      <p>Edit Desk picks a start and an end for you. Then it reads the transcript and listens for clapping, and suggests other places the talk may really begin or finish, each with the words said there. Tap one to move the trim.</p>
+      <div class="sugline" aria-hidden="true"><b style="left:9%;right:12%"></b><i class="s" style="left:9%"><em>Start?</em></i><i class="s" style="left:34%"><em>Start?</em></i><i class="e" style="left:88%"><em>Clapping</em></i></div>
+      <ul class="sugs">
+        <li><span class="q">&ldquo;Alright, good morning everyone, let's get started.&rdquo;</span><span class="at">0:10</span><span class="do s">Start here</span></li>
+        <li><span class="q">&ldquo;Please join me in welcoming our keynote speaker.&rdquo;</span><span class="at">2:46</span><span class="do s">Start here</span></li>
+        <li><span class="q">&ldquo;Thank you all so much for coming.&rdquo; Then clapping.</span><span class="at">41:18</span><span class="do e">End here</span></li>
+      </ul>
+      <p class="fine">Suggestions come from the transcript, so they need on-device transcription, and they know English phrases. Up to four starts and three ends. An end you pick stops a few seconds into the clapping.</p>
     </article>
     <article class="app-feat wide" id="flags" data-rise>
       <h3>It flags issues in your recordings</h3>
