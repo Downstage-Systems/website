@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Apps - Downstage</title>
-  <meta name="description" content="Mac apps from Downstage Systems: Show Builder, SuperSource Builder, Virtual Deck and Downstage Find.">
+  <meta name="description" content="Apps from Downstage Systems: Show Builder, SuperSource Builder, Virtual Deck and Downstage Find for Mac, and Edit Desk for iPhone and iPad.">
   <meta property="og:title" content="Free Mac apps from Downstage">
   <meta property="og:description" content="Show Builder, SuperSource Builder and Virtual Deck, for Bitfocus Companion and ATEM users.">
   <meta property="og:image" content="https://downstage.systems/static/video/tutorials/virtual-deck-poster.jpg?v=2">
@@ -40,6 +40,7 @@
     </a>
     <nav id="site-nav" aria-label="Sections">
       <a href="/apps/" aria-current="page">Apps</a>
+      <a href="/edit-desk/">Edit Desk</a>
       <a href="/one/">Downstage One</a>
       <a href="/#lights">Cue lights</a>
       <a href="/shop/">Shop</a>
@@ -93,6 +94,15 @@
         <h2>Downstage Find</h2>
         <p>Finds the Downstage devices on your network and opens their apps.</p>
         <span class="more"><span class="pick-open">See details</span><span class="pick-close">Close</span></span>
+      </div>
+    </a>
+    <a class="app-pick" href="/edit-desk/" data-rise>
+      <img src="/static/edit-desk/desk-night-edit.webp" alt="Edit Desk on an iPad: drives and stacks of prints for each show on a walnut desk" width="1600" height="1200" style="aspect-ratio:4/3">
+      <div>
+        <p class="later">iPhone and iPad app, coming to the App Store</p>
+        <h2>Edit Desk</h2>
+        <p>Trim a recorded talk, fix its sound and put it back on the drive.</p>
+        <span class="more">See Edit Desk</span>
       </div>
     </a>
   </div>
@@ -326,7 +336,7 @@
     <div class="foot-links">
       <div><strong>Downstage One</strong><a href="/one/">Downstage One</a><a href="/demo/">Try the One's interface</a></div>
       <div><strong>Cue lights</strong><a href="/shop/#compare">Cue Mini</a><a href="/shop/#compare">Cue 360</a><a href="/shop/#compare">Hex talent light</a><a href="/shop/">Shop</a></div>
-      <div><strong>Apps</strong><a href="/apps/#show-builder">Show Builder</a><a href="/apps/#supersource-builder">SuperSource Builder</a><a href="/apps/#virtual-deck">Virtual Deck</a><a href="/apps/#downstage-find">Downstage Find</a></div>
+      <div><strong>Apps</strong><a href="/apps/#show-builder">Show Builder</a><a href="/apps/#supersource-builder">SuperSource Builder</a><a href="/apps/#virtual-deck">Virtual Deck</a><a href="/apps/#downstage-find">Downstage Find</a><a href="/edit-desk/">Edit Desk</a></div>
       <div><strong>Open source</strong><a href="https://github.com/Downstage-Systems/downstage-os" rel="noopener">Downstage OS</a><a href="https://www.getontime.no" rel="noopener">Ontime</a><a href="https://bitfocus.io/companion" rel="noopener">Companion</a></div>
       <div><strong>Talk to us</strong><a href="/support/">Support</a><a href="/warranty/">Warranty</a><a href="/privacy/">Privacy</a><a href="mailto:hello@downstage.systems">hello@downstage.systems</a></div>
     </div>
@@ -382,7 +392,7 @@
 
   // The app picker: one app's details open below it, and #name links open that app.
   (function () {
-    const picks = Array.from(document.querySelectorAll('.app-pick'));
+    const picks = Array.from(document.querySelectorAll('.app-pick[data-app]'));
     const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
     function show(id, scroll) {
       picks.forEach(a => {
