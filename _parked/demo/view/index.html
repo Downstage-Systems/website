@@ -1,0 +1,3169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo — Downstage View — Setup</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Downstage View">
+  <style>
+    
+    @font-face {
+      font-family: 'Rajdhani'; font-weight: 600; font-style: normal; font-display: swap;
+      src: url('/static/fonts/rajdhani-600.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Rajdhani'; font-weight: 700; font-style: normal; font-display: swap;
+      src: url('/static/fonts/rajdhani-700.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Share Tech Mono'; font-weight: 400; font-style: normal; font-display: swap;
+      src: url('/static/fonts/share-tech-mono-400.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Inter'; font-weight: 400; font-style: normal; font-display: swap;
+      src: url('/static/fonts/inter-400.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Inter'; font-weight: 600; font-style: normal; font-display: swap;
+      src: url('/static/fonts/inter-600.woff2') format('woff2');
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    
+    :root {
+      --bg:        #0B0D10;   
+      --surface:   #14181D;   
+      --surface2:  #1a2027;
+      --border:    #1d232a;
+      --border2:   #242B33;   
+      --accent:    #2FD97B;   
+      --accent-lo: rgba(47,217,123,0.12);
+      --text:      #E8ECEF;   
+      --muted:     #9AA4AD;   
+      --muted2:    #4a545e;
+      --green:     #2FD97B;
+      --green-bg:  rgba(47,217,123,0.08);
+      --green-bd:  rgba(47,217,123,0.2);
+      --red:       #E5484D;   
+      --red-bg:    rgba(229,72,77,0.08);
+      --red-bd:    rgba(229,72,77,0.2);
+      --blue:      #F5A524;   
+      --blue-bg:   rgba(245,165,36,0.08);
+      --blue-bd:   rgba(245,165,36,0.2);
+      --amber:     #F5A524;
+      --amber-bg:  rgba(245,165,36,0.08);
+      --amber-bd:  rgba(245,165,36,0.2);
+      --violet:    #8E6FE6;   
+      --violet-bg: rgba(142,111,230,0.08);
+      --violet-bd: rgba(142,111,230,0.28);
+      --font-display: 'Rajdhani', 'Segoe UI', sans-serif;
+      --font-mono:    'Share Tech Mono', 'SF Mono', Menlo, monospace;
+      --font-body:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    body {
+      overscroll-behavior-y: contain;
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex; align-items: flex-start; justify-content: center;
+      padding: 12px 16px 24px;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.3; pointer-events: none;
+    }
+
+    .wrap { width: 100%; max-width: 880px; position: relative; z-index: 1; }
+
+    
+    .logo-row { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+    .logo-icon { width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .logo-icon svg { width: 46px; height: 46px; }
+    .logo-text h1 {
+      font-family: var(--font-display);
+      font-size: 22px; font-weight: 700; color: var(--text);
+      text-transform: none; letter-spacing: 0; line-height: 1;
+    }
+    .logo-text h1 .product { color: var(--accent); }
+    .logo-text p {
+      font-family: var(--font-mono);
+      font-size: 13px; color: var(--muted); margin-top: 4px;
+      text-transform: none; letter-spacing: 0;
+    }
+    .logo-left { display:flex; align-items:center; gap:14px; min-width:0; }
+    .head-center { display:flex; flex-direction:column; align-items:center; gap:4px; }
+    @media (max-width: 900px) {
+      .head-center { flex:1; min-width:0; align-items:flex-end; justify-content:center; }
+    }
+    @media (min-width: 901px) {
+      .logo-row { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; }
+      .addr-right { justify-self:end; }
+    }
+    .head-center .addr-box { align-items:center; }
+    .header-clock {
+      font-family: var(--font-mono); font-size: 15px; color: var(--muted);
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .header-clock:empty { display: none; }
+    
+    .addr-right { margin-left:auto; flex-shrink:0; }
+    .status-strip { display:flex; background:var(--surface2);
+      border:1px solid var(--border); border-radius: 4px; overflow:hidden;
+      margin:0 0 16px; }
+    .status-strip .status-bar { flex:1 1 auto; justify-content:center; gap:8px;
+      white-space:nowrap;
+      margin:0; padding:8px 10px; border:none; border-right:1px solid var(--border);
+      border-radius: 0; background:none; cursor:pointer;
+      font:600 13px var(--font-display); letter-spacing: 0;
+      text-transform: none; color:var(--muted); }
+    .status-strip .status-bar:last-child { border-right:none; }
+    .status-strip .status-bar:hover { filter:brightness(1.3); }
+    .status-strip .status-dot { width:7px; height:7px; }
+    .status-strip .status-bar.connected { background:none; color:var(--muted); }
+    .status-strip .status-bar.connected .status-dot { background:var(--accent); opacity:0.75; }
+    .status-strip .status-bar.checking { background:none; color:var(--muted2); }
+    .status-strip .status-bar.idle { background:none; color:var(--muted2); }
+    .status-strip .status-bar.disconnected { background:rgba(229,72,77,0.10); color:#f2555a; }
+    .status-strip .status-bar.disconnected .status-dot { box-shadow: none; }
+    .status-strip .status-bar.warn { background:var(--amber-bg); color:var(--amber); }
+    @media (max-width: 620px) {
+      .status-strip { flex-wrap:wrap; }
+      .status-strip .status-bar { flex-basis:50%; border-bottom:1px solid var(--border); }
+    }
+    .addr-box {
+      display: flex; flex-direction: column; gap: 5px; align-items: flex-end;
+      position: relative;
+    }
+    .addr-box .addr-main { font-family: var(--font-mono); font-size: 14px; color: var(--text);
+      cursor: pointer; }
+    .addr-box .addr-main:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .addr-copy-ic { width: 13px; height: 13px; fill: var(--muted2); vertical-align: -1px; margin-left: 2px; }
+    .addr-main:hover .addr-copy-ic { fill: var(--accent); }
+    .addr-box .addr-sub { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+
+
+    
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+    
+    .card { transition: background-color 0.35s; }
+    body:not(.show-mode)[data-page="ontime"]  .card { background: #121915; }
+    body:not(.show-mode)[data-page="network"] .card { background: #121822; }
+    body:not(.show-mode)[data-page="system"]  .card { background: #1a1613; }
+    .card-body { padding: 28px; }
+
+    
+    .status-bar {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px; border-radius: 4px;
+      font-family: var(--font-mono); font-size: 13px; font-weight: 500;
+      text-transform: none; letter-spacing: 0; margin-bottom: 0;
+      transition: all 0.25s ease; border: 1px solid transparent;
+    }
+    .status-bar.connected    { background: var(--green-bg); border-color: var(--green-bd); color: var(--green); }
+    .status-bar.disconnected { background: var(--red-bg);   border-color: var(--red-bd);   color: var(--red); }
+    .status-bar.checking     { background: var(--blue-bg);  border-color: var(--blue-bd);  color: var(--blue); }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+    .status-bar.connected .status-dot { animation: pulse 2s infinite; }
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(47,217,123,0.6); }
+      70%  { box-shadow: 0 0 0 6px rgba(47,217,123,0); }
+      100% { box-shadow: 0 0 0 0 rgba(47,217,123,0); }
+    }
+
+    
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 13px; font-weight: 700; color: var(--amber);
+      text-transform: none; letter-spacing: 0; margin-bottom: 8px;
+    }
+
+    
+    .field { margin-bottom: 22px; }
+    .ip-row { display: flex; gap: 8px; }
+    .ip-input-wrap { position: relative; flex: 1; }
+    .ip-input-wrap input { width: 100%; padding-right: 36px; }
+    .ip-history-btn {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; padding: 4px; cursor: pointer;
+      color: var(--muted2); display: flex; align-items: center;
+      transition: color 0.15s;
+    }
+    .ip-history-btn:hover { color: var(--muted); }
+    .ip-history-btn svg { width: 14px; height: 14px; fill: currentColor; }
+    .ip-history-dropdown {
+      position: absolute; top: calc(100% + 4px); left: 0; right: 0;
+      background: var(--surface2); border: 1px solid var(--border2);
+      border-radius: 4px; overflow: hidden; z-index: 100;
+      display: none; box-shadow: none;
+    }
+    .ip-history-dropdown.open { display: block; }
+    .ip-history-item {
+      padding: 10px 14px; cursor: pointer; font-size: 13px; font-family: monospace;
+      color: var(--text); display: flex; align-items: center; gap: 10px;
+      transition: background 0.1s;
+    }
+    .ip-history-item svg { width: 12px; height: 12px; fill: var(--muted); flex-shrink: 0; }
+    .ip-history-item:hover { background: var(--border2); }
+    .ip-history-item + .ip-history-item { border-top: 1px solid var(--border); }
+    input {
+      width: 100%; padding: 11px 14px;
+      background: var(--surface2); border: 1px solid var(--border2);
+      border-radius: 4px; color: var(--text); font-size: 15px; font-family: inherit;
+      outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-lo); }
+    input::placeholder { color: var(--muted2); }
+
+    
+    .source-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 22px; }
+    .source-group-label {
+      grid-column: 1 / -1;
+      font-size: 13px; font-weight: 700; color: var(--muted);
+      text-transform: none; letter-spacing: 0;
+      margin-top: 4px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .source-group-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    .source-chip {
+      display: flex; align-items: center; gap: 8px;
+      padding: 9px 12px;
+      background: var(--surface2); border: 1px solid var(--border2);
+      border-radius: 4px; cursor: pointer; transition: all 0.15s; user-select: none;
+    }
+    .source-chip:hover { border-color: var(--muted2); background: var(--surface2); }
+    .source-chip.selected     { background: var(--accent-lo); border-color: var(--accent); }
+    .source-chip.selected-off { background: rgba(255,95,114,0.06); border-color: var(--red-bd); }
+    
+    .source-chip { flex-wrap: wrap; }
+    .chip-opt {
+      width: 100%; margin-top: 9px; padding-top: 9px;
+      border-top: 1px solid rgba(47,217,123,0.25); cursor: default;
+    }
+    .source-chip.chip-wide { grid-column: span 2; }
+    .chip-opt-label { font-size: 12.5px; color: var(--text); line-height: 1.3;
+      text-align: left; flex: 1; min-width: 0; }
+    
+    .chip-opt { display: none; grid-template-columns: repeat(auto-fit, minmax(196px, 1fr));
+      gap: 7px; }
+    .source-chip.selected .chip-opt { display: grid; }
+    .chip-opt-item { display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 8px 11px; background: var(--surface); border: 1px solid var(--border2);
+      border-radius: 4px; min-width: 0; }
+    
+
+    .chip-opt input[type="color"] {
+      width: 46px; height: 24px; padding: 0; border: 1px solid var(--border2);
+      border-radius: 4px; background: none; cursor: pointer;
+    }
+    .chip-opt input[type="color"]::-webkit-color-swatch-wrapper { padding: 1px; }
+    .chip-opt input[type="color"]::-webkit-color-swatch { border: none; border-radius: 3px; }
+    @media (max-width: 620px) {
+      .chip-opt .toggle { width: 46px; height: 26px; border-radius: 4px; }
+      .chip-opt .toggle::after { top: 3px; left: 3px; width: 20px; height: 20px; }
+      .chip-opt .toggle.on::after { left: 23px; }
+      .chip-opt input[type="color"] { width: 58px; height: 32px; border-radius: 4px; }
+    }
+
+
+    .source-chip-icon {
+      width: 26px; height: 26px; border-radius: 4px;
+      background: var(--border2);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .source-chip.selected .source-chip-icon     { background: rgba(47,217,123,0.22); }
+    .source-chip.selected-off .source-chip-icon { background: rgba(255,95,114,0.15); }
+    .source-chip-icon svg { width: 13px; height: 13px; fill: var(--muted); }
+    .source-chip.selected .source-chip-icon svg     { fill: var(--accent); }
+    .source-chip.selected-off .source-chip-icon svg { fill: var(--red); }
+    .source-chip-label { font-size: 13.5px; font-weight: 500; color: var(--text); line-height: 1.2; }
+    .source-chip.selected .source-chip-label     { color: var(--accent); }
+    .source-chip.selected-off .source-chip-label { color: var(--red); }
+
+    
+    .external-url-row { grid-column: 1 / -1; margin: 2px 0 4px; }
+    .external-url-row input { font-family: var(--font-mono); font-size: 13px; }
+    .external-url-hint { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+
+    
+    .local-panel {
+      background: var(--surface2); border: 1px solid var(--border2);
+      border-radius: 4px; padding: 16px; margin-bottom: 0;
+    }
+    .local-panel-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .local-panel-title { font-size: 13px; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 8px; }
+    .local-panel-title svg { width: 14px; height: 14px; fill: var(--muted); }
+    .local-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .btn-sm {
+      padding: 8px 14px; border: 1px solid var(--border2); border-radius: 4px;
+      background: var(--surface); color: var(--muted);
+      font-family: var(--font-display); font-size: 13px; font-weight: 600;
+      letter-spacing: 0; cursor: pointer;
+      display: flex; align-items: center; gap: 6px; transition: all 0.15s;
+    }
+    .btn-sm svg { width: 13px; height: 13px; fill: currentColor; }
+    .btn-sm:hover:not(:disabled) { background: var(--border2); color: var(--text); }
+    .btn-sm:disabled { opacity: 0.35; cursor: not-allowed; }
+    .btn-sm.active { border-color: var(--accent); color: var(--accent); background: var(--accent-lo); }
+    .display-ctl-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .view-toggle { margin-bottom: 18px; }
+    
+    .show-quick { display: none; }
+    
+    body.show-mode .show-quick.qb-live-tiles {
+      display: grid; grid-template-columns: repeat(auto-fit, 100px);
+      justify-content: center; gap: 10px; margin-bottom: 18px;
+    }
+    .show-quick-label { display: none; }
+    body.show-mode .show-quick-label { display: block; text-align: center; margin-bottom: 10px; }
+    .show-quick .btn-sm {
+      flex-direction: column; justify-content: center; align-items: center;
+      aspect-ratio: 1 / 1; gap: 9px; padding: 8px 4px;
+      background: var(--surface2); border: 1px solid var(--border2); border-radius: 4px;
+      font-size: 13px; letter-spacing: 0; text-align: center;
+      white-space: normal; line-height: 1.25;
+    }
+    .show-quick .btn-sm.qb-ontime { border-color: var(--green-bd); }
+    .show-quick .btn-sm.qb-pattern { border-color: var(--amber-bd); }
+    .show-quick .btn-sm.qb-companion { border-color: var(--violet-bd); background: var(--violet-bg); }
+    .show-quick .btn-sm.qb-companion svg { fill: var(--violet); }
+    .show-quick .btn-sm:disabled { opacity: 0.35; pointer-events: none; }
+    .show-quick .btn-sm.qb-pattern svg { fill: var(--amber); }
+    .show-quick .btn-sm.qb-power { border-color: var(--red-bd); order: -1; }  
+    .show-quick .btn-sm.blackout { border-color: var(--border2); background: #000;
+      color: var(--muted); order: 98; }   
+    .show-quick .btn-sm.blackout svg { fill: var(--text); }
+    .show-quick .btn-sm.blackout.flashing { border-color: var(--red-bd); background: var(--red-bg);
+      color: var(--red); animation: resume-flash 1.1s ease-in-out infinite; }
+    .show-quick .btn-sm.blackout.flashing svg { fill: var(--red); }
+    @keyframes resume-flash { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
+    .show-quick .btn-sm.qb-power svg { fill: var(--red); }
+    body.show-mode .show-quick.qb-live {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px;
+    }
+    .show-quick .btn-sm svg { width: 26px; height: 26px; fill: var(--accent); }
+    .view-toggle .mode-btn { padding: 9px 8px; font-size: 13px; }
+    
+    #view-tab-full.active { color: var(--blue);   background: rgba(245,165,36,0.10); }
+    #view-tab-full.active svg { fill: var(--blue); }
+    #view-tab-show.active { color: var(--accent); background: var(--accent-lo); }
+    #view-tab-show.active svg { fill: var(--accent); }
+    body.show-mode .full-only { display: none !important; }
+
+    .mode-toggle {
+      display: grid; grid-template-columns: 1fr 1fr;
+      background: var(--surface2); border: 1px solid var(--border2);
+      border-radius: 4px; padding: 4px; gap: 4px;
+    }
+    .mode-btn {
+      padding: 10px 12px; border: none; border-radius: 4px;
+      background: transparent; color: var(--muted);
+      font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
+      display: flex; align-items: center; justify-content: center; gap: 7px; transition: all 0.18s;
+    }
+    .mode-btn.active { background: var(--surface); color: var(--text); box-shadow: none; }
+    .display-settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .display-setting-row { display: flex; flex-direction: column; gap: 5px; }
+    .display-setting-row label {
+      font-size: 13px; font-weight: 600; color: var(--muted); text-transform: none;
+      letter-spacing: 0;
+    }
+    .btn-sm.success:hover:not(:disabled) { border-color: var(--green-bd); color: var(--green); background: var(--green-bg); }
+
+    
+    .version-row {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .version-tag { font-family: var(--font-mono); font-size: 12px; color: var(--text); }
+    .version-badge {
+      font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 4px;
+      border: 1px solid transparent;
+    }
+    .version-badge.uptodate  { background: var(--green-bg); border-color: var(--green-bd); color: var(--green); }
+    .version-badge.available { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber); }
+    .version-badge.checking  { background: var(--blue-bg);  border-color: var(--blue-bd);  color: var(--blue); }
+    .version-row .btn-sm { margin-left: auto; }
+
+    
+    .tz-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .tz-row select {
+      flex: 1 1 100%; padding: 9px 12px;
+      background: var(--surface2); border: 1px solid var(--border2);
+      border-radius: 4px; color: var(--text); font-size: 13px; font-family: inherit;
+      outline: none; cursor: pointer; transition: border-color 0.15s;
+    }
+    .tz-row select:focus { border-color: var(--accent); }
+    .tz-current { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .tz-current span { color: var(--text); font-weight: 500; }
+
+    
+    .actions { display: flex; gap: 10px; }
+    button {
+      padding: 12px 20px; border: none; border-radius: 4px;
+      font-family: var(--font-display);
+      font-size: 15px; font-weight: 600; cursor: pointer;
+      text-transform: none; letter-spacing: 0;
+      transition: all 0.15s; white-space: nowrap;
+      display: flex; align-items: center; gap: 7px;
+    }
+    button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+    button svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
+    .btn-primary {
+      background: var(--accent);
+      color: #0B0D10; flex: 1; justify-content: center;
+      box-shadow: none;
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: none; filter: brightness(1.08); }
+    .btn-ghost { background: var(--surface2); color: var(--muted); border: 1px solid var(--border2); }
+    .btn-ghost:hover:not(:disabled) { background: var(--border2); color: var(--text); }
+
+    
+    .toast {
+      position: fixed; left: 50%; bottom: 18px;
+      transform: translateX(-50%) translateY(90px);
+      width: calc(100% - 32px); max-width: 520px;
+      padding: 12px 16px; border-radius: 4px; z-index: 95;
+      font-size: 13px; font-weight: 500;
+      display: flex; align-items: flex-start; gap: 9px;
+      border: 1px solid transparent;
+      background: var(--surface);
+      box-shadow: none;
+      opacity: 0; pointer-events: none;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .toast svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; margin-top: 1px; }
+    .toast.error, .toast.success, .toast.info, .toast.warning {
+      transform: translateX(-50%) translateY(0); opacity: 1;
+    }
+    .toast.error   { border-color: var(--red-bd);   color: var(--red); }
+    .toast.success { border-color: var(--green-bd); color: var(--green); }
+    .toast.info    { border-color: var(--blue-bd);  color: var(--blue); }
+    .toast.warning { border-color: var(--amber-bd); color: var(--amber); }
+
+    
+    .card-footer {
+      padding: 16px 28px; border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .footer-info { font-size: 13px; color: var(--muted); line-height: 1.6; flex: 1; min-width: 0; }
+    code {
+      font-family: var(--font-mono);
+      background: var(--surface2); border: 1px solid var(--border2);
+      padding: 1px 6px; border-radius: 4px; color: var(--accent); font-size: 13px;
+    }
+    .os-version { font-family: var(--font-mono); font-size: 13px; color: var(--muted2); margin-left: 8px; }
+    .os-version .upd { color: var(--amber); }
+    .oss-credit { font-size: 13px; color: var(--muted); line-height: 1.5; margin-top: 4px; }
+    .oss-credit a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+    .oss-credit a:hover { color: var(--text); }
+    #a2hs-hint { display:flex; align-items:center; gap:6px; margin:18px auto 0; max-width:460px; }
+    .a2hs-open { flex:1; display:flex; align-items:center; justify-content:center; gap:8px;
+      background:var(--surface2); border:1px dashed var(--border2); border-radius: 4px;
+      color:var(--muted); font:600 13px var(--font-body); padding:10px 12px; cursor:pointer; }
+    .a2hs-open svg { width:15px; height:15px; fill:var(--accent); flex-shrink:0; }
+    .a2hs-x { background:none; border:none; color:var(--muted2); font-size:18px;
+      padding:6px 8px; cursor:pointer; line-height:1; }
+    #a2hs-pop { position:fixed; inset:0; z-index:1000; background:rgba(0,0,0,0.6);
+      display:flex; align-items:center; justify-content:center; padding:24px; }
+    .a2hs-card { background:var(--surface); border:1px solid var(--border2); border-radius: 4px;
+      padding:20px 22px; max-width:340px; width:100%; }
+    .a2hs-title { font-family:var(--font-display); font-weight:700; font-size:16px;
+      letter-spacing: 0; text-transform: none; margin-bottom:12px; }
+    .a2hs-steps { font-size:13.5px; line-height:1.7; color:var(--text); }
+    .a2hs-steps b { color:var(--accent); }
+    .a2hs-close { margin-top:16px; width:100%; background:var(--surface2);
+      border:1px solid var(--border2); border-radius: 4px; color:var(--text);
+      font:600 13px var(--font-body); padding:9px; cursor:pointer; }
+    .brand-footer {
+      font-family: var(--font-mono);
+      font-size: 13px; color: var(--muted2);
+      text-transform: none; letter-spacing: 0;
+      text-align: center; margin-top: 18px;
+    }
+    .footer-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .footer-btn {
+      padding: 7px 13px; background: transparent; border: 1px solid var(--border2);
+      border-radius: 4px; color: var(--muted);
+      font-family: var(--font-display); font-size: 13px; font-weight: 600;
+      letter-spacing: 0; cursor: pointer; white-space: nowrap; transition: all 0.15s;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .footer-btn svg { width: 13px; height: 13px; fill: currentColor; }
+    .footer-btn:hover { background: var(--surface2); color: var(--text); border-color: var(--muted2); }
+    .footer-btn:active { transform: scale(0.97); }
+    .footer-btn.danger:hover { border-color: var(--red-bd); color: var(--red); background: var(--red-bg); }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spin { animation: spin 1s linear infinite; }
+
+    
+    .wifi-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .wifi-current { font-size: 13px; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 8px; }
+    .wifi-current svg { width: 14px; height: 14px; fill: var(--muted); }
+    .wifi-ssid { color: var(--green); }
+    .wifi-network-list { display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; }
+
+    
+    .watchdog-bar {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 16px; border-radius: 4px; margin-bottom: 14px;
+      font-size: 13px; font-weight: 500;
+      background: var(--amber-bg); border: 1px solid var(--amber-bd); color: var(--amber);
+    }
+    .toggle-row { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+    .wd-box { background: var(--surface2); border: 1px solid var(--border2);
+      border-radius: 4px; padding: 12px 14px; margin-top: 14px; }
+    .wd-box .toggle-row { margin-top: 0; }
+    .wd-sub { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);
+      transition: opacity 0.2s; }
+    .wd-sub.off { opacity: 0.4; pointer-events: none; }
+    .wdfb { padding: 6px 14px; background: var(--surface2); border: 1px solid var(--border2);
+      border-radius: 4px; color: var(--muted); font-family: var(--font-display);
+      font-size: 13px; font-weight: 600; letter-spacing: 0; cursor: pointer; }
+    .wdfb.on { border-color: var(--green-bd); color: var(--green); background: var(--green-bg); }
+    .toggle-label { font-size: 13px; color: var(--muted); flex: 1; min-width: 0; line-height: 1.4; }
+    .toggle {
+      width: 36px; height: 20px; border-radius: 4px; border: none; cursor: pointer;
+      padding: 0;   
+      background: var(--border2); position: relative; transition: background 0.2s;
+      flex-shrink: 0;
+    }
+    .toggle::after {
+      content: ''; position: absolute; top: 3px; left: 3px;
+      width: 14px; height: 14px; border-radius: 50%; background: #fff;
+      transition: left 0.2s;
+    }
+    .toggle.on { background: var(--accent); }
+    .toggle.on::after { left: 19px; }
+
+    
+    .hotspot-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);
+    }
+    .hotspot-info { display: flex; align-items: center; gap: 8px; font-size: 13px; min-width: 0; }
+    .hotspot-info svg { width: 14px; height: 14px; fill: var(--muted); flex-shrink: 0; }
+    .hotspot-ssid {
+      font-family: var(--font-mono); font-size: 13px; color: var(--text);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .hotspot-state {
+      font-family: var(--font-mono); font-size: 13px; text-transform: none; letter-spacing: 0;
+      padding: 2px 7px; border-radius: 4px; border: 1px solid var(--border2); color: var(--muted);
+    }
+    .hotspot-state.on { border-color: var(--green-bd); background: var(--green-bg); color: var(--green); }
+    .hotspot-hint { margin-top: 8px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .hotspot-hint code { font-size: 13px; }
+    .wifi-network {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 12px; border-radius: 4px; cursor: pointer;
+      background: var(--surface); border: 1px solid var(--border2);
+      transition: all 0.15s;
+    }
+    .wifi-network:hover { border-color: var(--muted2); background: var(--surface2); }
+    .wifi-network.active { border-color: var(--green-bd); background: var(--green-bg); }
+    .wifi-signal { display: flex; align-items: flex-end; gap: 2px; flex-shrink: 0; }
+    .wifi-signal span {
+      width: 3px; background: var(--muted2); border-radius: 1px; display: block;
+    }
+    .wifi-signal span:nth-child(1) { height: 4px;  }
+    .wifi-signal span:nth-child(2) { height: 7px;  }
+    .wifi-signal span:nth-child(3) { height: 10px; }
+    .wifi-signal span:nth-child(4) { height: 13px; }
+    .wifi-signal.sig-4 span                { background: var(--green); }
+    .wifi-signal.sig-3 span:nth-child(-n+3){ background: var(--green); }
+    .wifi-signal.sig-2 span:nth-child(-n+2){ background: var(--amber); }
+    .wifi-signal.sig-1 span:nth-child(1)   { background: var(--red); }
+    .wifi-name { flex: 1; font-size: 13px; font-weight: 500; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .wifi-network.active .wifi-name { color: var(--green); }
+    .wifi-lock { width: 12px; height: 12px; fill: var(--muted2); flex-shrink: 0; }
+    .wifi-empty { padding: 16px; text-align: center; color: var(--muted); font-size: 13px; }
+
+    
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.7); backdrop-filter: blur(4px);
+      z-index: 200; align-items: center; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border2);
+      border-radius: 4px; padding: 24px; width: 320px; max-width: 90vw;
+    }
+    .modal h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .modal p  { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .modal input { margin-bottom: 14px; }
+    .modal-btns { display: flex; gap: 8px; }
+
+    
+    @media (max-width: 560px) {
+      body { padding: 14px 8px; }
+      
+      .source-chip { padding: 11px 13px; }
+      .source-chip-label { font-size: 15px; }
+      .section-label { font-size: 14px; }
+      .external-url-hint, .tz-note, .tz-current { font-size: 13.5px; }
+      input[type="text"], input[type="password"], .setting-select { font-size: 16px; }
+      .iface-row .iip { font-size: 15px; }
+      .iface-row .ikind { font-size: 14px; }
+      .wifi-saved-row { font-size: 14px; }
+      .pill-row .status-bar { font-size: 12px; }
+      .toggle-row, .channel-label, .version-tag { font-size: 14px; }
+      .footer-btn { font-size: 13px; }
+
+      .card-body { padding: 18px 13px; }
+      
+      body.show-mode .show-quick.qb-live-tiles {
+        grid-template-columns: repeat(3, minmax(0, 104px));
+        justify-content: center; gap: 8px; }
+      #setup-tabs { display:grid; grid-template-columns:repeat(4, 1fr); gap:3px; padding:3px; }
+      #setup-tabs .stab { font-size:13px; padding:9px 4px; overflow:hidden; white-space:nowrap; }
+      .show-quick .btn-sm { border-radius: 4px; gap: 6px; padding: 6px 2px;
+                            font-size: 13px; letter-spacing: 0.02em; }
+      .show-quick .btn-sm svg { width: 20px; height: 20px; }
+      .addr-box { display: none; }
+      
+      .header-clock { margin-left: auto; margin-right: 0; font-size: 14px; }
+      .addr-right { flex-basis: 100%; align-items: flex-end; gap: 6px; }  
+      .logo-row { flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+      .addr-right { margin-left: 0; width: 100%; align-items: flex-start; text-align: left; }
+      .display-ctl-row { flex-wrap: wrap; }
+      .mode-btn { font-size: 13px; padding: 9px 5px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .source-grid { grid-template-columns: 1fr; }
+      .source-chip.chip-wide { grid-column: auto; }
+      .chip-opt-item { min-width: 0; flex: 1 1 100%; }
+    }
+    
+    #setup-tabs { display:flex; background:var(--surface2); border:1px solid var(--border);
+      border-radius: 4px; padding:4px; gap:4px; margin-bottom:20px; }
+    #setup-tabs .stab { flex:1; position:relative; background:none; border:none; border-radius: 4px;
+      justify-content:center; text-align:center;
+      font-family:var(--font-display); font-weight:600; font-size:14px; letter-spacing: 0;
+      text-transform: none; color:var(--muted); padding:10px 6px; cursor:pointer; }
+    #setup-tabs .stab.on { background:var(--surface); color:var(--accent);
+      box-shadow: none; }
+    .stab-upd { position:absolute; top:7px; right:9px; width:7px; height:7px; border-radius:50%;
+      background:var(--amber); display:none; }
+    .stab-upd.on { display:block; }
+    .tpane { display:none; }
+    .tpane.on { display:block; }
+    body.show-mode .tpane { display:none !important; }   
+    body.show-mode #tpane-display { display:block !important; }   
+    body.show-mode #setup-tabs { display:none; }
+    
+    .iface-panel { display:flex; flex-direction:column; gap:8px; margin-bottom:16px; }
+    
+    #iface-panel { display:grid; grid-template-columns:1fr 1fr; }
+    #iface-panel .iface-row { padding:10px 13px; }
+    #iface-panel .iface-row:only-child, #iface-panel .iface-none { grid-column:1 / -1; }
+    @media (max-width: 700px) { #iface-panel { grid-template-columns:1fr; } }
+    .iface-row { display:flex; align-items:center; gap:10px; padding:11px 14px;
+      background:var(--surface2); border:1px solid var(--border2); border-radius: 4px; }
+    .iface-row .ithumb { height:36px; width:auto; flex-shrink:0; }
+    .fleet-ts { font-size:13px; color:var(--muted); padding-left:2px; }
+    .fleet-hdr-right { display:flex; align-items:center; gap:12px; }
+    .idot.bad { background:#f2555a !important; box-shadow: none; }
+    .fu-card { background:var(--surface2); border:1px solid var(--border2);
+      border-radius: 4px; padding:12px 14px; }
+    .fu-card.ok { border-color:rgba(47,217,123,0.35); background:rgba(47,217,123,0.045); }
+    .fu-card.bad { border-color:rgba(229,72,77,0.45); background:rgba(229,72,77,0.05); }
+    .fu-head { display:flex; align-items:center; gap:11px; }
+    .fu-head .idot { width:9px; height:9px; border-radius:50%; background:var(--accent);
+      box-shadow: none; flex-shrink:0; }
+    .fu-head .ithumb { height:34px; width:auto; flex-shrink:0; }
+    .fu-id { min-width:0; }
+    .fu-name { font:700 13.5px var(--font-display); letter-spacing: 0; color:var(--text); }
+    .fu-prod { font-size:13px; color:var(--muted2); letter-spacing: 0;
+      margin-left:7px; text-transform: none; }
+    .fu-serial { font-family:var(--font-mono); font-size:13px; color:var(--muted2); margin-top:2px; }
+    .fu-btns { margin-left:auto; display:flex; gap:8px; flex-shrink:0; }
+    .fu-meta { display:grid; grid-template-columns:1.1fr 1fr 1.3fr; gap:9px;
+      margin-top:12px; }
+    .fu-meta > div { background:var(--surface); border:1px solid var(--border2);
+      border-radius: 4px; padding:9px 10px 8px; text-align:center; }
+    .fu-lbl { font:600 13px var(--font-display); color:var(--muted2);
+      text-transform: none; letter-spacing: 0; margin-bottom:3px; }
+    .fu-val { font-size:12.5px; color:var(--text); line-height:1.4; }
+    .fu-val.ok { color:var(--accent); }
+    .fu-val.bad { color:#f2555a; }
+    .fu-ip { font-family:var(--font-mono); font-size:13px; color:var(--accent); cursor:pointer; }
+    .fu-ip:hover { text-decoration:underline; text-underline-offset:3px; }
+    .fu-sub { font-size:13px; color:var(--muted); margin-top:2px; }
+    .iupdot { display:inline-block; width:6px; height:6px; border-radius:50%;
+      background:var(--amber); margin-left:6px; vertical-align:1px; }
+    .fleet-btn { margin-left:8px; background:none; border:1px solid var(--border2);
+      border-radius: 4px; color:var(--text); font:600 13px var(--font-body);
+      padding:5px 10px; cursor:pointer; }
+    .fleet-btn:hover { border-color:var(--muted2); }
+    .fleet-card { margin:0 0 6px; }
+    .if-mini { display:flex; background:var(--surface2); border:1px solid var(--border2);
+      border-radius: 4px; padding:2px; gap:2px; }
+    .if-mini button { background:none; border:none; border-radius: 4px; color:var(--muted);
+      font:600 13px var(--font-display); letter-spacing: 0; padding:4px 11px;
+      cursor:pointer; text-transform: none; }
+    .if-mini button.active { background:var(--surface); color:var(--accent); }
+    #fleet-panel .ivia { font-size:13px; color:var(--muted); }
+    #fleet-panel .ibrk { display:none; }
+    @media (max-width: 620px) {
+      .fu-meta { grid-template-columns:1fr; gap:9px; }
+      .fu-id { flex:1; min-width:0; }
+      .fu-name, .fu-serial { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      .fu-serial { font-size:13px; }
+      .status-strip .status-bar { justify-content:flex-start; }
+      .fleet-hdr-right { flex-wrap:wrap; justify-content:flex-end; }
+      .fleet-hdr-right .fleet-ts { flex-basis:100%; text-align:right; white-space:nowrap; order:2; }
+    }
+    
+    .out-card { margin:2px 0 26px; }
+    .preview-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
+    .preview-box { border-radius: 4px; overflow:hidden; background:#000;
+      border:1px solid var(--border2); aspect-ratio:16/9; position:relative; }
+    .preview-box img { width:100%; height:100%; object-fit:cover; display:block; }
+    .preview-badge { position:absolute; top:7px; left:8px; font-size:12px; font-weight:700;
+      color:#fff; background:rgba(0,0,0,0.6); backdrop-filter:blur(4px);
+      padding:2px 7px; border-radius: 4px; letter-spacing: 0; }
+    .preview-offline { position:absolute; inset:0; display:flex; align-items:center;
+      justify-content:center; color:var(--muted2); font-size:13px; font-weight:500;
+      text-align:center; padding:0 14px; }
+    .oc-nodisp { position:absolute; inset:0; display:flex; flex-direction:column;
+      align-items:center; justify-content:center; gap:8px; color:var(--muted);
+      font-size:13px; font-weight:600; letter-spacing: 0; background:#000; z-index:2; }
+    .oc-nodisp svg { width:34px; height:34px; fill:none; stroke:var(--muted2);
+      stroke-width:1.6; opacity:0.9; }
+    .oc-grid { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr;
+      gap:8px; }
+    .oc-node { background:var(--surface2); border:1px solid var(--border2);
+      border-radius: 4px; padding:6px 5px; text-align:center; transition:border-color 0.3s;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; }
+    .oc-node .n-tick { width:16px; height:16px; margin-bottom:4px; border-radius:50%;
+      background:var(--border2); color:#06130b; font:700 13px/16px var(--font-body); }
+    .oc-node.ok { border-color:rgba(47,217,123,0.45); }
+    .oc-node.ok .n-tick { background:var(--accent); }
+    .oc-node.bad { border-color:rgba(240,90,90,0.55); }
+    .oc-node.bad .n-tick { background:#f05a5a; color:#fff; }
+    .oc-node .n-lbl { font:600 13px var(--font-display); letter-spacing: 0;
+      color:var(--muted); text-transform: none; }
+    .oc-node .n-val { font-size:13px; color:var(--text); margin-top:1px; line-height:1.3; }
+    .oc-actions { display:flex; align-items:center; gap:10px; }
+    .oc-snap-ts { font-size:13px; color:var(--muted); }
+    @media (max-width: 620px) {
+      .preview-row { grid-template-columns:1fr; }
+      .oc-grid { aspect-ratio:auto; }
+      .oc-node { padding:9px 5px; }
+    }
+    .iface-row .idot { width:8px; height:8px; border-radius:50%; background:var(--accent);
+      box-shadow: none; flex-shrink:0; }
+    .iface-row .ikind { font-family:var(--font-display); font-weight:700; font-size:13px;
+      letter-spacing: 0; width:88px; }
+    .iface-row .iip { font-family:var(--font-mono); font-size:14px; color:var(--accent); cursor:pointer; }
+    .iface-row .iip:hover { text-decoration:underline; text-underline-offset:3px; }
+    .iface-row .iprim { font-family:var(--font-mono); font-size:13px; letter-spacing: 0;
+      color:var(--accent); border:1px solid var(--green-bd); border-radius: 4px; padding:2px 6px; }
+    .iface-row .idev { font-family:var(--font-mono); font-size:13px; color:var(--muted2); margin-left:auto; }
+    .iface-row.isec { opacity:0.62; }
+    .iface-row .idot.warn { background:var(--amber); box-shadow: none; }
+    .iface-row .inote { font-size:13px; color:var(--muted); }
+    .iface-none { padding:11px 14px; font-size:12.5px; color:var(--muted);
+      background:var(--surface2); border:1px solid var(--border2); border-radius: 4px; }
+    .wifi-saved-row { display:flex; align-items:center; gap:10px; padding:9px 12px;
+      background:var(--surface2); border:1px solid var(--border2); border-radius: 4px;
+      margin-top:7px; font-size:13px; }
+    .wifi-saved-row .wsname { flex:1; font-family:var(--font-mono); overflow:hidden;
+      text-overflow:ellipsis; white-space:nowrap; }
+    .wifi-saved-row .btn-mini { background:none; border:1px solid var(--border2);
+      border-radius: 4px; color:var(--muted); font:600 13px var(--font-body);
+      padding:5px 10px; cursor:pointer; text-transform:none; letter-spacing:0; }
+    .wifi-saved-row .btn-mini:hover { color:var(--text); border-color:var(--muted2); }
+    .wifi-saved-row .btn-mini.danger:hover { color:var(--red); border-color:var(--red-bd); }
+    .wifi-saved-label { font-size:13px; color:var(--muted2); text-transform: none;
+      letter-spacing: 0; margin-top:14px; }
+    
+    .pill-row { display:grid; grid-template-columns:1fr 1fr; gap:5px; }
+    .pill-row .status-bar { justify-content:flex-start; font-size:12px;
+      padding:4px 9px; gap:6px; letter-spacing: 0; }
+    .pill-row .status-dot { width:6px; height:6px; }
+    .status-bar.idle { background:var(--surface2); border-color:var(--border2); color:var(--muted); }
+    .pill-row .status-bar { justify-content:flex-start; }
+    .pill-row .status-bar { cursor:pointer; }
+    .pill-row .status-bar:hover { filter:brightness(1.25); }
+    .status-bar.warn { background:var(--amber-bg); border-color:var(--amber-bd); color:var(--amber); }
+    
+    .addr-box { position:relative; }
+    #qr-pop { position:absolute; top:calc(100% + 8px); right:0; z-index:500;
+      background:#fff; border-radius: 4px; padding:8px 8px 6px;
+      box-shadow: none; text-align:center; }
+    #qr-pop img { width:148px; height:148px; display:block; image-rendering:pixelated; }
+    #qr-pop .qr-cap { font-size:12px; color:#444; margin-top:3px; }
+    
+    #conn-ribbon { position:fixed; top:0; left:0; right:0; z-index:950; display:none;
+      align-items:center; gap:12px; padding:10px 20px;
+      background:var(--surface); border-bottom:1px solid var(--red);
+      font:600 13px/1 var(--font-body); color:var(--text); }
+    #conn-ribbon.on { display:flex; }
+    #conn-ribbon .cdot { width:9px; height:9px; border-radius:50%; background:var(--red);
+      box-shadow: none; animation:pulse 1.4s infinite; }
+    #conn-ribbon.shutdown { border-bottom-color:var(--amber); }
+    #conn-ribbon.shutdown .cdot { background:var(--amber); box-shadow: none; }
+    #conn-ribbon .csub { color:var(--muted); font-weight:400; font-size:13px; }
+    body.conn-ribboned { padding-top:62px; }
+    
+    #emu-overlay { position:fixed; inset:0; z-index:940; background:#0B0D10;
+      display:none; flex-direction:column; }
+    #emu-overlay.on { display:flex; }
+    .emu-head { display:flex; align-items:center; gap:6px; padding:8px 12px;
+      background:var(--surface); border-bottom:1px solid var(--border2); }
+    .emu-title { flex:1; font-family:var(--font-display); font-weight:700; font-size:14px;
+      letter-spacing: 0; text-transform: none; }
+    .emu-tabs { flex:1; display:flex; gap:5px; overflow-x:auto; min-width:0; }
+    .emu-tab { display:flex; align-items:center; gap:7px; padding:6px 10px;
+      background:var(--surface2); border:1px solid var(--border2); border-radius: 4px;
+      font-family:var(--font-display); font-weight:600; font-size:13px;
+      letter-spacing: 0; text-transform: none; color:var(--muted);
+      cursor:pointer; white-space:nowrap; }
+    .emu-tab.on { color:var(--text); border-color:var(--muted2); background:var(--surface); }
+    .emu-tab .etx { font-size:14px; line-height:1; color:var(--muted2); padding:0 1px; }
+    .emu-tab .etx:hover { color:var(--red); }
+    #emu-frames iframe { position:absolute; inset:0; width:100%; height:100%; border:0; background:#000; }
+    .emu-act { background:none; border:1px solid var(--border2); border-radius: 4px;
+      padding:6px 9px; cursor:pointer; }
+    .emu-act svg { width:16px; height:16px; fill:var(--muted); display:block; }
+    #emu-frame { flex:1; width:100%; border:0; background:#000; }
+    body.panel-open { position:fixed; left:0; right:0; overflow:hidden; }
+    #upd-strip { display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+      margin:-8px 0 18px; padding:9px 14px; font-size:12.5px;
+      background:var(--amber-bg); border:1px solid var(--amber-bd);
+      border-radius: 4px; color:var(--amber); }
+    #upd-strip .us-link { color:var(--amber); font-weight:600; cursor:pointer;
+      text-decoration:underline; text-underline-offset:3px; }
+    #upd-strip .us-hide { margin-left:auto; cursor:pointer; color:var(--muted);
+      font-size:17px; line-height:1; padding:0 3px; }
+    #upd-strip .us-hide:hover { color:var(--text); }
+    .pm-card { background:var(--surface); border:1px solid var(--border2); border-radius: 4px;
+      padding:20px; width:100%; display:flex; flex-direction:column; gap:9px; }
+    .pm-title { font-family:var(--font-display); font-weight:700; font-size:15px;
+      letter-spacing: 0; text-transform: none; margin-bottom:4px; }
+    .pm-btn { width:100%; justify-content:center; padding:12px; border-radius: 4px;
+      background:var(--surface2); border:1px solid var(--border2); color:var(--text); font-size:14px; }
+    .pm-btn.pm-cancel { color:var(--muted); }
+    
+    #ptr-spin { position:fixed; top:-54px; left:50%; z-index:1001;
+      width:38px; height:38px; margin-left:-19px; border-radius:50%;
+      background:var(--surface); border:1px solid var(--border2);
+      box-shadow: none;
+      display:flex; align-items:center; justify-content:center;
+      pointer-events:none; }
+    #ptr-spin svg { width:20px; height:20px; fill:var(--muted); transition:transform 0.15s, fill 0.15s; }
+    #ptr-spin.armed svg { fill:var(--accent); transform:rotate(180deg); }
+    #ptr-spin.loading svg { fill:var(--accent); animation:ptr-rot 0.8s linear infinite; }
+    @keyframes ptr-rot { to { transform:rotate(360deg); } }
+    
+    :root {
+      --bg: #0B0D10; --surface: #12161B; --surface2: #181D23; --border: #1B2128; --border2: #232A32;
+      --ground: #0B0D10; --panel: #12161B; --raised: #181D23; --edge: #232A32; --rule: #1B2128;
+      --text: #EEF1F3; --muted: #9AA4AD; --muted2: #7D8790;
+      --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --font-mono: var(--font-body);
+      --r: 4px; --r-btn: 6px;
+      --ok-fill: #10301D; --ok-text: #74E8A8; --bad-fill: #3A1517; --bad-text: #FF9A9D;
+      --warn-fill: #33270F; --warn-text: #F7C066; --new-fill: #0F2A3A; --new-text: #8FD3FF;
+    }
+    body::before { display: none !important; }
+    body { background: var(--ground); font: 400 14px/1.45 var(--font-body); color: var(--text); }
+    .wrap { max-width: 1040px; }
+    
+    pre, code, #log-body { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .header-clock, .fu-ip, .fx-mono, .stat em, .stat small, input, td { font-variant-numeric: tabular-nums; }
+
+    
+    .logo-row, .status-strip, .view-toggle { display: none !important; }
+
+    
+    .top { display: grid; gap: 18px; padding: 22px 0 6px; }
+    .top .brand { display: flex; align-items: center; gap: 8px; font: 600 15px var(--font-display); color: var(--muted); }
+    .top .brand svg { width: 22px; height: 22px; }
+    .top .brand b { color: var(--text); font-weight: 700; }
+    .hero { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; align-items: center; gap: 0 20px; }
+    .hero-art { width: 88px; height: 88px; border-radius: var(--r); background: var(--panel); border: 1px solid var(--edge);
+      display: flex; align-items: center; justify-content: center; color: var(--muted); }
+    .hero-art svg { width: 64px; height: 64px; display: block; }
+    .hero-art.ok { color: var(--accent); } .hero-art.warn { color: var(--amber); } .hero-art.bad { color: var(--red); }
+    .top h1 { font: 700 34px/1.05 var(--font-display); color: var(--text); letter-spacing: .01em; margin: 0; }
+    .top #hero-sub { font-size: 13px; color: var(--muted); margin-top: 6px; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+    .hero-acts { display: flex; gap: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--edge); border-bottom: 1px solid var(--edge); }
+    .stat { padding: 16px 20px 18px; min-width: 0; border: 0; border-left: 1px solid var(--rule); border-radius: 0; display: grid; gap: 2px;
+      cursor: pointer; background: none; text-align: left; color: inherit; font: inherit; }
+    .stat:first-child { border-left: 0; padding-left: 0; }
+    .stat:hover > span { color: var(--text); }
+    .stat > span { font-size: 13px; color: var(--muted); }
+    .stat em { font: 700 32px/1.1 var(--font-display); font-style: normal; color: var(--text); display: flex; align-items: baseline; gap: 5px; white-space: nowrap; }
+    .stat em small { font: 600 15px var(--font-display); color: var(--muted); }
+    .stat > small { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stat.ok em { color: var(--accent); } .stat.warn em { color: var(--amber); } .stat.bad em { color: var(--red); }
+    .stat .air { color: var(--red); }
+
+    
+    .setup-tabs { background: none; border: 0; border-bottom: 1px solid var(--edge); border-radius: 0; padding: 0; gap: 2px; margin: 6px 0 22px; justify-content: flex-start; }
+    .stab { flex: none; border-radius: 0; padding: 12px 14px; font: 600 15px var(--font-body); color: var(--muted);
+      border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; }
+    .stab.on { background: none; color: var(--text); border-bottom-color: var(--accent); }
+    .hdmi-tabs { background: none; border: 0; border-bottom: 1px solid var(--edge); border-radius: 0; padding: 0; }
+    .hdmi-tab { border-radius: 0; background: none; border-bottom: 2px solid transparent; margin-bottom: -1px; font: 600 14px var(--font-body); }
+    .hdmi-tab.active { background: none; border-bottom-color: var(--accent); color: var(--text); }
+
+    
+    #setup-tabs .stab.on { color: var(--text); }
+    
+    body:not(.show-mode)[data-page] .card { background: none; }
+    
+    .card { background: none; border: 0; border-radius: 0; overflow: visible; }
+    .card-body { padding: 0; }
+    .section-label { font: 700 20px/1.2 var(--font-display); color: var(--text); letter-spacing: .01em; margin: 26px 0 12px; }
+    .section-label:first-child { margin-top: 4px; }
+
+    
+    button, .btn-sm, .btn-ghost, .btn-primary, .fx-btn, .fleet-btn, .mode-btn { border-radius: var(--r-btn); }
+    .btn-sm, .btn-ghost, .fx-btn, .fleet-btn, .mode-btn, .btn-q {
+      background: var(--raised); border: 1px solid var(--edge); color: var(--text); font: 600 14px var(--font-body); min-height: 34px; }
+    .btn-sm:hover, .btn-ghost:hover, .fx-btn:hover, .fleet-btn:hover, .mode-btn:hover, .btn-q:hover { border-color: var(--muted2); }
+    .btn-primary, .fx-btn.primary { background: var(--accent); color: #0B0D10; border: 1px solid var(--accent); font: 600 14px var(--font-body); filter: none; }
+    .btn-sm.blackout, .btn-sm.danger, .btn-q.danger, .fx-btn.bad, .fleet-btn.warn {
+      background: color-mix(in srgb, var(--red) 10%, var(--raised)); border-color: color-mix(in srgb, var(--red) 55%, var(--edge)); color: var(--bad-text); }
+    .btn-q { display: inline-flex; align-items: center; justify-content: center; padding: 0 14px; cursor: pointer; }
+    .btn-q.on { background: var(--bad-fill); border-color: var(--red); color: var(--bad-text); }
+    
+    #hero-blackout.on { color: #fff; background: color-mix(in srgb, var(--red) 28%, var(--panel)); animation: blackoutPulse 1.6s ease-in-out infinite; }
+    @keyframes blackoutPulse {
+      0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--red) 55%, transparent); }
+      50% { box-shadow: 0 0 14px 3px color-mix(in srgb, var(--red) 70%, transparent); }
+    }
+    @media (prefers-reduced-motion: reduce) { #hero-blackout.on { box-shadow: 0 0 10px 2px color-mix(in srgb, var(--red) 60%, transparent); } }
+    
+    .hero-mode { display: inline-flex; padding: 2px; gap: 2px; background: var(--ground); border: 1px solid var(--edge); border-radius: var(--r-btn); }
+    .hero-mode button { min-height: 30px; padding: 0 12px; border: 1px solid transparent; border-radius: 4px; background: none;
+      font: 600 14px var(--font-body); color: var(--muted2); cursor: pointer; }
+    .hero-mode button:hover { color: var(--muted); }
+    .hero-mode button.on { background: var(--raised); border-color: var(--edge); color: var(--text); }
+    .mode-btn.active { background: var(--panel); border-color: var(--muted2); color: var(--text); }
+    .mode-toggle { background: none; border: 0; padding: 0; gap: 8px; }
+    input[type="text"], input[type="password"], input[type="number"], input[type="email"], select, textarea {
+      border-radius: var(--r); background: var(--ground); border: 1px solid var(--edge); font-family: var(--font-body); }
+
+    
+    .fx-chip, .status-badge, .mode-active-tag { border-radius: var(--r); font: 500 12px var(--font-body); border: 0; padding: 3px 8px; }
+    .fx-chip.ok, .status-badge.ok { background: var(--ok-fill); color: var(--ok-text); }
+    .fx-chip.bad, .status-badge.bad, .fx-chip.tal { background: var(--bad-fill); color: var(--bad-text); }
+    .fx-chip.warn, .status-badge.warn { background: var(--warn-fill); color: var(--warn-text); }
+    .fx-chip.link { background: var(--raised); color: var(--muted); }
+    .status-badge.running { background: var(--ok-fill); color: var(--ok-text); }
+    .status-badge.stopped { background: var(--bad-fill); color: var(--bad-text); }
+    .status-badge.missing { background: var(--warn-fill); color: var(--warn-text); }
+    .status-badge.off, .status-badge.checking { background: var(--raised); color: var(--muted); }
+    .fx-chip.co { background: color-mix(in srgb, var(--violet) 16%, var(--panel)); color: #C4B2FF; }
+
+    
+    .fx-stage, .sm-stage { background: var(--panel) !important; }
+    .fx-stage::before, .fx-stage::after, .sm-stage::before, .sm-stage::after { display: none !important; }
+
+    
+    .fx-card { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 12px; align-items: start;
+      padding: 12px; background: var(--panel); border: 1px solid var(--edge); border-radius: var(--r); transition: border-color .15s; }
+    .fx-card:hover { transform: none; border-color: var(--muted2); }
+    .fx-card.lit { background: color-mix(in srgb, var(--tally) 16%, var(--panel)); border-color: color-mix(in srgb, var(--tally) 70%, var(--panel)); }
+    .fx-card.air { border-width: 2px; padding: 11px; }
+    
+    .fx-card.bad { border-color: var(--edge); }
+    .fx-card .fx-stage { position: static; height: 56px; width: 56px; border: 0; overflow: visible; }
+    .fx-card .fx-art, .fx-card .fx-img { width: 56px; height: 56px; filter: none; transform: none; }
+    .fx-card:hover .fx-art { transform: none; }
+    .fx-card .fx-dot { top: 14px; right: 14px; left: auto; }
+    .fx-card .fx-link { top: 10px; right: 30px; }
+    .fx-card .fx-badge { position: absolute; top: 10px; right: 30px; }
+    .fx-info { padding: 0; gap: 2px; }
+    .fx-name { font: 700 17px/1.15 var(--font-display); padding-right: 40px; }
+    .fx-sub { font: 400 13px var(--font-body); color: var(--muted); }
+    .fx-card .fx-chips { margin-top: 6px; }
+    .fx-card .fx-chips > :nth-child(n+3) { display: none; }
+    .fx-foot { padding-top: 10px; }
+    .fx-group { border: 0; border-top: 1px solid var(--edge); background: none; border-radius: 0; padding: 14px 0 0; }
+    .fx-chip.air { background: var(--bad-fill); color: var(--bad-text); }
+    .fx-chip.pv { background: var(--ok-fill); color: var(--ok-text); }
+    .fx-chip.stby { background: var(--warn-fill); color: var(--warn-text); }
+    .fx-chip.tm { background: var(--raised); color: var(--text); }
+    
+    .fx-grid2 { gap: 0 28px; }
+    .fx-kv { background: none; border: 0; border-top: 1px solid var(--rule); border-radius: 0; padding: 10px 0; }
+    .fu-lbl { font: 400 13px var(--font-body); color: var(--muted); text-transform: none; }
+    .fu-ip { color: var(--text); font-family: var(--font-body); }
+    
+    .fx-seg button b { font: 600 14px var(--font-body); }
+    .fx-seg button.on { border-color: var(--text); background: var(--raised); }
+    .fx-seg button.on b { color: var(--text); }
+    
+    .local-panel { background: none; border: 0; border-radius: 0; padding: 0; box-shadow: none; }
+    .tpane:not(#tpane-displays) .field { margin: 0; padding: 20px 0; border-top: 1px solid var(--rule); }
+    .tpane:not(#tpane-displays) .field:first-child { border-top: 0; padding-top: 4px; }
+    .tpane:not(#tpane-displays) .section-label { margin: 0 0 12px; }
+    .local-panel-title { font: 600 14px var(--font-body); }
+    @media (min-width: 900px) {
+      body:not(.show-mode) .tpane:not(#tpane-displays) .field {
+        display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 40px; align-items: start; }
+      body:not(.show-mode) .tpane:not(#tpane-displays) .field > * { grid-column: 2; }
+      body:not(.show-mode) .tpane:not(#tpane-displays) .field > .section-label { grid-column: 1; grid-row: 1 / span 30; margin: 2px 0 0; }
+      .sys-trio { display: contents; }
+    }
+    .sys-trio .field { display: block; }
+    
+    .mode-toggle:not(.view-toggle) .mode-btn.active { color: var(--text); }
+    .cue-seg button { border-radius: var(--r-btn); font: 600 14px var(--font-body); }
+    .cue-seg button.on { border-color: var(--text); color: var(--text); background: var(--raised); }
+    .cue-marks button { font: 600 13px var(--font-body); font-variant-numeric: tabular-nums; border-radius: var(--r-btn); }
+    
+    .health-grid { gap: 0; border-top: 1px solid var(--rule); }
+    .health-tile { background: none; border: 0; border-left: 1px solid var(--rule); border-radius: 0; padding: 10px 14px; text-align: left; }
+    .health-tile:first-child { border-left: 0; padding-left: 0; }
+    .health-tile .val { font: 700 20px var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .health-tile .lbl { font: 400 13px var(--font-body); color: var(--muted); text-transform: none; }
+    
+    .fleet-card > div:first-child { flex-wrap: wrap; }
+    .fleet-hdr-right { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; align-items: center; }
+    @media (max-width: 560px) { .fleet-hdr-right { justify-content: flex-start; } }
+    
+    .iface-row { flex-wrap: wrap; min-width: 0; background: none; border: 0; border-top: 1px solid var(--rule); border-radius: 0; padding: 10px 0; }
+    
+    @media (max-width: 900px) { .fx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fx-group.g3 { --gc: 2; } }
+    @media (max-width: 560px) { .fx-grid { grid-template-columns: minmax(0, 1fr); } .fx-group, .fx-group.g3 { --gc: 1; } }
+    
+    .footer-btn { border-radius: var(--r-btn); font: 500 13px var(--font-body); background: var(--raised); border: 1px solid var(--edge); color: var(--text); }
+    .footer-btn.danger { background: color-mix(in srgb, var(--red) 10%, var(--raised)); border-color: color-mix(in srgb, var(--red) 55%, var(--edge)); color: var(--bad-text); }
+    
+    .source-grid { gap: 0 28px; }
+    .source-chip { background: none; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; padding: 9px 6px; }
+    .source-chip:hover { background: var(--raised); border-color: var(--rule); }
+    .source-chip.selected { background: var(--raised); border-left: 2px solid var(--text); padding-left: 10px; }
+    .source-chip.selected-off { background: var(--raised); border-left: 2px solid var(--red); padding-left: 10px; }
+    .source-chip-icon, .source-chip.selected .source-chip-icon, .source-chip.selected-off .source-chip-icon { background: none; }
+    .source-chip-icon svg { fill: var(--muted); }
+    .source-chip.selected .source-chip-icon svg { fill: var(--text); }
+    .source-chip-label { font: 500 14px var(--font-body); }
+    body:not(.show-mode) #blackout-btn { display: none; }
+    #save-actions { display: flex; justify-content: flex-end; }
+    #save-actions #save-btn { width: auto; flex: 0 0 auto; min-width: 180px; }
+    .wd-box { background: none; border: 0; border-top: 1px solid var(--rule); border-radius: 0; padding: 14px 0 0; }
+    
+    #setup-tabs { display: flex; background: none; border: 0; border-bottom: 1px solid var(--edge); border-radius: 0; padding: 0; gap: 2px; margin: 6px 0 22px; }
+    #setup-tabs .stab { flex: none; border-radius: 0; padding: 12px 14px; font: 600 15px var(--font-body); color: var(--muted);
+      border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; }
+    #setup-tabs .stab.on { background: none; color: var(--text); border-bottom-color: var(--accent); }
+    @media (max-width: 560px) { #setup-tabs { display: flex; overflow-x: auto; scrollbar-width: none; } #setup-tabs .stab { padding: 12px 10px; } }
+    
+    .oc-grid { gap: 0; }
+    .oc-node, .oc-node.ok, .oc-node.bad { background: none; border: 0; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule);
+      border-radius: 0; align-items: flex-start; text-align: left; padding: 10px 14px; }
+    .oc-node .n-tick { width: 8px; height: 8px; font-size: 0; margin-bottom: 6px; }
+    .oc-node .n-lbl { font: 400 13px var(--font-body); color: var(--muted); }
+    .oc-node .n-val { font: 600 14px var(--font-body); }
+    .oc-node.bad .n-val { color: var(--bad-text); }
+    .source-chip.selected .source-chip-label { color: var(--text); }
+    .source-chip.selected { border-color: var(--rule); border-left-color: var(--text); }
+    .wdfb.on { border-color: var(--text); color: var(--text); background: var(--raised); }
+    .actions { justify-content: flex-end; }
+    .actions #save-btn { width: auto; flex: 0 0 auto; min-width: 180px; }
+    
+    .emu-head { background: var(--panel); border-bottom: 1px solid var(--edge); padding: 0 12px 0 8px; gap: 8px; min-height: 50px; }
+    .emu-tabs { gap: 2px; align-self: stretch; align-items: stretch; }
+    .emu-tab { display: flex; align-items: center; gap: 8px; border: 0; border-bottom: 2px solid transparent; border-radius: 0;
+      background: none; padding: 0 12px; margin-bottom: -1px; color: var(--muted); font: 600 15px var(--font-body); cursor: pointer; }
+    .emu-tab:hover { color: var(--text); }
+    .emu-tab.on { background: none; border-bottom-color: var(--accent); color: var(--text); }
+    .emu-tab .etx { font-size: 17px; color: var(--muted2); }
+    .emu-act { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px; background: var(--raised);
+      border: 1px solid var(--edge); border-radius: var(--r-btn); color: var(--text); font: 600 14px var(--font-body); cursor: pointer; }
+    .emu-act svg { width: 15px; height: 15px; fill: currentColor; }
+    .emu-act:hover { border-color: var(--muted2); }
+    .emu-act:hover svg { fill: currentColor; }
+    @media (max-width: 560px) { .emu-act span { display: none; } .emu-act { padding: 0 10px; } }
+    
+    #tool-dock { background: var(--panel); border: 1px solid var(--edge); border-radius: var(--r-btn); padding: 4px; gap: 4px; }
+    #tool-dock .emu-tab { border: 1px solid var(--edge); border-radius: 4px; background: var(--raised); color: var(--text); padding: 8px 12px; margin: 0; }
+    @media (max-width: 900px) {
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+      .stat:nth-child(n+3) { border-top: 1px solid var(--rule); }
+    }
+    @media (max-width: 560px) {
+      .wrap { padding-left: 16px; padding-right: 16px; }
+      .hero { grid-template-columns: 64px minmax(0, 1fr); }
+      .hero-art { width: 64px; height: 64px; } .hero-art svg { width: 46px; height: 46px; }
+      .top h1 { font-size: 28px; }
+      .hero-acts { grid-column: 1 / -1; margin-top: 14px; }
+      .hero-acts .btn-q, .hero-acts .hero-mode { flex: 1; }
+      .hero-mode button { flex: 1; }
+      .stat { padding: 12px 12px 14px; } .stat em { font-size: 26px; }
+      .setup-tabs { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+<style>.addr-box{display:none!important}</style>
+<script src="demo-shim.js?v=1793422315"></script>
+<div id="ptr-spin"><svg viewBox="0 0 24 24"><path d="M12 4l-6 6h4v6h4v-6h4l-6-6z"/></svg></div>
+
+<div id="conn-ribbon">
+  <span class="cdot"></span>
+  <span id="conn-label">Unit unreachable</span>
+  <span class="csub" id="conn-sub">powered off or off the network - reconnecting…</span>
+  <button id="conn-hostname-btn" style="display:none; margin-left:auto; background:none;
+          border:1px solid var(--border2); border-radius:7px; color:var(--text);
+          font:600 12px var(--font-body); padding:6px 12px; cursor:pointer"
+          onclick="window.location.href='http://downstage-v000.local:8080/'">
+    Find it at downstage-v000.local &rarr;</button>
+</div>
+<div id="emu-overlay">
+  <div class="emu-head">
+    <div class="emu-tabs" id="emu-tabs"></div>
+    <button class="emu-act" onclick="emuRefresh()" title="Refresh this tool (or press ⌘R / Ctrl+R)">
+      <svg viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg><span>Reload</span>
+    </button>
+    <button class="emu-act" onclick="emuPopOut()" title="Open this tool in its own tab">
+      <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg><span>Open in a tab</span>
+    </button>
+    <button class="emu-act" onclick="hidePanel()" title="Back to the UI - tools stay open">
+      <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg><span>Back to setup</span>
+    </button>
+  </div>
+  <div id="emu-frames" style="flex:1; position:relative; background:#000"></div>
+</div>
+<div class="wrap">
+  
+  <header class="top" id="top">
+    <div class="brand"><svg viewBox="0 0 96 96" aria-hidden="true" style="color:var(--accent)"><rect x="6" y="10" width="84" height="66" rx="10" fill="none" stroke="currentColor" stroke-width="7"/><rect x="20" y="54" width="30" height="9" rx="4.5" fill="currentColor"/><circle cx="64" cy="58" r="4" fill="currentColor"/><path d="M 64 46 A 12 12 0 0 1 76 58" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><path d="M 64 33 A 25 25 0 0 1 82 40" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" opacity="0.4"/><rect x="20" y="83" width="56" height="7" rx="3.5" fill="currentColor"/></svg><span>Downstage <b>View</b></span></div>
+    <div class="hero">
+      <div class="hero-art" id="hero-art"><svg viewBox="0 0 96 96" aria-hidden="true"><rect x="6" y="10" width="84" height="66" rx="10" fill="none" stroke="currentColor" stroke-width="7"/><rect x="20" y="54" width="30" height="9" rx="4.5" fill="currentColor"/><circle cx="64" cy="58" r="4" fill="currentColor"/><path d="M 64 46 A 12 12 0 0 1 76 58" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><path d="M 64 33 A 25 25 0 0 1 82 40" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" opacity="0.4"/><rect x="20" y="83" width="56" height="7" rx="3.5" fill="currentColor"/></svg></div>
+      <div>
+        <h1 id="hero-name">downstage-v000</h1>
+        <div id="hero-sub"></div>
+      </div>
+      <div class="hero-acts">
+        <button class="btn-q danger" id="hero-blackout" onclick="blackout()" title="Black out the output">Blackout</button>
+        
+        <div class="hero-mode" role="group" aria-label="Page mode">
+          <button id="hero-mode-full" class="on" aria-pressed="true" onclick="setViewMode('full')">Full setup</button>
+          <button id="hero-mode-show" aria-pressed="false" onclick="setViewMode('show')">Show mode</button>
+        </div>
+      </div>
+    </div>
+    <div class="stats">
+      <button class="stat" id="st-out" onclick="pillGo('display')"><span>Output</span><em id="st-out-v">-</em><small id="st-out-c">Asking the display</small></button>
+      <button class="stat" id="st-ontime" onclick="pillGo('ontime')"><span>OnTime</span><em id="st-ontime-v">-</em><small id="st-ontime-c"></small></button>
+      <button class="stat" id="st-comp" onclick="pillGo('system')"><span>Companion</span><em id="st-comp-v">-</em><small id="st-comp-c"></small></button>
+      <button class="stat" id="st-net" onclick="pillGo('network')"><span>Network</span><em id="st-net-v">-</em><small id="st-net-c"></small></button>
+    </div>
+  </header>
+
+  <div class="logo-row">
+    <div class="logo-left">
+    <div class="logo-icon">
+      <svg viewBox="0 0 96 96" role="img" aria-label="Downstage View mark"><rect x="6" y="10" width="84" height="66" rx="10" fill="none" stroke="#e8ecef" stroke-width="7"/><rect x="20" y="54" width="30" height="9" rx="4.5" fill="#2fd97b"/><circle cx="64" cy="58" r="4" fill="#2fd97b"/><path d="M 64 46 A 12 12 0 0 1 76 58" fill="none" stroke="#2fd97b" stroke-width="5.5" stroke-linecap="round"/><path d="M 64 33 A 25 25 0 0 1 82 40" fill="none" stroke="#e8ecef" stroke-width="5.5" stroke-linecap="round" opacity="0.4"/><rect x="20" y="83" width="56" height="7" rx="3.5" fill="#2fd97b"/></svg>
+    </div>
+    <div class="logo-text">
+      <h1>Downstage <span class="product">View</span></h1>
+      <p>Setup &amp; Control</p>
+    </div>
+    </div>
+    <div class="head-center">
+      <div class="header-clock" id="header-clock"></div>
+    </div>
+    <div class="addr-right">
+      <div class="addr-box">
+      <span class="addr-main" onclick="copyAddr()" title="Click to copy this unit's address">downstage-v000.local:8080
+        <svg viewBox="0 0 24 24" class="addr-copy-ic"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg></span>
+      <div id="qr-pop" style="display:none">
+        <img id="qr-img" alt="QR code for this unit's address">
+        <div class="qr-cap">Scan to open on a phone</div>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="status-strip">
+        <div class="status-bar disconnected" id="status-bar"
+             onclick="pillGo('ontime')" title="Open the OnTime tab">
+          <div class="status-dot"></div>
+          <span id="status-text">Checking…</span>
+        </div>
+        <div class="status-bar" id="inet-pill" style="display:none"
+             onclick="pillGo('network')" title="Open the Network tab">
+          <div class="status-dot"></div>
+          <span id="inet-pill-text"></span>
+        </div>
+        <div class="status-bar" id="wifi-pill" style="display:none"
+             onclick="pillGo('network')" title="Open the Network tab">
+          <div class="status-dot"></div>
+          <span id="wifi-pill-text"></span>
+        </div>
+        <div class="status-bar" id="hotspot-pill" style="display:none"
+             onclick="pillGo('network')" title="Open the Network tab">
+          <div class="status-dot"></div>
+          <span id="hotspot-pill-text"></span>
+        </div>
+        <div class="status-bar" id="temp-pill" style="display:none"
+             onclick="pillGo('system')" title="Open the System tab">
+          <div class="status-dot"></div>
+          <span id="temp-pill-text"></span>
+        </div>
+        <div class="status-bar" id="hdmi-pill" style="display:none"
+             onclick="pillGo('display')" title="Open the Display tab">
+          <div class="status-dot"></div>
+          <span id="hdmi-pill-text"></span>
+        </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+
+      
+      <div class="mode-toggle view-toggle">
+        <button class="mode-btn active" id="view-tab-full" onclick="setViewMode('full')">
+          <svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+          Full setup
+        </button>
+        <button class="mode-btn" id="view-tab-show" onclick="setViewMode('show')">
+          <svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          Show mode
+        </button>
+      </div>
+
+      <div id="wifi-note" style="display:none; margin:0 0 14px; padding:10px 13px;
+           background:var(--amber-bg); border:1px solid var(--amber-bd); border-radius:9px;
+           font-size:12.5px; color:var(--amber); line-height:1.5"></div>
+
+      
+      <div class="section-label show-quick-label">Quick actions</div>
+      <div class="show-quick" id="show-quick">
+        <button class="btn-sm qb-ontime" onclick="quickOpen('/editor/')" title="Open the OnTime editor in a new tab">
+          <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+          OnTime editor
+        </button>
+        <button class="btn-sm qb-ontime" onclick="quickOpen('/messagecontrol')" title="Open OnTime Message Control in a new tab - send messages to stage displays">
+          <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+          Messages
+        </button>
+        <button class="btn-sm qb-companion" id="companion-quick" style="display:none"
+                onclick="openPanel('http://' + window._compIp + ':8000', 'Companion')"
+                title="Open Companion on the connected Downstage One - its button surfaces, tappable from here">
+          <svg viewBox="0 0 24 24"><path d="M4 4h4v4H4V4zm6 0h4v4h-4V4zm6 0h4v4h-4V4zM4 10h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4zM4 16h4v4H4v-4zm6 0h4v4h-4v-4zm6 0h4v4h-4v-4z"/></svg>
+          Companion</button>
+        <button class="btn-sm qb-pattern" id="testpattern-btn" onclick="toggleTestPattern()"
+                title="Throw the test card on the display - press again to restore what was showing">
+          <svg viewBox="0 0 24 24"><path d="M3 3h7v7H3V3zm11 0h7v7h-7V3zM3 14h7v7H3v-7zm11 3.5c0-1.93 1.57-3.5 3.5-3.5s3.5 1.57 3.5 3.5S19.43 21 17.5 21 14 19.43 14 17.5z"/></svg>
+          Test patterns
+        </button>
+        <button class="btn-sm blackout" id="blackout-btn-quick" onclick="blackout()" title="Black out the display - press again to resume">
+          <svg viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9zm0 16c-3.86 0-7-3.14-7-7s3.14-7 7-7 7 3.14 7 7-3.14 7-7 7z"/></svg>
+          <span id="blackout-label-quick">Blackout</span></button>
+                <button class="btn-sm qb-power" onclick="shutdownPi()" title="Shut the unit down cleanly - the panel confirms when it's safe to unplug">
+          <svg viewBox="0 0 24 24"><path d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"/></svg>
+          Power off</button>
+      </div>
+
+      
+      <div class="watchdog-bar" id="watchdog-bar" style="display:none">
+        <div class="status-dot"></div>
+        <span>OnTime offline - holding page active. The view restores automatically when it returns.</span>
+      </div>
+
+      
+      
+      <div id="setup-tabs" class="full-only">
+        <button class="stab" id="stab-display" onclick="showSetupTab('display')">Display</button>
+        <button class="stab" id="stab-ontime" onclick="showSetupTab('ontime')">OnTime</button>
+        <button class="stab" id="stab-network" onclick="showSetupTab('network')">Network</button>
+        <button class="stab" id="stab-system" onclick="showSetupTab('system')">System<span class="stab-upd" id="upd-system"></span></button>
+      </div>
+      <div id="upd-strip" class="full-only" style="display:none"></div>
+
+      <div id="tpane-ontime" class="tpane">
+      <div class="field">
+        <div class="section-label">OnTime server address</div>
+        <div class="ip-row">
+          <div class="ip-input-wrap">
+            <input type="text" id="ip" placeholder="192.168.1.100"
+                   value="192.168.1.20" autocomplete="off" spellcheck="false" inputmode="numeric">
+            <button class="ip-history-btn" id="ip-history-btn" onclick="toggleIpHistory(event)" title="Recent addresses" style="display:none">
+              <svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 00-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0013 21a9 9 0 000-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+            </button>
+            <div class="ip-history-dropdown" id="ip-history-dropdown"></div>
+          </div>
+          <button class="btn-ghost" onclick="testConnection()">
+            <svg viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3a4.237 4.237 0 00-6 0zm-4-4l2 2a7.074 7.074 0 0110 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+            Test
+          </button>
+          <button class="btn-sm success" id="connect-btn" onclick="connectServer()">Connect</button>
+        </div>
+      </div>
+
+      
+
+      </div>
+
+      <div id="tpane-display" class="tpane">
+      
+      <div class="out-card" id="out-card">
+        <div class="section-label">HDMI output</div>
+        <div class="preview-row">
+          <div class="preview-box" id="oc-prev-box">
+            <img id="oc-snap-img" style="display:none" alt="">
+            <div class="oc-nodisp" id="oc-nodisp" style="display:none">
+              <svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/><line x1="4" y1="4" x2="20" y2="16.5" stroke="currentColor" stroke-width="1.8"/></svg>
+              <div>No display connected</div>
+            </div>
+            <div class="preview-offline" id="oc-prompt">Check output shows a live frame</div>
+            <div class="preview-badge">OUTPUT</div>
+          </div>
+          <div class="oc-grid">
+            <div class="oc-node" id="ocn-content"><div class="n-tick">·</div><div class="n-lbl">Content</div><div class="n-val">-</div></div>
+            <div class="oc-node" id="ocn-render"><div class="n-tick">·</div><div class="n-lbl">Render</div><div class="n-val">-</div></div>
+            <div class="oc-node" id="ocn-hdmi"><div class="n-tick">·</div><div class="n-lbl">HDMI port</div><div class="n-val">-</div></div>
+            <div class="oc-node" id="ocn-display"><div class="n-tick">·</div><div class="n-lbl">Display</div><div class="n-val">-</div></div>
+          </div>
+        </div>
+        <div class="oc-actions">
+          <button class="btn-sm" id="oc-snap-btn" onclick="checkOutput()">Check output</button>
+          <button class="btn-sm" onclick="identifyOutput()">Identify</button>
+          <span class="oc-snap-ts" id="oc-snap-ts"></span>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="section-label">Display source</div>
+        <div class="source-grid" id="source-grid">
+
+          <div class="source-group-label">System</div>
+
+          <div class="source-chip" data-source="welcome" onclick="selectSource(this)">
+            <div class="source-chip-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></div>
+            <span class="source-chip-label">Unit Info</span>
+          </div>
+
+          <div class="source-chip" data-source="external" onclick="selectSource(this)">
+            <div class="source-chip-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg></div>
+            <span class="source-chip-label">External Viewer</span>
+          </div>
+
+
+          <div class="source-chip" data-source="off" onclick="selectSource(this)">
+            <div class="source-chip-icon"><svg viewBox="0 0 24 24"><path d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"/></svg></div>
+            <span class="source-chip-label">Off</span>
+          </div>
+
+        
+        <div class="external-url-row" id="external-url-row" style="display:none">
+          <input type="url" id="external-url" placeholder="https://stagetimer.io/r/ABC123/viewer"
+                 autocomplete="off" spellcheck="false"
+                 oninput="externalUrl = this.value.trim()">
+          <div class="external-url-hint">Full URL of the page to display - a stagetimer.io viewer, a Google Slides present link, any web page.</div>
+        </div>
+
+          <div class="source-group-label">OnTime · Views</div>
+
+          <div class="source-chip chip-wide" data-source="cleantimer" onclick="selectSource(this)">
+            <div class="source-chip-icon"><svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0012 4c-4.97 0-9 4.03-9 9s4.02 9 9 9a8.994 8.994 0 007.03-14.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg></div>
+            <span class="source-chip-label">Custom Timer</span>
+            <div class="chip-opt" onclick="event.stopPropagation()">
+              <div class="chip-opt-item" title="Hold 00:00 instead of counting up into overtime">
+                <span class="chip-opt-label">Freeze at 00:00</span>
+                <button class="toggle on" id="cleantimer-freeze-toggle" onclick="toggleCleanOpt('freeze')"></button>
+              </div>
+              <div class="chip-opt-item" title="Hide the progress bar under the timer">
+                <span class="chip-opt-label">Hide progress bar</span>
+                <button class="toggle on" id="cleantimer-hideprogress-toggle" onclick="toggleCleanOpt('hideprogress')"></button>
+              </div>
+              <div class="chip-opt-item" title="Hide the time-of-day clock">
+                <span class="chip-opt-label">Hide time of day</span>
+                <button class="toggle on" id="cleantimer-hideclock-toggle" onclick="toggleCleanOpt('hideclock')"></button>
+              </div>
+              <div class="chip-opt-item" title="Hide operator message cards">
+                <span class="chip-opt-label">Hide message cards</span>
+                <button class="toggle on" id="cleantimer-hidecards-toggle" onclick="toggleCleanOpt('hidecards')"></button>
+              </div>
+              <div class="chip-opt-item" title="Hide the coloured overtime/warning styling on the timer">
+                <span class="chip-opt-label">Hide phase colours</span>
+                <button class="toggle on" id="cleantimer-hidephase-toggle" onclick="toggleCleanOpt('hidephase')"></button>
+              </div>
+              <div class="chip-opt-item" title="Background colour - set to your chromakey colour, black for direct video">
+                <span class="chip-opt-label">Key colour</span>
+                <input type="color" id="cleantimer-keycolour" value="#000000" onchange="setCleanColour('keycolour', this.value)">
+              </div>
+              <div class="chip-opt-item" title="Colour of the timer digits">
+                <span class="chip-opt-label">Timer colour</span>
+                <input type="color" id="cleantimer-timercolour" value="#ffffff" onchange="setCleanColour('timercolour', this.value)">
+              </div>
+            </div>
+          </div>
+
+          <div class="source-chip" data-source="/timer" onclick="selectSource(this)">
+            <div class="source-chip-icon"><svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0012 4c-4.97 0-9 4.03-9 9s4.02 9 9 9a8.994 8.994 0 007.03-14.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg></div>
+            <span class="source-chip-label">Stage Timer</span>
+          </div>
+
+          <div class="source-chip" data-source="/countdown" onclick="selectSource(this)">
+            <div class="source-chip-icon"><svg viewBox="0 0 24 24"><path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/></svg></div>
+            <span class="source-chip-label">Countdown</span>
+          </div>
+
+          <div class="source-chip" data-source="/backstage" onclick="selectSource(this)">
+            <div class="source-chip-icon"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></div>
+            <span class="source-chip-label">Backstage / Crew</span>
+          </div>
+
+          <div class="source-chip" data-source="/studio" onclick="selectSource(this)">
+            <div class="source-chip-icon"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg></div>
+            <span class="source-chip-label">Studio Clock</span>
+          </div>
+
+          <div class="source-chip" data-source="/timeline" onclick="selectSource(this)">
+            <div class="source-chip-icon"><svg viewBox="0 0 24 24"><path d="M3 14h4v-4H3v4zm0 5h4v-4H3v4zM3 9h4V5H3v4zm5 5h13v-4H8v4zm0 5h13v-4H8v4zM8 5v4h13V5H8z"/></svg></div>
+            <span class="source-chip-label">Timeline</span>
+          </div>
+
+          <div class="source-chip" data-source="/info" onclick="selectSource(this)">
+            <div class="source-chip-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg></div>
+            <span class="source-chip-label">Public Info</span>
+          </div>
+
+          <div class="source-group-label">OnTime · Production Views</div>
+
+          <div class="source-chip" data-source="/op" onclick="selectSource(this)">
+            <div class="source-chip-icon"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></div>
+            <span class="source-chip-label">Operator</span>
+          </div>
+
+          <div class="source-chip" data-source="/cuesheet" onclick="selectSource(this)">
+            <div class="source-chip-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg></div>
+            <span class="source-chip-label">Cue Sheet</span>
+          </div>
+
+
+
+
+          <div class="source-chip" data-source="/rundown" onclick="selectSource(this)">
+            <div class="source-chip-icon"><svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z"/></svg></div>
+            <span class="source-chip-label">Rundown</span>
+          </div>
+
+          <div class="source-group-label">Test patterns</div>
+
+          <div class="source-chip" data-source="pattern-card" onclick="selectSource(this)">
+            <div class="source-chip-icon"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14zM5 7h3v3H5V7zm5 0h3v3h-3V7zm5 0h3v3h-3V7zM5 12h13v2H5v-2zm0 4h9v2H5v-2z"/></svg></div>
+            <span class="source-chip-label">Test Card</span>
+          </div>
+
+          <div class="source-chip" data-source="pattern-bars" onclick="selectSource(this)">
+            <div class="source-chip-icon"><svg viewBox="0 0 24 24"><path d="M3 3h3v18H3V3zm4.5 0h3v18h-3V3zM12 3h3v18h-3V3zm4.5 0h3v18h-3V3z"/></svg></div>
+            <span class="source-chip-label">SMPTE Bars</span>
+          </div>
+
+          <div class="source-chip" data-source="pattern-grid" onclick="selectSource(this)">
+            <div class="source-chip-icon"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM8 20H4v-4h4v4zm0-6H4v-4h4v4zm0-6H4V4h4v4zm6 12h-4v-4h4v4zm0-6h-4v-4h4v4zm0-6h-4V4h4v4zm6 12h-4v-4h4v4zm0-6h-4v-4h4v4zm0-6h-4V4h4v4z"/></svg></div>
+            <span class="source-chip-label">Grid</span>
+          </div>
+
+          <div class="source-chip" data-source="pattern-ramp" onclick="selectSource(this)">
+            <div class="source-chip-icon"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8v6h2V4h-9v2h6l-7 7-4-4-7 7z"/></svg></div>
+            <span class="source-chip-label">Gray Ramp</span>
+          </div>
+
+        </div>
+
+
+        
+        <div class="wd-box">
+          <div class="toggle-row" style="margin-top:0">
+            <span class="toggle-label">Watchdog - switch the display if OnTime goes offline, restore when it returns</span>
+            <button class="toggle on" id="watchdog-toggle" onclick="toggleWatchdog()"></button>
+          </div>
+          <div class="wd-sub" id="wd-sub">
+            <span class="toggle-label" style="color:var(--muted)">While the server is down, show</span>
+            <div style="display:flex; gap:8px">
+              <button id="wdfb-holding" class="wdfb on" onclick="setWdFallback('holding')">Holding page</button>
+              <button id="wdfb-black" class="wdfb" onclick="setWdFallback('black')">Black</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="actions">
+        <button class="btn-primary" id="save-btn" onclick="saveAndConnect()">
+          <svg viewBox="0 0 24 24"><path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/></svg>
+          Save &amp; Apply
+        </button>
+      </div>
+
+
+
+      </div>
+
+      <div id="tpane-network" class="tpane">
+      
+      <div class="field" style="margin-top:0">
+      <div class="fleet-card full-only">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 12px">
+          <div class="section-label" style="margin:0">Downstage Units on This Network</div>
+          <div class="fleet-hdr-right">
+            <span class="fleet-ts" id="fleet-ts"></span>
+            <button class="btn-sm" id="fleet-scan-btn" onclick="fleetScan()">Scan for Units</button>
+          </div>
+        </div>
+        <div id="fleet-panel" class="iface-panel" style="margin-bottom:0">
+          <div class="iface-none">Press Scan to look for other Downstage units.</div>
+        </div>
+      </div>
+        <div class="section-label" style="margin-top:18px">Network</div>
+        <div id="iface-panel" class="iface-panel"></div>
+
+        <div id="inet-note" style="display:none; margin-bottom:12px; padding:10px 13px;
+             background:var(--amber-bg); border:1px solid var(--amber-bd); border-radius:9px;
+             font-size:12.5px; color:var(--amber); line-height:1.5">No internet access -
+          the network works locally, but updates won't load. The display and timers are unaffected.</div>
+        <div id="portal-note" style="display:none; margin-bottom:12px; padding:10px 13px;
+             background:var(--amber-bg); border:1px solid var(--amber-bd); border-radius:9px;
+             font-size:12.5px; color:var(--amber); line-height:1.5"></div>
+        <div class="local-panel">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin:0 0 12px">
+            <div class="section-label" style="margin:0">IP Settings</div>
+            <div class="if-mini">
+              <button id="net-if-eth" onclick="setNetIface('eth0')">Ethernet</button>
+              <button id="net-if-wifi" onclick="setNetIface('wlan0')">Wi-Fi</button>
+            </div>
+          </div>
+          <div class="mode-toggle" style="margin:10px 0">
+            <button class="mode-btn" id="net-dhcp-btn" onclick="setNetMode('auto')">DHCP (Automatic)</button>
+            <button class="mode-btn" id="net-static-btn" onclick="setNetMode('manual')">Static IP</button>
+          </div>
+          <div id="net-static-fields" style="display:none">
+            <div class="display-settings-grid">
+              <div class="display-setting-row">
+                <label>IP Address</label>
+                <input id="net-ip" inputmode="decimal" placeholder="192.168.1.50" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="display-setting-row">
+                <label>Subnet Mask</label>
+                <select class="setting-select" id="net-prefix">
+                  <option value="24" selected>255.255.255.0</option>
+                  <option value="16">255.255.0.0</option>
+                  <option value="8">255.0.0.0</option>
+                  <option value="25">255.255.255.128</option>
+                  <option value="23">255.255.254.0</option>
+                  <option value="22">255.255.252.0</option>
+                </select>
+              </div>
+              <div class="display-setting-row">
+                <label>Gateway</label>
+                <input id="net-gw" inputmode="decimal" placeholder="192.168.1.1" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="display-setting-row">
+                <label>DNS (space-separated)</label>
+                <input id="net-dns" placeholder="1.1.1.1 8.8.8.8" autocomplete="off" spellcheck="false">
+              </div>
+            </div>
+          </div>
+          <div class="display-ctl-row" style="margin-top:10px">
+            <button class="btn-sm success" id="net-apply-btn" onclick="applyNetwork()">Apply</button>
+          </div>
+          <div class="external-url-hint" id="net-note" style="display:none"></div>
+        </div>
+      </div>
+
+      
+      <div class="field full-only" style="margin-top:22px">
+        <div class="section-label">WiFi</div>
+        <div class="local-panel">
+          <div class="wifi-header">
+            <div class="wifi-current">
+              <svg viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3a4.237 4.237 0 00-6 0zm-4-4l2 2a7.074 7.074 0 0110 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+              <span id="wifi-current-ssid">Scanning…</span>
+            </div>
+            <button class="btn-sm" id="wifi-scan-btn" onclick="wifiScan()">
+              <svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+              Scan
+            </button>
+          </div>
+          <div class="wifi-network-list" id="wifi-network-list">
+            <div class="wifi-empty">Press Scan to find networks</div>
+          </div>
+          <div id="wifi-saved"></div>
+
+          
+          <div class="hotspot-row">
+            <div class="hotspot-info">
+              <svg viewBox="0 0 24 24"><path d="M12 11c1.33 0 2.71.18 4 .5V9.72C14.72 9.25 13.36 9 12 9s-2.72.25-4 .72v1.78c1.29-.32 2.67-.5 4-.5zM12 5c2.62 0 5.13.62 7.35 1.73l1.32-2.37A19.02 19.02 0 0012 2C8.87 2 5.9 2.86 3.33 4.36l1.32 2.37A16.75 16.75 0 0112 5zm0 10c-.83 0-1.5.67-1.5 1.5v4c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-4c0-.83-.67-1.5-1.5-1.5z"/></svg>
+              <span>Hotspot</span>
+              <span class="hotspot-ssid" id="hotspot-ssid-label">-</span>
+              <span class="hotspot-state" id="hotspot-state">Off</span>
+            </div>
+            <button class="btn-sm" id="hotspot-btn" onclick="toggleHotspot()">Start</button>
+          </div>
+          <div class="hotspot-hint" id="hotspot-hint" style="display:none"></div>
+        </div>
+      </div>
+
+
+      </div>
+
+      <div id="tpane-system" class="tpane">
+      
+      <div class="field" style="margin-top:0">
+        <div class="section-label">Pi timezone</div>
+        <div class="local-panel">
+          <div class="tz-current">Current: <span id="tz-current">Loading…</span></div>
+          <div class="tz-row">
+            <select id="tz-select"><option value="">Loading…</option></select>
+            <button class="btn-sm success" onclick="setTimezone()">
+              <svg viewBox="0 0 24 24"><path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/></svg>
+              Set</button>
+            <button class="btn-sm" id="tz-detect-btn" onclick="detectTimezone()">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              Auto-detect</button>
+            <button class="btn-sm" id="time-sync-btn" onclick="syncTimeFromDevice()" title="Set the View's clock from this device - for venues with no internet">
+              <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+              Sync time</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field full-only">
+        <div class="section-label">Unit name</div>
+        <div class="local-panel">
+          <div style="display:flex; gap:8px">
+            <input id="unit-name-input" maxlength="24" placeholder="e.g. FOH, Stage Left, Green Room"
+                   style="flex:1; min-width:0; background:var(--surface2); border:1px solid var(--border2);
+                          border-radius:8px; color:var(--text); padding:9px 12px; font:inherit">
+            <button class="btn-sm" onclick="saveUnitName()">Save</button>
+          </div>
+          <div class="external-url-hint">Shown in other units' fleet lists and on Identify flashes.</div>
+        </div>
+      </div>
+
+      
+      <div class="field full-only" style="margin-bottom:0">
+        <div class="section-label">Downstage OS</div>
+        <div class="local-panel">
+          <div class="version-row" style="margin-top:0; padding-top:0; border-top:none">
+            <span class="version-tag" id="os-ver-installed">-</span>
+            <span class="version-tag" id="os-serial" style="color:var(--muted)"></span>
+            <span class="version-badge checking" id="os-ver-badge">Checking…</span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px">
+            <button class="btn-sm" id="os-update-btn" onclick="osUpdate()" style="display:none">Update</button>
+            <button class="btn-sm" id="os-check-btn" onclick="osRecheck()">Check</button>
+            <button class="btn-sm" onclick="osInstallFile()" title="Install a downloaded release archive - for venues with no internet">Install from file</button>
+            <input type="file" id="os-file-input" accept=".tar.gz,.tgz,application/gzip" style="display:none" onchange="osUpdateFromFile(this)">
+            <button class="btn-sm" onclick="window.location='/diagnostics'" title="Download a support diagnostics bundle">Diagnostics</button>
+          </div>
+          <div class="external-url-hint" id="os-update-note" style="display:none"></div>
+          <div id="patches-row" style="display:none; margin-top:12px; padding-top:12px; border-top:1px solid var(--border)">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap">
+              <span style="font-size:13px" id="patches-text"></span>
+              <button class="btn-sm" id="patches-apply-btn" onclick="applyPatches()" style="margin-left:auto">Install patches</button>
+            </div>
+            <div class="external-url-hint" id="patches-note" style="display:block; margin-top:6px">Tested by Downstage before they're offered. The display stays live; installs take a while on this hardware. Restart when convenient.</div>
+          </div>
+        </div>
+      </div>
+
+      </div>
+
+    </div>
+
+    <div class="card-footer full-only">
+      <div class="footer-info">
+        <span class="os-version" id="os-version-label"></span>
+        <div class="oss-credit">Built on <a href="https://www.getontime.no" target="_blank" rel="noopener">Ontime</a>, free open-source software (GPL v3) · <a href="https://github.com/cpvalente/ontime" target="_blank" rel="noopener">source</a></div>
+      </div>
+      <div class="footer-btns">
+        <button class="footer-btn" onclick="refreshDisplay()" title="Reload the display window - fixes a stuck or black screen">
+          <svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+          Refresh
+        </button>
+        <button class="footer-btn" id="power-btn" onclick="toggleDisplayPower()" title="Turn the HDMI output on/off so a TV can sleep">
+          <svg viewBox="0 0 24 24"><path d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"/></svg>
+          Display: On
+        </button>
+        <button class="footer-btn" onclick="openLogs()" title="View the setup log">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+          Logs
+        </button>
+        <button class="footer-btn" onclick="openEditor()" title="Open OnTime editor">
+          <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+          OnTime editor
+        </button>
+        <button class="footer-btn" onclick="restartPi()">
+          <svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+          Restart
+        </button>
+        <button class="footer-btn danger" onclick="shutdownPi()">
+          <svg viewBox="0 0 24 24"><path d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"/></svg>
+          Shutdown
+        </button>
+        <button class="footer-btn danger" onclick="resetKiosk()">Reset</button>
+        <button class="footer-btn danger" onclick="factoryReset()" title="Erase all user data - out-of-box state">Factory reset</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="a2hs-hint" style="display:none">
+    <button class="a2hs-open" onclick="a2hsShow()">
+      <svg viewBox="0 0 24 24"><path d="M12 2l4 4h-3v9h-2V6H8l4-4zM5 10v10h14V10h-2v8H7v-8H5z"/></svg>
+      Add to your home screen for one-tap access
+    </button>
+    <button class="a2hs-x" onclick="a2hsDismiss()" title="Don't show again">&times;</button>
+  </div>
+  <div id="a2hs-pop" style="display:none" onclick="if(event.target===this)this.style.display='none'">
+    <div class="a2hs-card">
+      <div class="a2hs-title">Add to Home Screen</div>
+      <div class="a2hs-steps" id="a2hs-steps"></div>
+      <button class="a2hs-close" onclick="document.getElementById('a2hs-pop').style.display='none'">Close</button>
+    </div>
+  </div>
+  <div class="brand-footer">
+    downstage.systems · © 2026 Downstage Systems LLC
+  </div>
+
+</div>
+
+
+<div class="modal-overlay" id="log-modal">
+  <div class="modal" style="max-width:640px;width:92vw">
+    <h3>Setup Log</h3>
+    <pre id="log-body" style="font-family:var(--font-mono);font-size:11px;color:var(--text);background:var(--bg);border:1px solid var(--border2);border-radius:8px;padding:12px;max-height:60vh;overflow:auto;white-space:pre-wrap;word-break:break-all;margin:10px 0">Loading…</pre>
+    <div class="modal-btns">
+      <button class="btn-sm" onclick="loadLogs()">Refresh</button>
+      <button class="btn-ghost" onclick="closeLogs()" style="font-size:13px;padding:10px 16px">Close</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal-overlay" id="wifi-modal">
+  <div class="modal">
+    <h3>Connect to Network</h3>
+    <p id="wifi-modal-ssid"></p>
+    <input type="password" id="wifi-password" placeholder="Password (leave blank if open)" autocomplete="off">
+    <div class="modal-btns">
+      <button class="btn-primary" onclick="wifiConnectConfirm()" style="font-size:13px;padding:10px 16px">
+        <svg viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3a4.237 4.237 0 00-6 0zm-4-4l2 2a7.074 7.074 0 0110 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+        Connect
+      </button>
+      <button class="btn-ghost" onclick="closeWifiModal()" style="font-size:13px;padding:10px 16px">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  let currentSource = "cleantimer";
+  let externalUrl   = "";
+  const cleanOpts = {
+    freeze:       true,
+    hideprogress: true,
+    hideclock:    true,
+    hidecards:    true,
+    hidephase:    true,
+    keycolour:    "000000",
+    timercolour:  "ffffff",
+  };
+
+  const IP_HISTORY = [];
+
+  function initIpHistory() {
+    if (!IP_HISTORY.length) return;
+    const btn      = document.getElementById('ip-history-btn');
+    const dropdown = document.getElementById('ip-history-dropdown');
+    btn.style.display = 'flex';
+    dropdown.innerHTML = IP_HISTORY.map(ip => `
+      <div class="ip-history-item" onclick="selectIpHistory('${ip}')">
+        <svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 00-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0013 21a9 9 0 000-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+        ${ip}
+      </div>`).join('');
+    document.addEventListener('click', e => {
+      if (!btn.contains(e.target)) dropdown.classList.remove('open');
+    });
+  }
+
+  function toggleIpHistory(e) {
+    e.stopPropagation();
+    document.getElementById('ip-history-dropdown').classList.toggle('open');
+  }
+
+  function selectIpHistory(ip) {
+    document.getElementById('ip').value = ip;
+    document.getElementById('ip-history-dropdown').classList.remove('open');
+  }
+
+  const SOURCE_LABELS = {
+    "cleantimer":     "Custom Timer",
+    "off":            "Off",
+    "/timer":         "Stage Timer",
+    "/countdown":     "Countdown",
+    "/backstage":     "Backstage",
+    "/studio":        "Studio Clock",
+    "/timeline":      "Timeline",
+    "/info":          "Public Info",
+    "/op":            "Operator",
+    "/cuesheet":      "Cue Sheet",
+    "/rundown":       "Rundown",
+    "external":       "External Viewer",
+    "pattern-card":   "Test Card",
+    "pattern-bars":   "SMPTE Bars",
+    "pattern-grid":   "Grid",
+    "pattern-ramp":   "Gray Ramp",
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initIpHistory();
+    refreshSourceGrid();
+    loadWifiStatus();
+    loadHotspotStatus();
+    loadTimezone();
+    fetchStatus();
+    loadDisplayPower();
+    loadNetwork();
+    setInterval(() => { if (!document.hidden) fetchStatus(true); }, 10000);
+  });
+
+  function refreshSourceGrid() {
+    document.querySelectorAll('.source-chip').forEach(chip => {
+      const sel = chip.dataset.source === currentSource;
+      const off = chip.dataset.source === 'off' && sel;
+      chip.classList.toggle('selected',     sel && !off);
+      chip.classList.toggle('selected-off', off);
+    });
+    const row = document.getElementById('external-url-row');
+    row.style.display = currentSource === 'external' ? '' : 'none';
+    if (currentSource === 'external') {
+      document.getElementById('external-url').value = externalUrl;
+    }
+  }
+
+  function toggleCleanOpt(name) {
+    cleanOpts[name] = !cleanOpts[name];
+    syncCleanOptToggles();
+    markDirty();
+  }
+  function syncCleanOptToggles() {
+    for (const name of ['freeze', 'hideprogress', 'hideclock', 'hidecards']) {
+      document.getElementById(`cleantimer-${name}-toggle`).className =
+        'toggle ' + (cleanOpts[name] ? 'on' : '');
+    }
+    for (const name of ['keycolour', 'timercolour']) {
+      document.getElementById(`cleantimer-${name}`).value = '#' + cleanOpts[name];
+    }
+  }
+
+  function setCleanColour(name, value) {
+    cleanOpts[name] = value.replace('#', '');
+    markDirty();
+  }
+
+  function selectSource(chip) {
+    currentSource = chip.dataset.source;
+    refreshSourceGrid();
+    if (currentSource === 'external') {
+      document.getElementById('external-url').focus();
+    }
+  }
+
+  async function loadPatches() {
+    try {
+      const r = await fetch('/system/patches/status');
+      renderPatchesRow(await r.json());
+    } catch {}
+  }
+  function renderPatchesRow(p) {
+    const row = document.getElementById('patches-row');
+    if (!row || !p) return;
+    if (p.state === 'running') {
+      row.style.display = '';
+      document.getElementById('patches-text').innerHTML = spinnerHTML(p.message || 'Installing patches…');
+      document.getElementById('patches-apply-btn').style.display = 'none';
+      return;
+    }
+    document.getElementById('patches-apply-btn').style.display = '';
+    if (p.available) {
+      row.style.display = '';
+      const txt = document.getElementById('patches-text');
+      txt.innerHTML = '<b>System patches available</b>';
+      txt.title = `Tested through ${p.tested_through}` + (p.notes ? ` - ${p.notes}` : '');
+    } else {
+      row.style.display = 'none';
+    }
+  }
+  async function applyPatches() {
+    if (!confirm('Install system patches?\n\nTested by Downstage. The display keeps running during the install - allow 30+ minutes on this hardware. Restart afterwards when convenient.\n\nAvoid doing this during a show.')) return;
+    const r = await fetch('/system/patches/apply', { method: 'POST' });
+    const d = await r.json();
+    if (!d.ok) { showToast(d.message, 'error'); return; }
+    showToast('Installing system patches - the display stays live…', 'info');
+    const t = setInterval(async () => {
+      try {
+        const rr = await fetch('/system/patches/status');
+        const p = await rr.json();
+        renderPatchesRow(p);
+        if (p.state === 'done')   { clearInterval(t); showToast(p.message, 'success'); }
+        if (p.state === 'failed') { clearInterval(t); showToast(p.message, 'error'); }
+      } catch {}
+    }, 6000);
+  }
+  loadPatches();
+  setInterval(loadPatches, 120000);
+
+  function renderOsPanel(d) {
+    const ver   = document.getElementById('os-ver-installed');
+    const badge = document.getElementById('os-ver-badge');
+    const btn   = document.getElementById('os-update-btn');
+    const note  = document.getElementById('os-update-note');
+    if (!ver) return;
+    ver.textContent = `v${d.os_version}`;
+    if (!d.os_checked) {
+      badge.className = 'version-badge checking'; badge.textContent = 'Checking…';
+    } else if (d.os_update_available) {
+      badge.className = 'version-badge available'; badge.textContent = `v${d.os_latest} available`;
+    } else {
+      badge.className = 'version-badge uptodate'; badge.textContent = 'Up to date';
+    }
+    btn.style.display = d.os_update_available ? '' : 'none';
+    if (d.os_update_result?.startsWith('rolled-back')) {
+      note.textContent = 'Last update failed and was rolled back automatically.';
+      note.style.display = '';
+    }
+  }
+
+
+  function osInstallFile() { document.getElementById('os-file-input').click(); }
+  async function osUpdateFromFile(input) {
+    const f = input.files[0];
+    if (!f) return;
+    if (!confirm(`Install Downstage OS from ${f.name}?\n\nThe setup service restarts during the install (displays are not interrupted). If the new version fails to start, the previous one is restored automatically.`)) { input.value = ''; return; }
+    showToast('Uploading update…', 'info');
+    const fd = new FormData();
+    fd.append('release', f);
+    try {
+      const r = await fetch('/os/update-file', { method: 'POST', body: fd });
+      const d = await r.json();
+      showToast(d.ok ? d.message : `Install failed: ${d.message}`, d.ok ? 'info' : 'error');
+      if (d.ok) setTimeout(() => fetchStatus(true), 10000);
+    } catch { showToast('Upload failed.', 'error'); }
+    input.value = '';
+  }
+
+  async function osRecheck() {
+    const b = document.getElementById('os-check-btn');
+    b.disabled = true; b.textContent = 'Checking…';
+    try { await fetch('/os/recheck', { method: 'POST' }); await fetchStatus(true); } catch {}
+    b.disabled = false; b.textContent = 'Check';
+  }
+
+  async function osUpdate() {
+    if (!confirm('Update Downstage OS?\n\nThe setup service restarts during the update (the display is not interrupted). If the new version fails to start, the previous one is restored automatically.')) return;
+    try {
+      const r = await fetch('/os/update', { method: 'POST', headers: {'Content-Type':'application/json'}, body: '{}' });
+      const d = await r.json();
+      if (!d.ok) { showToast(d.message, 'error'); return; }
+      showToast('Updating - this page will reload when the new version is up.', 'info');
+      const startVer = d.from || null;
+      let sawDown = false;
+      const poll = setInterval(async () => {
+        try {
+          const s = await (await fetch('/status', { cache: 'no-store' })).json();
+          if (s.os_version && (sawDown || (startVer && s.os_version !== startVer))) {
+            clearInterval(poll); location.reload();
+          }
+        } catch { sawDown = true; }
+      }, 3000);
+      setTimeout(() => location.reload(), 90000);
+    } catch { showToast('Network error.', 'error'); }
+  }
+
+  let watchdogOn = true;
+  let wdFallback = 'holding';
+  function markDirty() {}
+  function paintWdFallback() {
+    for (const k of ['holding', 'black']) {
+      const b = document.getElementById('wdfb-' + k);
+      if (b) b.classList.toggle('on', wdFallback === k);
+    }
+  }
+  function setWdFallback(v) { wdFallback = v; paintWdFallback(); }
+  document.addEventListener('DOMContentLoaded', syncCleanOptToggles);
+
+  function toggleWatchdog() {
+    watchdogOn = !watchdogOn;
+    document.getElementById('watchdog-toggle').className = 'toggle ' + (watchdogOn ? 'on' : '');
+    paintWdSub();
+  }
+  function paintWdSub() {
+    const s = document.getElementById('wd-sub');
+    if (s) s.classList.toggle('off', !watchdogOn);
+  }
+
+  function fetchT(url, ms = 4000) {
+    const c = new AbortController();
+    const t = setTimeout(() => c.abort(), ms);
+    return fetch(url, { cache: 'no-store', signal: c.signal }).finally(() => clearTimeout(t));
+  }
+  function renderFleet(d) {
+    const box = document.getElementById('fleet-panel');
+    if (!d.units || !d.units.length) {
+      box.innerHTML = '<div class="iface-none">' + (d.ts
+        ? 'No other Downstage units found on this network.'
+        : 'Press Scan to look for other Downstage units.') + '</div>';
+    } else {
+      box.innerHTML = d.units.map(u => {
+        const nm = u.name || u.product;
+        const bad = u.health_ok === false;
+        return '<div class="fu-card ' + (bad ? 'bad' : 'ok') + '">' +
+        '<div class="fu-head">' +
+          '<span class="idot' + (bad ? ' bad' : '') + '"></span>' +
+          '<img class="ithumb" src="/static/unit-' +
+            ((u.product || '').toLowerCase() === 'view' ? 'view' : 'one') + '.png" alt="">' +
+          '<div class="fu-id">' +
+            '<div class="fu-name">' + nm + (u.name ? '<span class="fu-prod">' + u.product + '</span>' : '') + '</div>' +
+            '<div class="fu-serial">' + u.serial + ' · v' + u.version +
+              (u.upd ? '<span class="iupdot" title="OS update available"></span>' : '') + '</div>' +
+          '</div>' +
+          '<div class="fu-btns">' +
+            '<button class="fleet-btn" onclick="fleetIdentify(\'' + u.ip + '\')" title="Flash this unit\'s name on its output">ID</button>' +
+            '<button class="fleet-btn" onclick="openPanel(\'http://' + u.ip + ':8080\', \'' + nm + '\')">Open</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="fu-meta">' +
+          '<div><div class="fu-lbl">Address</div>' +
+            '<div class="fu-ip" onclick="copyIp(\'' + u.ip + '\')" title="Click to copy">' + u.ip + '</div>' +
+            (u.kind ? '<div class="fu-sub">via ' + u.kind + '</div>' : '') + '</div>' +
+          '<div><div class="fu-lbl">Showing</div>' +
+            '<div class="fu-val">' + (u.showing || '—') + '</div></div>' +
+          '<div><div class="fu-lbl">Status</div>' +
+            '<div class="fu-val ' + (bad ? 'bad' : 'ok') + '">' + (bad ? u.health_why : 'All good') + '</div></div>' +
+        '</div></div>';
+      }).join('');
+    }
+    const fts = document.getElementById('fleet-ts');
+    if (fts) {
+      if (d.ts) {
+        const age = Math.max(0, Date.now() / 1000 - d.ts);
+        fts.textContent = 'Last scanned ' + (age < 90 ? 'just now'
+          : age < 5400 ? Math.round(age / 60) + ' min ago'
+          : age < 129600 ? Math.round(age / 3600) + ' h ago'
+          : Math.round(age / 86400) + ' days ago');
+      } else fts.textContent = '';
+    }
+  }
+  async function fleetScan() {
+    const btn = document.getElementById('fleet-scan-btn');
+    btn.disabled = true; btn.textContent = 'Scanning\u2026 (~10s)';
+    try { renderFleet(await (await fetch('/discover', { method: 'POST' })).json()); }
+    catch (e) { showToast('Scan failed.', 'error'); }
+    finally { btn.disabled = false; btn.textContent = 'Scan for Units'; }
+  }
+  (async () => {
+    try { renderFleet(await (await fetch('/discover/last')).json()); } catch (e) {}
+  })();
+  setInterval(async () => {
+    const pane = document.getElementById('tpane-network');
+    if (!pane || pane.offsetParent === null) return;
+    try { renderFleet(await (await fetch('/discover/refresh', { method: 'POST' })).json()); } catch (e) {}
+  }, 60000);
+  function ocNode(id, state, val) {
+    const el = document.getElementById(id);
+    el.className = 'oc-node' + (state ? ' ' + state : '');
+    el.querySelector('.n-tick').textContent = '';
+    el.querySelector('.n-val').textContent = val;
+  }
+  function renderOutputChain(d) {
+    if (!d.output || !document.getElementById('ocn-hdmi')) return;
+    const o = d.output;
+    const srcLabel = (typeof SOURCE_LABELS !== 'undefined' && SOURCE_LABELS[d.source]) || d.source || '—';
+    if (d.source === 'off') ocNode('ocn-content', '', 'Off');
+    else ocNode('ocn-content', 'ok', srcLabel);
+    ocNode('ocn-render', o.render.up ? 'ok' : 'bad',
+           o.render.up ? 'Success' : 'Not responding');
+    ocNode('ocn-hdmi', o.hdmi.connected ? 'ok' : 'bad',
+           o.hdmi.connected ? 'Live' + (o.hdmi.mode ? ' \u00b7 ' + o.hdmi.mode : '')
+                            : 'No display - check cable');
+    const dn = o.display.name || o.display.mfr;
+    ocNode('ocn-display', o.hdmi.connected ? 'ok' : '',
+           o.hdmi.connected ? (dn ? dn + ' detected' : 'Display detected') : '—');
+    const img = document.getElementById('oc-snap-img');
+    const nod = document.getElementById('oc-nodisp');
+    const pro = document.getElementById('oc-prompt');
+    window._lastOut = o;
+    const noDisp = !o.hdmi.connected;
+    nod.style.display = noDisp ? '' : 'none';
+    img.style.display = (!noDisp && img.src) ? '' : 'none';
+    pro.style.display = (!noDisp && !img.src) ? '' : 'none';
+  }
+  async function checkOutput() {
+    const btn = document.getElementById('oc-snap-btn');
+    const img = document.getElementById('oc-snap-img');
+    const ts  = document.getElementById('oc-snap-ts');
+    btn.disabled = true; btn.textContent = 'Capturing\u2026';
+    try {
+      const r = await fetch('/output/snapshot?t=' + Date.now());
+      if (!r.ok) throw new Error();
+      img.src = URL.createObjectURL(await r.blob());
+      const noDisp = window._lastOut && !window._lastOut.hdmi.connected;
+      img.style.display = noDisp ? 'none' : '';
+      document.getElementById('oc-prompt').style.display = 'none';
+      ts.textContent = 'Captured ' + new Date().toLocaleTimeString();
+      if (noDisp) showToast('Captured, but no display is connected - the output is dark.', 'info');
+    } catch (e) { showToast('Could not capture - kiosk not responding.', 'error'); }
+    finally { btn.disabled = false; btn.textContent = 'Check output'; }
+  }
+  async function identifyOutput() {
+    try {
+      const d = await (await fetch('/output/identify', { method: 'POST' })).json();
+      showToast(d.ok ? 'Unit name is on the output for 5 seconds.'
+                     : 'Kiosk not responding.', d.ok ? 'info' : 'error');
+    } catch (e) { showToast('Identify failed.', 'error'); }
+  }
+  async function saveUnitName() {
+    const v = document.getElementById('unit-name-input').value.trim();
+    try {
+      await fetch('/unit-name', { method: 'POST', headers: {'Content-Type':'application/json'},
+                                  body: JSON.stringify({ name: v }) });
+      showToast(v ? 'Unit name saved.' : 'Unit name cleared.', 'success');
+    } catch (e) { showToast('Could not save name.', 'error'); }
+  }
+  async function fleetIdentify(ip) {
+    try {
+      const d = await (await fetch('/fleet/identify', { method: 'POST',
+        headers: {'Content-Type':'application/json'}, body: JSON.stringify({ ip }) })).json();
+      showToast(d.ok ? 'Identify is flashing on that unit.' : 'Could not reach that unit.', d.ok ? 'info' : 'error');
+    } catch (e) { showToast('Identify failed.', 'error'); }
+  }
+  async function dismissUpdStrip() {
+    document.getElementById('upd-strip').style.display = 'none';
+    try { await fetch('/updates/dismiss', { method: 'POST' }); } catch (e) {}
+  }
+  const heroEsc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function heroSet(id, val, ctx, cls) {
+    const s = document.getElementById(id);
+    if (!s) return;
+    s.className = 'stat' + (cls ? ' ' + cls : '');
+    const v = document.getElementById(id + '-v'), c = document.getElementById(id + '-c');
+    if (v) v.textContent = val;
+    if (c) c.innerHTML = ctx || '';
+  }
+  function heroPaint(d) {
+    const nm = document.getElementById('hero-name');
+    if (nm && d.name) nm.textContent = d.name;
+    const host = 'downstage-v000'.replace(/\.local$/i, '') + '.local';
+    const sub = document.getElementById('hero-sub');
+    if (sub) sub.textContent = [d.serial, d.primary_ip || d.local_ip, host].filter(Boolean).join(' \u00b7 ');
+    const out = d.output || {}, hd = out.hdmi || {}, disp = out.display || {};
+    const showing = heroEsc(d.now_showing || '');
+    if (d.blackout) heroSet('st-out', 'Blackout', 'the output is black', 'bad');
+    else if (!hd.connected) heroSet('st-out', 'No display', showing ? showing + ' is ready' : 'plug a display in', 'bad');
+    else heroSet('st-out', 'Live', [showing, heroEsc([disp.name, hd.mode].filter(Boolean).join(' '))].filter(Boolean).join(' \u00b7 '), 'ok');
+    if (!d.ip) heroSet('st-ontime', 'Not set', 'its address goes in the OnTime tab', 'warn');
+    else if (d.connected) heroSet('st-ontime', 'Live', heroEsc(d.ip), 'ok');
+    else heroSet('st-ontime', 'Not found', heroEsc(d.ip), 'bad');
+    if (d.companion_remote) heroSet('st-comp', 'Linked', 'its Stream Decks, through Satellite', 'ok');
+    else heroSet('st-comp', 'Off', 'not linked', '');
+    const w = d.wifi || {};
+    heroSet('st-net', d.primary_kind || 'None', heroEsc(d.primary_ip || '') +
+      ((d.primary_kind || '') === 'WiFi' && w.dbm ? ' \u00b7 ' + w.dbm + ' dBm' : ''), d.primary_kind ? '' : 'bad');
+    const art = document.getElementById('hero-art');
+    if (art) {
+      art.className = 'hero-art ' + (d.blackout ? 'bad' : (d.health && d.health.ok === false) ? 'warn' : 'ok');
+      art.title = d.health && d.health.why ? d.health.why : 'All good';
+    }
+    const hb = document.getElementById('hero-blackout');
+    if (hb) { hb.classList.toggle('on', !!d.blackout); hb.textContent = d.blackout ? 'Blackout on' : 'Blackout'; }
+  }
+
+  async function fetchStatus(quiet = false) {
+    const bar = document.getElementById('status-bar');
+    const txt = document.getElementById('status-text');
+    if (!quiet) {
+      bar.className = 'status-bar checking';
+      txt.textContent = 'Checking…';
+    }
+    try {
+      const r = await fetchT('/status');
+      const d = await r.json();
+      document.getElementById('watchdog-bar').style.display = d.watchdog_override ? 'flex' : 'none';
+      if (window._clockSync) _clockSync(d.clock);
+      if (d.blackout !== undefined && d.blackout !== blackoutActive) { blackoutActive = d.blackout; renderBlackoutBtn(); }
+      if (_wasOffline) { location.reload(); return; }
+      _connFails = 0;
+      try { heroPaint(d); } catch (e) {}
+      renderInterfaces(d.interfaces, d.net_iface);
+      const pill = document.getElementById('inet-pill');
+      if (pill && d.portal && d.portal.internet !== null && d.portal.internet !== undefined) {
+        pill.style.display = '';
+        const ok = d.portal.internet === true;
+        pill.className = 'status-bar ' + (ok ? 'connected' : 'warn');
+        document.getElementById('inet-pill-text').textContent =
+          ok ? 'Internet' : (d.portal.detected ? 'Internet - portal' : 'No internet');
+      }
+      const pn = document.getElementById('portal-note');
+      if (pn) {
+        pn.style.display = d.portal?.detected ? '' : 'none';
+        if (d.portal?.detected) pn.textContent = d.portal.internet
+          ? 'Captive portal on the WiFi leg - internet flows over the other connection; nothing is affected.'
+          : 'Captive portal detected - the display works, but internet features are paused. If the unit ends up stranded here, it drops this network and starts its setup hotspot automatically within a few minutes.';
+      }
+      const inet = document.getElementById('inet-note');
+      if (inet) inet.style.display = (d.portal && d.portal.internet === false && !d.portal.detected) ? '' : 'none';
+      document.getElementById('upd-system')?.classList.toggle('on', !!d.os_update_available);
+      renderOutputChain(d);
+      const wp = document.getElementById('wifi-pill');
+      if (wp) {
+        if ((d.primary_kind || '') === 'Ethernet') {
+          wp.style.display = '';
+          wp.className = 'status-bar connected';
+          document.getElementById('wifi-pill-text').textContent = 'ETHERNET';
+        } else if (d.wifi && d.wifi.up) {
+          wp.style.display = '';
+          wp.className = 'status-bar ' + (d.wifi.concern ? 'warn' : 'connected');
+          document.getElementById('wifi-pill-text').textContent = 'WIFI — ' + d.wifi.dbm + ' dBm';
+        } else wp.style.display = 'none';
+      }
+      const tp = document.getElementById('temp-pill');
+      if (tp && d.cpu_temp != null && d.cpu_temp !== '') {
+        const t = Math.round(parseFloat(d.cpu_temp));
+        if (!isNaN(t)) {
+          tp.style.display = t >= 70 ? '' : 'none';
+          tp.className = 'status-bar ' + (t >= 80 ? 'disconnected' : 'warn');
+          document.getElementById('temp-pill-text').textContent =
+            'TEMP — ' + t + '°C' + (t >= 80 ? ' HOT' : '');
+        }
+      }
+      const hsp = document.getElementById('hotspot-pill');
+      if (hsp) {
+        if (d.hotspot_active) {
+          hsp.style.display = '';
+          hsp.className = 'status-bar warn';
+          document.getElementById('hotspot-pill-text').textContent = 'HOTSPOT — ON';
+        } else hsp.style.display = 'none';
+      }
+      const cq = document.getElementById('companion-quick');
+      if (cq) {
+        window._compIp = d.ip || '';
+        cq.style.display = d.companion_remote ? '' : 'none';
+      }
+      const bq = document.getElementById('blackout-btn-quick');
+      if (bq && d.output) {
+        bq.disabled = !d.output.hdmi.connected && !d.blackout;
+      }
+      const hp = document.getElementById('hdmi-pill');
+      if (hp && d.output) {
+        const ok = d.output.hdmi.connected;
+        hp.style.display = '';
+        hp.classList.toggle('connected', ok);
+        hp.classList.toggle('disconnected', !ok);
+        document.getElementById('hdmi-pill-text').textContent =
+          ok ? 'HDMI - OK' : 'HDMI - NO DISPLAY';
+      }
+      const uni = document.getElementById('unit-name-input');
+      if (uni && document.activeElement !== uni && !uni.dataset.dirty) uni.value = d.name || '';
+      window._wifiNow = d.wifi;
+      const wn = document.getElementById('wifi-note');
+      if (wn) {
+        if (d.wifi && d.wifi.concern) {
+          wn.style.display = '';
+          wn.textContent = d.wifi.concern + ' - the timer display may stutter or drop. '
+            + 'Consider ethernet, or moving the unit or access point.';
+        } else wn.style.display = 'none';
+      }
+      const us = document.getElementById('upd-strip');
+      if (us) {
+        if (d.os_checked && d.os_update_available && d.os_dismissed !== d.os_latest) {
+          us.style.display = '';
+          us.innerHTML = 'Update available: <span class="us-link" onclick="showSetupTab(\'system\')">Downstage OS</span>' +
+            '<span class="us-hide" onclick="dismissUpdStrip()" title="Hide until the next update">&times;</span>';
+        } else us.style.display = 'none';
+      }
+      const osEl = document.getElementById('os-version-label');
+      if (osEl && d.os_version) osEl.textContent = `Downstage OS v${d.os_version}`;
+      renderOsPanel(d);
+      if (d.serial) document.getElementById('os-serial').textContent = d.serial;
+      watchdogOn = d.watchdog ?? true;
+      paintWdSub();
+      if (!window._wdfbInit && d.watchdog_fallback) {
+        wdFallback = d.watchdog_fallback; paintWdFallback(); window._wdfbInit = true;
+      }
+      document.getElementById('watchdog-toggle').className = 'toggle ' + (watchdogOn ? 'on' : '');
+      lastServerIp = d.ip || '';
+      const qb = document.getElementById('show-quick');
+      if (qb) {
+        qb.classList.add('qb-live-tiles');
+        document.querySelectorAll('.show-quick .qb-ontime')
+          .forEach(b => { b.style.display = d.connected ? '' : 'none'; });
+      }
+      if (d.connected) {
+        bar.className = 'status-bar connected';
+        txt.textContent = 'OnTime';
+      } else if (d.ip) {
+        bar.className = 'status-bar disconnected';
+        txt.textContent = 'OnTime - Unreachable';
+      } else {
+        bar.className = 'status-bar disconnected';
+        txt.textContent = 'Not configured';
+      }
+    } catch {
+      bar.className = 'status-bar disconnected';
+      document.getElementById('status-text').textContent = 'Error checking status';
+      _connFails++;
+      const hb = document.getElementById('conn-hostname-btn');
+      if (hb && _connFails >= 6 && window.location.hostname !== 'downstage-v000.local') hb.style.display = '';
+      if (!_expectDown && _connFails >= 2) showConnRibbon('offline');
+      clearTimeout(_connRetry);
+      _connRetry = setTimeout(() => { if (!document.hidden) fetchStatus(true); }, 2500);
+    }
+  }
+
+  async function testConnection() {
+    const ip = document.getElementById('ip').value.trim();
+    if (!ip) { showToast('Enter an IP address first.', 'error'); return; }
+    showToast('Testing…', 'info');
+    try {
+      const r = await fetch('/check', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ip}) });
+      const d = await r.json();
+      showToast(d.ok ? `OnTime reachable at ${ip}:4001` : `Cannot reach ${ip}:4001`, d.ok ? 'success' : 'error');
+    } catch { showToast('Network error.', 'error'); }
+  }
+
+  async function connectServer() {
+    const ip = document.getElementById('ip').value.trim();
+    if (!ip) { showToast('Enter the OnTime server address first.', 'error'); return; }
+    const btn = document.getElementById('connect-btn');
+    btn.disabled = true; btn.textContent = 'Connecting…';
+    try {
+      const c = await (await fetch('/check', { method: 'POST',
+        headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ ip }) })).json();
+      if (!c.ok) { showToast(`Cannot reach OnTime at ${ip}:4001`, 'error'); return; }
+      const r = await fetch('/save', {
+        method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ ip, source: currentSource, external_url: externalUrl, watchdog: watchdogOn, watchdog_fallback: wdFallback }),
+      });
+      const d = await r.json();
+      if (d.ok) { showToast(`Connected to ${ip} - display updating.`, 'success'); setTimeout(fetchStatus, 2500); }
+      else showToast(d.error || 'Could not connect.', 'error');
+    } catch { showToast('Could not reach the unit.', 'error'); }
+    finally { btn.disabled = false; btn.textContent = 'Connect'; }
+  }
+
+  async function saveAndConnect() {
+    const ip = document.getElementById('ip').value.trim();
+    const needsOntime = !['config', 'off', 'external'].includes(currentSource);
+    if (needsOntime && !ip) { showToast('Enter an IP address first.', 'error'); return; }
+    if (currentSource === 'external' && !externalUrl) { showToast('Enter a URL for the external viewer.', 'error'); return; }
+    const btn = document.getElementById('save-btn');
+    btn.disabled = true;
+    btn.innerHTML = spinnerHTML('Applying…');
+    clearToast();
+    try {
+      const r = await fetch('/save', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ ip, source: currentSource, external_url: externalUrl, watchdog: watchdogOn, watchdog_fallback: wdFallback, cleantimer_freeze: cleanOpts.freeze, cleantimer_hideprogress: cleanOpts.hideprogress, cleantimer_hideclock: cleanOpts.hideclock, cleantimer_hidecards: cleanOpts.hidecards, cleantimer_hidephase: cleanOpts.hidephase, cleantimer_keycolour: cleanOpts.keycolour, cleantimer_timercolour: cleanOpts.timercolour }),
+      });
+      const d = await r.json();
+      d.ok ? showToast('Settings saved - display updating.', 'success') : showToast(d.error, 'error');
+      if (d.ok) setTimeout(fetchStatus, 3000);
+    } catch { showToast('Network error.', 'error'); }
+    finally {
+      btn.disabled = false;
+      btn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/></svg>Save &amp; Apply`;
+    }
+  }
+
+  let _wifiPendingSsid    = '';
+  let _wifiPendingSecured = false;
+
+  function sigClass(pct) {
+    if (pct >= 75) return 'sig-4';
+    if (pct >= 50) return 'sig-3';
+    if (pct >= 25) return 'sig-2';
+    return 'sig-1';
+  }
+
+  function renderWifiList(current, networks, hotspot = false) {
+    const el = document.getElementById('wifi-network-list');
+    const ssidEl = document.getElementById('wifi-current-ssid');
+    if (hotspot) {
+      ssidEl.innerHTML = `<span style="color:var(--amber)">Hotspot mode active - ${hotspotSsid}</span>`;
+    } else {
+      ssidEl.innerHTML = current
+        ? `<span class="wifi-ssid">${current}</span>`
+        : '<span style="color:var(--muted)">Not connected</span>';
+    }
+
+    if (!networks.length) {
+      el.innerHTML = hotspot
+        ? '<div class="wifi-empty">Hotspot running - press Scan to find networks to join</div>'
+        : '<div class="wifi-empty">No networks found</div>';
+      return;
+    }
+    el.innerHTML = networks.map(n => `
+      <div class="wifi-network ${n.active ? 'active' : ''}" onclick="wifiSelect('${n.ssid.replace(/'/g,"\\'")}', ${n.secured})">
+        <div class="wifi-signal ${sigClass(n.signal)}">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <span class="wifi-name">${n.ssid}</span>
+        ${n.secured ? `<svg class="wifi-lock" viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>` : ''}
+      </div>`).join('');
+  }
+
+  function renderSavedWifi(saved, current) {
+    const box = document.getElementById('wifi-saved');
+    if (!box) return;
+    if (!saved || !saved.length) { box.innerHTML = ''; return; }
+    box.innerHTML = '<div class="wifi-saved-label">Saved networks</div>' +
+      saved.map(function(n){
+        const isCur = n === current;
+        return '<div class="wifi-saved-row"><span class="wsname">' + n +
+          (isCur ? ' <span style="color:var(--accent)">· connected</span>' : '') + '</span>' +
+          (isCur ? '<button class="btn-mini" onclick="wifiDisconnect(\'' + n + '\')">Disconnect</button>' : '') +
+          '<button class="btn-mini danger" onclick="wifiForget(\'' + n + '\')">Forget</button></div>';
+      }).join('');
+  }
+  async function wifiForget(ssid) {
+    if (!confirm('Forget "' + ssid + '"?\n\nThe saved password is deleted - the unit will no longer auto-join this network.')) return;
+    const d = await (await fetch('/wifi/forget', { method: 'POST',
+      headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ ssid }) })).json();
+    showToast(d.ok ? 'Forgotten.' : (d.message || 'Could not forget.'), d.ok ? 'success' : 'error');
+    loadWifiStatus();
+  }
+  async function wifiDisconnect(ssid) {
+    if (!confirm('Disconnect from "' + ssid + '"?\n\nThe network stays saved. If this leaves no other connection, the setup hotspot comes up so the unit stays reachable.')) return;
+    const d = await (await fetch('/wifi/disconnect', { method: 'POST',
+      headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ ssid }) })).json();
+    showToast(d.ok ? (d.hotspot_raised ? 'Disconnected - hotspot is up.' : 'Disconnected.')
+                   : (d.message || 'Could not disconnect.'), d.ok ? 'success' : 'error');
+    setTimeout(loadWifiStatus, 2500);
+  }
+  async function wifiScan() {
+    const btn = document.getElementById('wifi-scan-btn');
+    btn.disabled = true;
+    btn.innerHTML = spinnerHTML('Scanning…');
+    document.getElementById('wifi-network-list').innerHTML = '<div class="wifi-empty">Scanning…</div>';
+    try {
+      const r = await fetch('/wifi/scan', { method: 'POST' });
+      const d = await r.json();
+      if (d.ok) { renderWifiList(d.current, d.networks, d.hotspot); renderSavedWifi(d.saved, d.current); }
+      else document.getElementById('wifi-network-list').innerHTML = `<div class="wifi-empty">Error: ${d.error || 'scan failed'}</div>`;
+    } catch {
+      document.getElementById('wifi-network-list').innerHTML = '<div class="wifi-empty">Network error</div>';
+    }
+    btn.disabled = false;
+    btn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>Scan`;
+  }
+
+  function wifiSelect(ssid, secured) {
+    _wifiPendingSsid    = ssid;
+    _wifiPendingSecured = secured;
+    if (secured) {
+      document.getElementById('wifi-modal-ssid').textContent = ssid;
+      document.getElementById('wifi-password').value = '';
+      document.getElementById('wifi-modal').classList.add('open');
+      setTimeout(() => document.getElementById('wifi-password').focus(), 100);
+    } else {
+      wifiDoConnect(ssid, '');
+    }
+  }
+
+  function closeWifiModal() {
+    document.getElementById('wifi-modal').classList.remove('open');
+  }
+
+  function wifiConnectConfirm() {
+    const pw = document.getElementById('wifi-password').value;
+    closeWifiModal();
+    wifiDoConnect(_wifiPendingSsid, pw);
+  }
+
+  async function wifiDoConnect(ssid, password) {
+    if (hotspotActive) {
+      if (!confirm(`Joining "${ssid}" will stop the hotspot (one radio - it can't do both).\n\nIf you're connected through the hotspot right now, you'll lose this page and can rejoin the device on "${ssid}"'s network. If the join fails, the hotspot restarts automatically.`)) return;
+    }
+    showToast(`Connecting to ${ssid}…${hotspotActive ? ' (stopping hotspot first)' : ''}`, 'info');
+    try {
+      const r = await fetch('/wifi/connect', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ssid, password }),
+      });
+      const d = await r.json();
+      if (d.ok) {
+        showToast(`Connected to ${ssid}`, 'success');
+        if (d.hotspot_stopped) { hotspotActive = false; updateHotspotUI(); }
+        wifiScan();
+      } else {
+        showToast(`Failed: ${d.message}`, 'error');
+        loadHotspotStatus();
+      }
+    } catch { showToast('Network error.', 'error'); }
+  }
+
+  let hotspotActive = false;
+  let hotspotSsid   = '';
+  let hotspotPass   = '';
+
+  function updateHotspotUI() {
+    document.getElementById('hotspot-ssid-label').textContent = hotspotSsid || '—';
+    const state = document.getElementById('hotspot-state');
+    state.textContent = hotspotActive ? 'On' : 'Off';
+    state.classList.toggle('on', hotspotActive);
+    document.getElementById('hotspot-btn').textContent = hotspotActive ? 'Stop' : 'Start';
+    if (hotspotActive) {
+      document.getElementById('wifi-current-ssid').innerHTML =
+        `<span style="color:var(--amber)">Hotspot mode active - ${hotspotSsid}</span>`;
+    }
+    const hint = document.getElementById('hotspot-hint');
+    if (hotspotActive) {
+      hint.innerHTML = `Broadcasting <code>${hotspotSsid}</code> · password <code>${hotspotPass || 'printed on the unit'}</code> · setup UI at <code>http://10.42.0.1:8080</code>. WiFi client is unavailable while the hotspot runs.`;
+      hint.style.display = '';
+    } else {
+      hint.style.display = 'none';
+    }
+  }
+
+  async function loadHotspotStatus() {
+    try {
+      const d = await (await fetch('/hotspot/status')).json();
+      hotspotActive = d.active; hotspotSsid = d.ssid; hotspotPass = d.pass;
+      updateHotspotUI();
+    } catch {}
+  }
+
+  async function toggleHotspot() {
+    const btn = document.getElementById('hotspot-btn');
+    if (!hotspotActive) {
+      if (!confirm(`Start hotspot ${hotspotSsid}?\n\nThe device will leave any WiFi network it is on. If you are connected over WiFi right now, rejoin via the hotspot (password: ${hotspotPass || 'printed on the unit'}) at http://10.42.0.1:8080 - or use ethernet.`)) return;
+    }
+    btn.disabled = true;
+    try {
+      const r = await fetch(hotspotActive ? '/hotspot/stop' : '/hotspot/start', { method: 'POST' });
+      const d = await r.json();
+      hotspotActive = d.active;
+      if (!d.ok && d.message) showToast(`Hotspot: ${d.message}`, 'error');
+      updateHotspotUI();
+      loadWifiStatus();
+      [3000, 9000, 16000].forEach(t => setTimeout(loadWifiStatus, t));
+    } catch {
+      showToast('Connection changed - rejoin via hotspot or ethernet.', 'warning');
+    }
+    btn.disabled = false;
+  }
+
+  document.getElementById('wifi-modal').addEventListener('click', function(e) {
+    if (e.target === this) closeWifiModal();
+  });
+  document.getElementById('log-modal').addEventListener('click', function(e) {
+    if (e.target === this) closeLogs();
+  });
+
+  document.getElementById('wifi-password').addEventListener('keydown', e => {
+    if (e.key === 'Enter') wifiConnectConfirm();
+  });
+
+  async function loadWifiStatus() {
+    try {
+      const r = await fetch('/wifi/status');
+      const d = await r.json();
+      if (d.ok) { renderWifiList(d.current, d.networks, d.hotspot); renderSavedWifi(d.saved, d.current); }
+    } catch {}
+  }
+
+
+  async function syncTimeFromDevice() {
+    const b = document.getElementById('time-sync-btn');
+    b.disabled = true;
+    try {
+      const r = await fetch('/system/set-time', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ epoch_ms: Date.now() }),
+      });
+      const d = await r.json();
+      showToast(d.ok ? `Pi clock set to ${d.now} (from this device)` : `Failed: ${d.message}`, d.ok ? 'success' : 'error');
+    } catch { showToast('Network error.', 'error'); }
+    b.disabled = false;
+  }
+
+  async function loadTimezone() {
+    try {
+      const [tzRes, listRes] = await Promise.all([fetch('/system/timezone'), fetch('/system/timezones')]);
+      const { timezone }  = await tzRes.json();
+      const { timezones } = await listRes.json();
+      document.getElementById('tz-current').textContent = timezone;
+      const sel = document.getElementById('tz-select');
+      sel.innerHTML = timezones.map(z =>
+        `<option value="${z}" ${z === timezone ? 'selected' : ''}>${z}</option>`
+      ).join('');
+    } catch { document.getElementById('tz-current').textContent = 'Unavailable'; }
+  }
+
+  async function setTimezone() {
+    const tz = document.getElementById('tz-select').value;
+    if (!tz) return;
+    showToast('Setting timezone…', 'info');
+    try {
+      const r = await fetch('/system/timezone', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ timezone: tz }),
+      });
+      const d = await r.json();
+      d.ok ? showToast(`Timezone set to ${d.timezone}`, 'success') : showToast(`Failed: ${d.message}`, 'error');
+      if (d.ok) document.getElementById('tz-current').textContent = d.timezone;
+    } catch { showToast('Network error.', 'error'); }
+  }
+
+  async function detectTimezone() {
+    const btn = document.getElementById('tz-detect-btn');
+    btn.disabled = true;
+    btn.innerHTML = spinnerHTML('Detecting…');
+    try {
+      const r = await fetch('/system/timezone/detect', { method: 'POST' });
+      const d = await r.json();
+      if (d.ok) {
+        document.getElementById('tz-current').textContent = d.timezone;
+        for (const opt of document.getElementById('tz-select').options) {
+          if (opt.value === d.timezone) { opt.selected = true; break; }
+        }
+        showToast(`Timezone auto-set to ${d.timezone}`, 'success');
+      } else {
+        showToast(`Detection failed: ${d.message}`, 'error');
+      }
+    } catch { showToast('Network error.', 'error'); }
+    btn.disabled = false;
+    btn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>Auto-detect`;
+  }
+
+
+  function factoryReset() {
+    const typed = prompt('FACTORY RESET\n\nThis erases WiFi credentials, OnTime projects, and logs. The unit keeps its serial and hotspot identity, then reboots - it will come back on ethernet or its fallback hotspot.\n\nType RESET to confirm:');
+    if (typed !== 'RESET') { if (typed !== null) showToast('Not confirmed - type RESET exactly.', 'warning'); return; }
+    fetch('/system/factory-reset', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ confirm: 'RESET' }),
+    }).then(r => r.json()).then(d =>
+      showToast(d.ok ? 'Factory reset started - unit is rebooting.' : `Failed: ${d.message}`, d.ok ? 'info' : 'error')
+    ).catch(() => showToast('Reset started (connection dropped).', 'info'));
+  }
+
+  let netMode = 'auto';
+  let netIface = null;
+  function setNetIface(i) { netIface = i; loadNetwork(); }
+  async function loadNetwork() {
+    try {
+      const d = await (await fetch('/network/info' + (netIface ? '?iface=' + netIface : ''))).json();
+      netIface = d.iface || netIface;
+      document.getElementById('net-if-eth')?.classList.toggle('active', netIface === 'eth0');
+      document.getElementById('net-if-wifi')?.classList.toggle('active', netIface !== 'eth0');
+      const ab = document.getElementById('net-apply-btn');
+      if (ab) ab.disabled = d.available === false;
+      if (d.available === false) showToast('No saved profile for that interface yet.', 'info');
+      netMode = d.method === 'manual' ? 'manual' : 'auto';
+      const ifaceName = { eth0: 'Ethernet', wlan0: 'Wi-Fi' }[d.iface] || d.iface || '—';
+      if (d.method === 'manual' && d.address) {
+        const [ip, prefix] = d.address.split('/');
+        document.getElementById('net-ip').value = ip || '';
+        const prefSel = document.getElementById('net-prefix');
+        prefSel.value = prefix || '24';
+        if (prefSel.value !== (prefix || '24')) prefSel.value = '24';
+        document.getElementById('net-gw').value = d.gateway || '';
+        document.getElementById('net-dns').value = (d.dns || '').replace(/,/g, ' ');
+      }
+      applyNetModeUI(netMode);
+    } catch {}
+  }
+  function applyNetModeUI(mode) {
+    netMode = mode;
+    document.getElementById('net-dhcp-btn').classList.toggle('active', mode === 'auto');
+    document.getElementById('net-static-btn').classList.toggle('active', mode === 'manual');
+    document.getElementById('net-static-fields').style.display = mode === 'manual' ? '' : 'none';
+  }
+  function setNetMode(mode) { applyNetModeUI(mode); }
+
+  async function applyNetwork() {
+    const body = { method: netMode, iface: netIface };
+    if (netMode === 'manual') {
+      body.ip     = document.getElementById('net-ip').value.trim();
+      body.prefix = parseInt(document.getElementById('net-prefix').value.trim() || '24', 10);
+      body.gateway= document.getElementById('net-gw').value.trim();
+      body.dns    = document.getElementById('net-dns').value.trim();
+      if (!body.ip) { showToast('Enter an IP address.', 'error'); return; }
+    }
+    if (!confirm(`Apply ${netMode === 'manual' ? 'static IP ' + body.ip : 'DHCP'}?\n\nYour connection to the unit will briefly drop. If the new setting is unreachable, the unit reverts automatically after 90 seconds - so a wrong value can't strand it.`)) return;
+    const btn = document.getElementById('net-apply-btn');
+    const note = document.getElementById('net-note');
+    btn.disabled = true; btn.textContent = 'Applying…';
+    note.style.display = ''; note.textContent = 'Applying - reconnecting to confirm…';
+    let resp;
+    try {
+      resp = await (await fetch('/network/apply', {
+        method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body),
+      })).json();
+    } catch { note.textContent = 'Apply request failed.'; btn.disabled = false; btn.textContent = 'Apply'; return; }
+    if (!resp.ok) { showToast(resp.message, 'error'); note.style.display='none'; btn.disabled = false; btn.textContent = 'Apply'; return; }
+    const bases = [];
+    if (resp.hostname) bases.push(`http://${resp.hostname}.local:8080`);
+    if (body.ip)       bases.push(`http://${body.ip}:8080`);
+    bases.push('');
+    const deadline = Date.now() + 80000;
+    (async function confirmLoop() {
+      while (Date.now() < deadline) {
+        for (const base of bases) {
+          try {
+            const r = await fetch(`${base}/network/confirm`, { method: 'POST', cache: 'no-store', signal: AbortSignal.timeout(3000) });
+            if (r.ok) {
+              note.textContent = `Confirmed - settings kept. Reach the unit at ${resp.hostname}.local:8080` + (body.ip ? ` or ${body.ip}:8080` : '') + '.';
+              btn.disabled = false; btn.textContent = 'Apply'; setTimeout(loadNetwork, 1500); return;
+            }
+          } catch {}
+        }
+        await new Promise(r => setTimeout(r, 4000));
+      }
+      note.textContent = 'Could not reach the unit at the new address - it has reverted to the previous settings. (Are you on the same subnet?)';
+      btn.disabled = false; btn.textContent = 'Apply'; setTimeout(loadNetwork, 2000);
+    })();
+  }
+
+  async function refreshDisplay() {
+    showToast('Reloading the display…', 'info');
+    await fetch('/refresh', { method: 'POST' });
+  }
+
+  async function identifyDisplay() {
+    showToast('Flashing the unit number on the screen…', 'info');
+    await fetch('/displays/identify', { method: 'POST' });
+  }
+
+  let displayOn = true;
+  async function loadDisplayPower() {
+    try {
+      const d = await (await fetch('/displays/power-status')).json();
+      displayOn = d.on;
+      renderDisplayPower();
+    } catch {}
+  }
+  function renderDisplayPower() {
+    const b = document.getElementById('power-btn');
+    if (b) b.lastChild.textContent = ` Display: ${displayOn ? 'On' : 'Off'}`;
+  }
+  async function toggleDisplayPower() {
+    const target = !displayOn;
+    if (!target && !confirm('Turn the HDMI output off?\n\nThe signal drops so a TV or projector can sleep. Turn it back on here or reboot to restore.')) return;
+    try {
+      const d = await (await fetch('/displays/power', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ on: target }),
+      })).json();
+      if (d.ok) { displayOn = target; renderDisplayPower();
+                  showToast(`Display ${target ? 'on' : 'off'}.`, 'success'); }
+      else showToast(d.message || 'Failed', 'error');
+    } catch { showToast('Network error.', 'error'); }
+  }
+
+  function openLogs() { document.getElementById('log-modal').classList.add('open'); loadLogs(); }
+  function closeLogs() { document.getElementById('log-modal').classList.remove('open'); }
+  async function loadLogs() {
+    const el = document.getElementById('log-body');
+    el.textContent = 'Loading…';
+    try {
+      const d = await (await fetch('/logs?lines=250')).json();
+      el.textContent = d.log || '(empty)';
+      el.scrollTop = el.scrollHeight;
+    } catch { el.textContent = '(failed to load log)'; }
+  }
+
+  function openEditor() {
+    const ip = document.getElementById('ip').value.trim();
+    if (!ip) { showToast('Set the OnTime server IP first.', 'error'); return; }
+    openExternal(`http://${ip}:4001/editor/`);
+  }
+
+  async function restartPi() {
+    if (!confirm('Restart the View? The kiosk will be offline for ~30 seconds.')) return;
+    _expectDown = true;
+    showConnRibbon('restart');
+    await fetch('/system/restart', { method: 'POST' });
+  }
+
+  async function shutdownPi() {
+    if (!confirm('Shut down the View? You will need to physically power it back on.')) return;
+    _expectDown = true;
+    showConnRibbon('shutdown');
+    await fetch('/system/shutdown', { method: 'POST' });
+  }
+
+  async function resetKiosk() {
+    if (!confirm('Clear all settings and close the kiosk window?')) return;
+    await fetch('/reset', { method: 'POST' });
+    currentSource = '/timer';
+    refreshSourceGrid();
+    showToast('Reset complete.', 'info');
+    setTimeout(fetchStatus, 1000);
+  }
+
+  const ICONS = {
+    error:   `<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>`,
+    success: `<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14l-4-4 1.41-1.41L10 13.17l6.59-6.59L18 8l-8 8z"/></svg>`,
+    info:    `<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>`,
+    warning: `<svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>`,
+  };
+
+  let _toastTimer = null;
+  let lastServerIp = '';
+  let _prePatternSource = null;
+  async function toggleTestPattern() {
+    const btn = document.getElementById('testpattern-btn');
+    const goingToPattern = currentSource !== 'pattern-card';
+    if (goingToPattern) _prePatternSource = currentSource;
+    const target = goingToPattern ? 'pattern-card' : (_prePatternSource || 'cleantimer');
+    if (btn) btn.disabled = true;
+    try {
+      const r = await fetch('/save', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ ip: document.getElementById('ip').value.trim(),
+                               source: target, external_url: externalUrl, watchdog: watchdogOn, watchdog_fallback: wdFallback }),
+      });
+      const d = await r.json();
+      if (d.ok) {
+        currentSource = target;
+        document.querySelectorAll('.source-chip').forEach(c =>
+          c.classList.toggle('selected', c.dataset.source === target));
+        showToast(goingToPattern ? 'Test card on the display - press again to restore.'
+                                 : 'Display restored.', 'success');
+      } else showToast(d.error || 'Could not switch.', 'error');
+    } catch { showToast('Network error.', 'error'); }
+    if (btn) btn.disabled = false;
+  }
+
+  let blackoutActive = false;
+  async function blackout() {
+    const d = await (await fetch('/blackout', { method: 'POST',
+      headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ on: !blackoutActive }) })).json();
+    if (d.ok) { blackoutActive = d.blackout; renderBlackoutBtn(); 
+      showToast(blackoutActive ? 'Display blacked out.' : 'Display resumed.', blackoutActive ? 'warning' : 'success'); }
+  }
+  function renderBlackoutBtn() {
+    const b = document.getElementById('blackout-btn-quick');
+    if (!b) return;
+    b.classList.toggle('flashing', blackoutActive);
+    const lbl = document.getElementById('blackout-label-quick');
+    if (lbl) lbl.textContent = blackoutActive ? 'Resume' : 'Blackout';
+  }
+  function quickOpen(path) {
+    const host = lastServerIp || document.getElementById('ip').value.trim();
+    if (!host) return;
+    const titles = { '/editor/': 'OnTime editor', '/timercontrol': 'Timer Control',
+                     '/messagecontrol': 'Message Control' };
+    openPanel(`http://${host}:4001${path}`, titles[path] || 'OnTime');
+  }
+
+  function setViewMode(m) {
+    document.body.classList.toggle('show-mode', m === 'show');
+    document.getElementById('view-tab-show').classList.toggle('active', m === 'show');
+    document.getElementById('view-tab-full').classList.toggle('active', m !== 'show');
+    for (const [id, on] of [['hero-mode-full', m !== 'show'], ['hero-mode-show', m === 'show']]) {
+      const b = document.getElementById(id);
+      if (b) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+    }
+    try { localStorage.setItem('dsv-view-mode', m); } catch (e) {}
+  }
+  try { setViewMode(localStorage.getItem('dsv-view-mode') || 'full'); } catch (e) {}
+
+  function showToast(msg, type) {
+    const el = document.getElementById('toast');
+    el.innerHTML = (ICONS[type] || '') + `<span>${msg}</span>`;
+    el.className = `toast ${type}`;
+    clearTimeout(_toastTimer);
+    _toastTimer = setTimeout(clearToast, (type === 'error' || type === 'warning') ? 6000 : 3500);
+  }
+  function clearToast() {
+    clearTimeout(_toastTimer);
+    document.getElementById('toast').className = 'toast';
+  }
+  function spinnerHTML(label) {
+    return `<svg class="spin" viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 14.96 20 13.54 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 9.04 4 10.46 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>${label}`;
+  }
+</script>
+<script>
+  (function () {
+    const ua = navigator.userAgent;
+    const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isAndroid = /Android/.test(ua);
+    const standalone = window.navigator.standalone === true ||
+      window.matchMedia('(display-mode: standalone)').matches;
+    let dismissed = false;
+    try { dismissed = localStorage.getItem('ds-a2hs-dismissed') === '1'; } catch (e) {}
+    if ((isIOS || isAndroid) && !standalone && !dismissed) {
+      document.getElementById('a2hs-hint').style.display = 'flex';
+    }
+    window.a2hsShow = function () {
+      const steps = isIOS
+        ? 'In Safari, tap the <b>Share</b> button (the square with an arrow), scroll down, and tap <b>Add to Home Screen</b>.'
+        : 'In Chrome, tap the <b>&#8942;</b> menu (top right), then tap <b>Add to Home screen</b>.';
+      document.getElementById('a2hs-steps').innerHTML =
+        steps + '<br><br>The page becomes an app icon - one tap from your home screen next time.';
+      document.getElementById('a2hs-pop').style.display = 'flex';
+    };
+    window.a2hsDismiss = function () {
+      document.getElementById('a2hs-hint').style.display = 'none';
+      try { localStorage.setItem('ds-a2hs-dismissed', '1'); } catch (e) {}
+    };
+  })();
+</script>
+<script>
+  function copyAddr() {
+    const addr = 'http://' + window.location.host + '/';
+    const done = () => showToast('Address copied — ' + addr, 'success');
+    const pop = document.getElementById('qr-pop');
+    if (pop.style.display === 'none') {
+      const img = document.getElementById('qr-img');
+      img.onerror = () => { pop.style.display = 'none'; };
+      img.src = '/qr.png?' + Date.now();
+      pop.style.display = '';
+      setTimeout(() => document.addEventListener('click', function closeQr(e) {
+        if (!pop.contains(e.target)) { pop.style.display = 'none'; document.removeEventListener('click', closeQr); }
+      }), 0);
+    } else {
+      pop.style.display = 'none';
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(addr).then(done);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = addr; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      ta.remove();
+    }
+  }
+  function showSetupTab(t) {
+    document.body.dataset.page = t;
+    for (const x of ['display', 'ontime', 'network', 'system']) {
+      document.getElementById('tpane-' + x)?.classList.toggle('on', x === t);
+      document.getElementById('stab-' + x)?.classList.toggle('on', x === t);
+    }
+    if (window.scrollY > 0) window.scrollTo(0, 0);
+    try { localStorage.setItem('dsv-setup-tab', t); } catch (e) {}
+  }
+  function pillGo(tab) { setViewMode('full'); showSetupTab(tab); }
+  try {
+    const qt = new URLSearchParams(location.search).get('tab');
+    const ok = ['display', 'ontime', 'network', 'system'];
+    showSetupTab(ok.includes(qt) ? qt : (localStorage.getItem('dsv-setup-tab') || 'display'));
+  } catch (e) { showSetupTab('display'); }
+  function renderInterfaces(list, primary) {
+    const box = document.getElementById('iface-panel');
+    if (!box) return;
+    if (!list || !list.length) { box.innerHTML = '<div class="iface-none">No network connection - check the cable or join WiFi below.</div>'; return; }
+    box.innerHTML = list.map(function(i){
+      const ll = i.ip.indexOf('169.254.') === 0;
+      const isPrim = i.iface === primary && !ll;
+      const tag = isPrim ? '<span class="iprim">PRIMARY</span>'
+                : ll ? '<span class="inote" title="Self-assigned address - nothing answered DHCP on this port">no DHCP</span>' : '';
+      let sig = '';
+      if (i.kind === 'WiFi' && window._wifiNow && window._wifiNow.up)
+        sig = '<span class="inote">' + window._wifiNow.dbm + ' dBm</span>';
+      return '<div class="iface-row' + (isPrim ? '' : ' isec') + '">' +
+        '<span class="idot' + (ll ? ' warn' : '') + '"></span>' +
+        '<span class="ikind">' + i.kind + '</span>' +
+        '<span class="iip" onclick="copyIp(\'' + i.ip + '\')" title="Click to copy this address">' + i.ip + '</span>' + tag + sig +
+        '<span class="idev">' + i.iface + '</span></div>';
+    }).join('');
+  }
+  function cleanServerAddr(v) {
+    v = v.trim();
+    v = v.replace(/^[a-z]+:\/\//i, '');
+    v = v.split('/')[0];
+    v = v.split(':')[0];
+    return v;
+  }
+  function copyIp(ip) {
+    const ta = document.createElement('textarea');
+    ta.value = ip; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast('Copied ' + ip, 'success'); } catch (e) {}
+    ta.remove();
+  }
+  const _panels = {};
+  let _activePanel = null;
+  let _panelScrollY = 0;
+
+  function openPanel(url, title) {
+    title = title || 'Panel';
+    let pn = _panels[title];
+    if (!pn) {
+      const f = document.createElement('iframe');
+      f.title = title;
+      f.src = url;
+      document.getElementById('emu-frames').appendChild(f);
+      pn = _panels[title] = { frame: f, url };
+    } else if (pn.url !== url) {
+      pn.url = url;
+      pn.frame.src = url;
+    }
+    _activePanel = title;
+    renderPanelTabs();
+    const ov = document.getElementById('emu-overlay');
+    if (!ov.classList.contains('on')) {
+      ov.classList.add('on');
+      _panelScrollY = window.scrollY;
+      document.body.style.top = `-${_panelScrollY}px`;
+      document.body.classList.add('panel-open');
+    }
+  }
+
+  function renderPanelTabs() {
+    const bar = document.getElementById('emu-tabs');
+    bar.innerHTML = '';
+    for (const k of Object.keys(_panels)) {
+      const t = document.createElement('div');
+      t.className = 'emu-tab' + (k === _activePanel ? ' on' : '');
+      t.onclick = () => { _activePanel = k; renderPanelTabs(); };
+      t.append(k);
+      const x = document.createElement('span');
+      x.className = 'etx'; x.textContent = '\u00d7';
+      x.title = 'Close this tool (its state is lost)';
+      x.onclick = (e) => { e.stopPropagation(); closePanelTab(k); };
+      t.appendChild(x);
+      bar.appendChild(t);
+      _panels[k].frame.style.display = (k === _activePanel) ? '' : 'none';
+    }
+  }
+
+  function closePanelTab(k) {
+    const pn = _panels[k];
+    if (pn) { pn.frame.remove(); delete _panels[k]; }
+    if (_activePanel === k) _activePanel = Object.keys(_panels)[0] || null;
+    if (!_activePanel) hidePanel();
+    else renderPanelTabs();
+  }
+
+  function hidePanel() {
+    document.getElementById('emu-overlay').classList.remove('on');
+    document.body.classList.remove('panel-open');
+    document.body.style.top = '';
+    window.scrollTo(0, _panelScrollY);
+  }
+  const CLOSER_ALIAS = hidePanel;
+
+  function emuRefresh() {
+    if (!_activePanel || !_panels[_activePanel]) return;
+    const f = _panels[_activePanel].frame;
+    f.src = f.src;
+  }
+  document.addEventListener('keydown', (e) => {
+    if (!document.body.classList.contains('panel-open')) return;
+    if (e.key === 'F5' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'r')) {
+      e.preventDefault();
+      emuRefresh();
+    }
+  });
+  function emuPopOut() {
+    if (!_activePanel) return;
+    const u = _panels[_activePanel].url;
+    closePanelTab(_activePanel);
+    openExternal(u);
+  }
+  function closePanel() { hidePanel(); }
+  let _connFails = 0, _expectDown = false, _wasOffline = false, _connRetry = null;
+  const _CONN_COPY = {
+    shutdown: ['Device shutting down', 'safe to unplug once the panel shows the farewell screen'],
+    restart:  ['Device restarting',    'the page reloads automatically when it returns'],
+    offline:  ['Unit unreachable',     'powered off or off the network - reconnecting…'],
+  };
+  function showConnRibbon(mode) {
+    const r = document.getElementById('conn-ribbon');
+    _wasOffline = true;
+    r.className = 'on' + (mode === 'shutdown' ? ' shutdown' : '');
+    const [label, sub] = _CONN_COPY[mode] || _CONN_COPY.offline;
+    document.getElementById('conn-label').textContent = label;
+    document.getElementById('conn-sub').textContent = sub;
+    document.body.classList.add('conn-ribboned');
+  }
+  function openExternal(url) {
+    const a = document.createElement('a');
+    a.href = url; a.target = '_blank'; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  (function () {
+    const spin = document.getElementById('ptr-spin');
+    const THRESH = 40;
+    let startY = null, d = 0;
+    document.addEventListener('touchstart', function (e) {
+      if (document.body.classList.contains('panel-open')) { startY = null; return; }
+      startY = (window.scrollY <= 0) ? e.touches[0].clientY : null;
+      d = 0;
+    }, { passive: true });
+    document.addEventListener('touchmove', function (e) {
+      if (startY === null) return;
+      const pull = e.touches[0].clientY - startY;
+      if (pull <= 0 || window.scrollY > 0) { d = 0; spin.style.top = '-54px'; spin.classList.remove('armed'); return; }
+      d = Math.min(pull * 0.5, 110);
+      spin.style.top = (d - 54) + 'px';
+      spin.classList.toggle('armed', d >= THRESH);
+    }, { passive: true });
+    document.addEventListener('touchend', function () {
+      if (startY !== null && d >= THRESH && window.scrollY <= 0) {
+        spin.classList.remove('armed'); spin.classList.add('loading');
+        spin.style.top = '14px';
+        location.reload();
+      } else {
+        spin.style.top = '-54px'; spin.classList.remove('armed');
+      }
+      startY = null; d = 0;
+    }, { passive: true });
+  })();
+</script>
+<script>
+  (function () {
+    const f = document.getElementById('ip');
+    if (f) f.addEventListener('input', () => {
+      const c = cleanServerAddr(f.value);
+      if (c !== f.value.trim() && (f.value.includes('/') || f.value.includes(':'))) f.value = c;
+    });
+  })();
+  (function () {
+    let sync = null;
+    window._clockSync = function (c) {
+      if (c && typeof c.epoch === 'number') sync = { epoch: c.epoch, off: c.offset_min || 0, at: performance.now() };
+    };
+    setInterval(function () {
+      if (!sync) return;
+      const now = sync.epoch + (performance.now() - sync.at) / 1000;
+      const d = new Date((now + sync.off * 60) * 1000);
+      let h = d.getUTCHours();
+      const ap = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      const mm = String(d.getUTCMinutes()).padStart(2, '0');
+      const ss = String(d.getUTCSeconds()).padStart(2, '0');
+      document.getElementById('header-clock').textContent = h + ':' + mm + ':' + ss + ' ' + ap;
+    }, 1000);
+  })();
+</script>
+</body>
+</html>
