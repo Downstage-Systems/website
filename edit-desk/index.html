@@ -18,7 +18,7 @@
   <link rel="preload" href="/static/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/static/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/static/site.css?v=59">
-  <link rel="stylesheet" href="/static/edit-desk.css?v=1">
+  <link rel="stylesheet" href="/static/edit-desk.css?v=2">
   <!-- Privacy-friendly analytics by Plausible -->
   <script async src="https://plausible.io/js/pa-8Agy4m7WfwwPipnyAifq0.js"></script>
   <script>
@@ -148,6 +148,22 @@
         <li>Opening Keynote trimmed.srt <span>Captions</span></li>
         <li>Opening Keynote trimmed.txt <span>Transcript</span></li>
       </ul>
+    </article>
+    <article class="app-feat wide" id="flags" data-rise>
+      <h3>It flags issues in your recordings</h3>
+      <p>Edit Desk listens to the part you keep and marks the moments worth a second look, on iPhone and iPad. Tap a mark to play it. Nothing is cut for you: you decide, or tell it the moment is fine.</p>
+      <div class="flagline" aria-hidden="true"><i class="a" style="left:18%"></i><i class="a" style="left:41%"></i><i class="p" style="left:57%"></i><i class="a" style="left:83%"></i></div>
+      <ul class="flags">
+        <li><b>A mic that cuts out</b><span>The mic cuts out for 1.4 s</span></li>
+        <li><b>Sound that drops to silence</b><span>The sound drops out twice, first at 12:07</span></li>
+        <li><b>Clipping</b><span>The sound clips in 4 places: it was recorded too hot</span></li>
+        <li class="p"><b>Strong language</b><span>Language to check in 2 places (1 strong), first at 18:32</span></li>
+        <li><b>A black picture</b><span>The picture is black for part of the talk</span></li>
+        <li><b>A start or end that looks off</b><span>There is talking before the start it picked</span></li>
+        <li><b>A very quiet recording</b><span>Turning it up this far brings the room noise with it</span></li>
+        <li><b>Nothing to trim</b><span>No talk found in the sound</span></li>
+      </ul>
+      <p class="fine">Language is checked in the transcript, so it needs on-device transcription, and it knows English words. Strong words are starred out in the transcript and captions. Turn on Just trim to skip the flags.</p>
     </article>
     <article class="app-feat wide" data-rise style="padding-bottom:0">
       <h3>Unplug without the worry</h3>

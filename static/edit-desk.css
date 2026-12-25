@@ -65,6 +65,18 @@
 .files { flex: 1; display: grid; align-content: end; gap: 10px; margin: 28px 0 36px; list-style: none; }
 .files li { display: flex; justify-content: space-between; gap: 12px; padding: 13px 16px; border-radius: 12px; background: #211A2A; font-size: 15px; overflow-wrap: anywhere; }
 .files li span { color: var(--dim); flex: none; }
+.flagline { position: relative; height: 54px; margin: 26px 0 6px; border-radius: 12px; background: repeating-linear-gradient(90deg, #3a2d47 0 3px, transparent 3px 7px) center / 100% 46% no-repeat, #211A2A; }
+.flagline i { position: absolute; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: var(--amber); }
+.flagline i::before { content: ""; position: absolute; top: -5px; left: -4.5px; width: 12px; height: 12px; border-radius: 50%; background: inherit; }
+.flagline i.p { background: #FF7AB6; }
+.flags { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 18px 0 20px; }
+.flags li { padding: 14px 16px; border-radius: 12px; background: #211A2A; border-left: 3px solid var(--amber); display: grid; gap: 4px; align-content: start; }
+.flags li.p { border-left-color: #FF7AB6; }
+.flags b { font-size: 16px; font-weight: 600; }
+.flags span { font-size: 14px; line-height: 1.35; color: var(--dim); }
+.ed .app-feat p.fine { font-size: 14px; }
+@media (max-width: 1000px) { .flags { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .flags { grid-template-columns: 1fr; } }
 
 /* phones */
 .phones { max-width: 1024px; margin: 0 auto; display: grid; grid-template-columns: 250px 250px minmax(0, 1fr); gap: 36px; align-items: center; justify-content: center; }
