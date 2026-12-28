@@ -18,7 +18,7 @@
   <link rel="preload" href="/static/fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/static/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/static/site.css?v=59">
-  <link rel="stylesheet" href="/static/autoop.css?v=1">
+  <link rel="stylesheet" href="/static/autoop.css?v=3">
   <!-- Privacy-friendly analytics by Plausible -->
   <script async src="https://plausible.io/js/pa-8Agy4m7WfwwPipnyAifq0.js"></script>
   <script>
@@ -62,29 +62,12 @@
   </div>
   <p class="later">Coming to the Mac App Store. $9.99.</p>
 
-  <div class="demo" id="demo">
-    <div class="views">
-      <div class="view a"><div class="tag"><i>A</i> <b id="name-a">Waist up</b></div><canvas id="cv-a" role="img" aria-label="A close-up that follows a speaker as they walk across the stage"></canvas></div>
-      <div class="side">
-        <div class="view"><div class="tag">Your wide <span>the only camera</span></div><canvas id="cv-w" role="img" aria-label="The whole stage from one fixed camera, with a red and a blue frame moving over it"></canvas></div>
-        <div class="view b"><div class="tag"><i>B</i> <b id="name-b">Head to toe</b></div><canvas id="cv-b" role="img" aria-label="A second, wider shot of the same speaker"></canvas></div>
-      </div>
-    </div>
-    <div class="line">
-      <button class="play" id="play" type="button" aria-label="Pause the pictures"><svg class="hold" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="4.5" height="14" rx="1"/><rect x="11.5" y="3" width="4.5" height="14" rx="1"/></svg><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z"/></svg></button>
-      <div class="strip"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><g id="walks"></g><path class="who" id="who"/><path class="cb" id="cb"/><path class="ca" id="ca"/></svg><b id="head"></b><input id="seek" type="range" min="0" max="100" value="0" aria-label="Move through the recording"></div>
-    </div>
-    <div class="keys" aria-hidden="true"><span class="p">The speaker</span><span>Camera A</span><span class="kb">Camera B</span></div>
-    <div class="knobs">
-      <div role="group" aria-labelledby="k1"><h3 id="k1">Shot</h3><div class="opts">
-        <button type="button" data-k="size" data-v="chest">Chest up</button><button type="button" data-k="size" data-v="waist">Waist up</button><button type="button" data-k="size" data-v="knees">Knees up</button><button type="button" data-k="size" data-v="toe">Head to toe</button>
-      </div></div>
-      <div role="group" aria-labelledby="k2"><h3 id="k2">Style</h3><div class="opts">
-        <button type="button" data-k="op" data-v="pro">The Old Pro</button><button type="button" data-k="op" data-v="espresso">Triple Espresso</button><button type="button" data-k="op" data-v="sam">Sleepy Sam</button><button type="button" data-k="op" data-v="first">First Day</button>
-      </div><p class="say-op" id="say-op" role="status"></p></div>
-    </div>
-  </div>
-  <p class="drawn">A drawing you can play with, not the app itself. Pick a shot, change the style, drag the line.</p>
+  <!-- FOOTAGE SLOT: replace this figure with the real wide and the close-ups from it -->
+  <figure class="stage">
+    <canvas id="stage" role="img" aria-label="An empty stage from one fixed camera. A red frame and a blue frame follow a spotlight across it."></canvas>
+    <button class="play" id="play" type="button" aria-label="Pause the picture"><svg class="hold" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="4.5" height="14" rx="1"/><rect x="11.5" y="3" width="4.5" height="14" rx="1"/></svg><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z"/></svg></button>
+    <figcaption>One wide shot. Two more angles inside it.</figcaption>
+  </figure>
 </section>
 
 <section class="sec light" id="how" aria-labelledby="how-h">
@@ -102,14 +85,14 @@
 <section class="sec dark" id="sizes" aria-labelledby="sz-h">
   <div class="head" data-rise>
     <h2 id="sz-h">One camera. Pick your lens later.</h2>
-    <p>The same moment at four sizes. Run two at once, each with its own framing and its own way of moving.</p>
+    <p>Four sizes from the same recording. Run two at once, each with its own framing and its own way of moving.</p>
   </div>
-  <div class="sizes">
-    <div data-rise><canvas data-scene="talk" data-size="chest" data-at="9" role="img" aria-label="Chest up"></canvas><h3>Chest up</h3><p>For the line that matters</p></div>
-    <div data-rise style="--i:1"><canvas data-scene="talk" data-size="waist" data-at="9" role="img" aria-label="Waist up"></canvas><h3>Waist up</h3><p>Room for the hands</p></div>
-    <div data-rise style="--i:2"><canvas data-scene="talk" data-size="knees" data-at="9" role="img" aria-label="Knees up"></canvas><h3>Knees up</h3><p>For a walk and talk</p></div>
-    <div data-rise style="--i:3"><canvas data-scene="talk" data-size="toe" data-at="9" role="img" aria-label="Head to toe"></canvas><h3>Head to toe</h3><p>The whole performance</p></div>
-  </div>
+  <ul class="sizes">
+    <li><h3>Chest up</h3><p>For the line that matters</p></li>
+    <li><h3>Waist up</h3><p>Room for the hands</p></li>
+    <li><h3>Knees up</h3><p>For a walk and talk</p></li>
+    <li><h3>Head to toe</h3><p>The whole performance</p></li>
+  </ul>
 </section>
 
 <section class="sec" id="moves" aria-labelledby="mv-h">
@@ -118,16 +101,14 @@
     <p>The habits are borrowed from good camera operators: set the shot, wait, and move when there's a reason.</p>
   </div>
   <div class="moves">
-    <article class="move wide" data-rise>
+    <article class="move" data-rise>
       <div><h3>It sees the handoff coming</h3><p>One person walks off as the next walks on. AutoOp eases out, lets the new person into the shot, picks them up and settles back in. You set how long it takes.</p><p>Two people sharing the stage? Give each one a camera.</p></div>
-      <div class="pic"><canvas data-scene="handoff" data-size="waist" data-at="3" role="img" aria-label="The camera widens as one speaker leaves and another arrives, then settles on the new speaker"></canvas></div>
     </article>
     <article class="move" data-rise>
       <h3>It makes room for big gestures</h3><p>Hands go up, the camera eases up with them, then comes back to the same headroom. A quick flick doesn't set it off.</p>
-      <div class="pic"><canvas data-scene="hands" data-size="waist" data-at="1" role="img" aria-label="A speaker raises both hands and the camera tilts up to keep them in"></canvas></div>
     </article>
-    <article class="move" data-rise style="--i:1">
-      <h3>You can see what the sliders are doing</h3><p>Smoothness, lead room, how far to drift past a stop. A live bar on each one shows how much it's shaping the move right now.</p>
+    <article class="move wide" data-rise>
+      <div><h3>You can see what the sliders are doing</h3><p>Smoothness, lead room, how far to drift past a stop. A live bar on each one shows how much it's shaping the move right now.</p></div>
       <div class="pic"><div class="panel meters" aria-hidden="true">
         <div><span>Headroom drift</span><span>8%</span><i style="--v:44%;--s:5.2s"></i></div>
         <div><span>Smoothness</span><span>2.0 s</span><i style="--v:36%;--s:3.4s"></i></div>
@@ -149,10 +130,10 @@
     <p>Start from a style and make it yours. There are straight ones, like Keynote, Podium and Walk and talk. Then there are these four, with love to the people who do it for real.</p>
   </div>
   <div class="crew">
-    <article data-op="pro" data-rise><h3>The Old Pro</h3><p>Glides over, smooths out the footsteps and lands softly. Good enough for a real show.</p><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"></svg><button type="button">Try The Old Pro</button></article>
-    <article data-op="espresso" data-rise style="--i:1"><h3>Triple Espresso</h3><p>On every move instantly, and usually a little past it.</p><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"></svg><button type="button">Try Triple Espresso</button></article>
-    <article data-op="sam" data-rise style="--i:2"><h3>Sleepy Sam</h3><p>Gets there eventually. Gives people lots of room, so there's less to do.</p><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"></svg><button type="button">Try Sleepy Sam</button></article>
-    <article data-op="first" data-rise style="--i:3"><h3>First Day</h3><p>Notices late, rushes to catch up and sails right past. We've all been there.</p><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"></svg><button type="button">Try First Day</button></article>
+    <article data-op="pro" data-rise><h3>The Old Pro</h3><p>Glides over, smooths out the footsteps and lands softly. Good enough for a real show.</p><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"></svg></article>
+    <article data-op="espresso" data-rise style="--i:1"><h3>Triple Espresso</h3><p>On every move instantly, and usually a little past it.</p><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"></svg></article>
+    <article data-op="sam" data-rise style="--i:2"><h3>Sleepy Sam</h3><p>Gets there eventually. Gives people lots of room, so there's less to do.</p><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"></svg></article>
+    <article data-op="first" data-rise style="--i:3"><h3>First Day</h3><p>Notices late, rushes to catch up and sails right past. We've all been there.</p><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"></svg></article>
   </div>
 </section>
 
@@ -162,13 +143,12 @@
     <p>AutoOp was built on stage shows. Got a wide shot with somebody moving around in it? Try it on that too.</p>
   </div>
   <div class="uses">
-    <article data-rise><div class="duo"><canvas data-scene="talk" data-size="knees" data-wide data-at="2" role="img" aria-label="A wide shot of a conference stage with a frame following the speaker"></canvas><canvas data-scene="talk" data-size="knees" data-at="2" role="img" aria-label="The close-up from that frame"></canvas></div><h3>Talks and panels</h3><p>A second and third angle when there was only one camera in the room.</p></article>
-    <article data-rise style="--i:1"><div class="duo"><canvas data-scene="band" data-size="waist" data-wide data-at="2" role="img" aria-label="A wide shot of a band's stage with a frame following the singer"></canvas><canvas data-scene="band" data-size="waist" data-at="2" role="img" aria-label="The close-up from that frame"></canvas></div><h3>Live music</h3><p>An idea to try: lock off at the back of the room, then go looking for the singer when you get home.</p></article>
-    <article data-rise style="--i:2"><div class="duo"><canvas data-scene="bench" data-size="waist" data-wide data-at="2" role="img" aria-label="A wide shot of a workshop with a frame following the person at the bench"></canvas><canvas data-scene="bench" data-size="waist" data-at="2" role="img" aria-label="The close-up from that frame"></canvas></div><h3>Tutorials and classes</h3><p>Another one to try: film yourself wide, then add the camera move.</p></article>
+    <article data-rise><canvas data-place="keynote" role="img" aria-label="An empty conference stage"></canvas><h3>Talks and panels</h3><p>A second and third angle when there was only one camera in the room.</p></article>
+    <article data-rise style="--i:1"><canvas data-place="band" role="img" aria-label="An empty band stage with a drum kit"></canvas><h3>Live music</h3><p>An idea to try: lock off at the back of the room, then go looking for the singer when you get home.</p></article>
+    <article data-rise style="--i:2"><canvas data-place="bench" role="img" aria-label="An empty workshop with a bench and tools"></canvas><h3>Tutorials and classes</h3><p>Another one to try: film yourself wide, then add the camera move.</p></article>
   </div>
   <div class="again" data-rise>
     <div><h3>Working with an operator? Get more from their shot.</h3><p>Open what they shot head to toe and see if there's a waist up in it too. One more option in the edit.</p></div>
-    <div class="duo"><figure><canvas data-scene="talk" data-size="waist" data-from="toe" data-wide data-at="5" role="img" aria-label="A head to toe shot with a waist up frame inside it"></canvas><figcaption>What they shot</figcaption></figure><figure><canvas data-scene="talk" data-size="waist" data-at="5" role="img" aria-label="The waist up shot taken from it"></canvas><figcaption>What you can pull from it</figcaption></figure></div>
   </div>
 </section>
 
@@ -244,8 +224,8 @@
   </div>
 </footer>
 
-<script src="/static/autoop-stage.js?v=2"></script>
-<script src="/static/autoop.js?v=1"></script>
+<script src="/static/autoop-stage.js?v=3"></script>
+<script src="/static/autoop.js?v=3"></script>
 <script src="/static/nav.js?v=9"></script>
 <script>
   document.documentElement.classList.add('js');

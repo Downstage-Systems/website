@@ -1,4 +1,4 @@
-// AutoOp's page: a drawn stage, drawn people, and cameras that follow them.
+// AutoOp's page: drawn places with nobody in them, a follow spot, and camera frames that go with it.
 // Everything here is drawn by this file. No recordings are used.
 const AutoOpStage = (() => {
   const W = 1920, H = 1080, FPS = 60, TAU = Math.PI * 2;
@@ -45,33 +45,10 @@ const AutoOpStage = (() => {
     return gauss(Float32Array.from(s, (v, i) => clamp(v, x[i] - keep, x[i] + keep)), .06);
   };
 
-  /* ---- people: the figure from AutoOp's icon, a head and a body. Arms appear only when they go up. ---- */
-  const LOOKS = { speaker: ['#F3F2EE', '#A9ABB3'], guest: ['#9CCBFF', '#5F8FC4'], singer: ['#F3F2EE', '#A9ABB3'], maker: ['#2F3237', '#4A4E56'] };
-  function person(g, who, s) {
-    const [top, legs] = LOOKS[who], u = s.tall / 100, w = clamp(Math.abs(s.v) / 130, 0, 1), dir = s.f >= 0 ? 1 : -1;
-    const bob = w * Math.sin(s.dist / (s.tall * .37) * TAU) * .5, r = 10.7;
-    g.save(); g.translate(s.x, s.y); g.scale(u, -u);
-    g.save(); g.scale(1, .14); const gr = g.createRadialGradient(0, 0, 0, 0, 0, 24); gr.addColorStop(0, 'rgba(0,0,0,.5)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, 24, 0, TAU); g.fill(); g.restore();
-    g.transform(1, 0, dir * w * .035, 1, 0, bob);     // leans a little into a walk
-    for (const [side, up] of [[1, s.up], [-1, s.up2 || 0]]) if (up > .02) {
-      const a = [side * 9.6, 70], h = [side * lerp(9.6, 17, up), lerp(60, 108, up)];
-      g.strokeStyle = top; g.lineWidth = 6.4; g.lineCap = 'round'; g.beginPath(); g.moveTo(...a); g.quadraticCurveTo(side * lerp(9.6, 20, up), lerp(65, 84, up), ...h); g.stroke();
-    }
-    g.fillStyle = legs; g.beginPath(); g.roundRect(-13.3, 0, 26.6, 60, r); g.fill();
-    g.fillStyle = top; g.beginPath(); g.roundRect(-13.3, 47, 26.6, 33, [0, 0, r, r]); g.fill();
-    g.beginPath(); g.ellipse(0, 91.1, 7.3, 8.9, 0, 0, TAU); g.fill();
-    g.restore();
-  }
-
   /* ---- places ---- */
   const grad = (g, x0, y0, x1, y1, ...c) => { const q = g.createLinearGradient(x0, y0, x1, y1); c.forEach((k, i) => q.addColorStop(i / (c.length - 1), k)); return q; };
   const glow = (g, x, y, r, c, sy = 1) => { g.save(); g.translate(x, y); g.scale(1, sy); const q = g.createRadialGradient(0, 0, 0, 0, 0, r); q.addColorStop(0, c); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(-r, -r, 2 * r, 2 * r); g.restore(); };
   const beam = (g, x, y, tx, ty, w, c) => { g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = grad(g, x, y, tx, ty, c, 'rgba(0,0,0,0)'); g.beginPath(); g.moveTo(x - 5, y); g.lineTo(x + 5, y); g.lineTo(tx + w, ty); g.lineTo(tx - w, ty); g.fill(); g.restore(); };
-  const crowd = (g, base, col) => {
-    g.fillStyle = col;
-    for (let i = 0; i < 34; i++) { const x = i * 58 + (i * 37 % 23) - 10, y = base + (i * 53 % 29), r = 21 + (i * 31 % 7); g.beginPath(); g.ellipse(x, y, r * .82, r, 0, 0, TAU); g.fill(); g.beginPath(); g.ellipse(x, y + r * 2.25, r * 1.75, r * 1.5, 0, 0, TAU); g.fill(); }
-    g.fillRect(0, base + 66, W, H);
-  };
   const truss = g => {
     g.strokeStyle = '#2B2F38'; g.lineWidth = 5; g.beginPath(); g.moveTo(0, 62); g.lineTo(W, 62); g.moveTo(0, 104); g.lineTo(W, 104); g.stroke(); g.lineWidth = 3; g.beginPath();
     for (let x = 0; x < W; x += 42) { g.moveTo(x, 104); g.lineTo(x + 21, 62); g.lineTo(x + 42, 104); } g.stroke();
@@ -97,7 +74,7 @@ const AutoOpStage = (() => {
       g.restore();
       g.fillStyle = '#20242F'; g.fillRect(548, 702, 824, 98);
       // the deck
-      g.fillStyle = grad(g, 0, 760, 0, 850, '#2A2E3A', '#14161E'); g.fillRect(0, 786, W, 54); g.fillStyle = '#0A0B10'; g.fillRect(0, 838, W, 80); g.fillStyle = '#F0644E'; g.fillRect(0, 836, W, 3);
+      g.fillStyle = grad(g, 0, 760, 0, 850, '#2A2E3A', '#14161E'); g.fillRect(0, 786, W, 54); g.fillStyle = grad(g, 0, 838, 0, H, '#14151B', '#050508'); g.fillRect(0, 838, W, H - 838); g.fillStyle = '#F0644E'; g.fillRect(0, 836, W, 3);
       glow(g, 960, 800, 620, 'rgba(255,190,140,.28)', .1);
       truss(g); [260, 560, 860, 1060, 1360, 1660].forEach((x, i) => { lamp(g, x, '#FFE9C8'); beam(g, x, 138, 480 + i * 192, 812, 120, 'rgba(255,220,170,.13)'); });
       glow(g, 960, 480, 900, 'rgba(255,170,120,.12)', .6);
@@ -113,7 +90,7 @@ const AutoOpStage = (() => {
       drum(886, 594, 36, .62); drum(1034, 594, 36, .62); g.fillStyle = '#7D1F38'; g.fillRect(806, 616, 74, 46); drum(843, 618, 37, .3); g.fillRect(1052, 624, 84, 62); drum(1094, 626, 42, .3); drum(960, 652, 60);
       g.fillStyle = '#7D1F38'; g.font = '600 18px Inter, system-ui, sans-serif'; g.textAlign = 'center'; g.fillText('Night Bus', 960, 658);
       g.fillStyle = '#D9B45E'; for (const [x, y, r, a] of [[812, 520, 54, -.12], [1108, 520, 54, .12], [776, 596, 38, .04], [1150, 590, 44, .1]]) { g.save(); g.translate(x, y); g.rotate(a); g.beginPath(); g.ellipse(0, 0, r, 7, 0, 0, TAU); g.fill(); g.restore(); }
-      g.fillStyle = grad(g, 0, 786, 0, 850, '#2C2340', '#100C1A'); g.fillRect(0, 798, W, 44); g.fillStyle = '#07060C'; g.fillRect(0, 840, W, 80);
+      g.fillStyle = grad(g, 0, 786, 0, 850, '#2C2340', '#100C1A'); g.fillRect(0, 798, W, 44); g.fillStyle = grad(g, 0, 840, 0, H, '#14151B', '#050508'); g.fillRect(0, 840, W, H - 840);
       truss(g); [[180, '110,170,255'], [420, '255,90,160'], [700, '150,110,255'], [960, '255,150,190'], [1220, '110,170,255'], [1500, '255,90,160'], [1740, '150,110,255']].forEach(([x, c], i) => { lamp(g, x, `rgb(${c})`); beam(g, x, 138, 960 + (x - 960) * .35, 830, 130, `rgba(${c},.3)`); beam(g, x, 138, x + (i % 2 ? 190 : -190), 620, 60, `rgba(${c},.2)`); });
     },
     bench(g) {
@@ -144,17 +121,8 @@ const AutoOpStage = (() => {
   const SIZES = { chest: 69, waist: 51, knees: 27, toe: -5 };
   const HEAD = .09;
   const SCENES = {
-    talk: { T: 26, place: 'keynote', floor: 806, tall: 304, crowd: '#050508', people: [
+    talk: { T: 26, place: 'keynote', floor: 806, tall: 304, people: [
       { who: 'speaker', x: [[0, 640], [2.5, 640], [6.4, 1080], [9.4, 1080], [10.2, 1040], [12.6, 1040], [16.8, 1370], [19.4, 1370], [24.6, 640], [26, 640]], up: [[0, 0], [10.9, 0], [11.5, 1], [12.5, 1], [13.2, 0], [26, 0]] }] },
-    hands: { T: 9, place: 'keynote', floor: 806, tall: 304, crowd: '#050508', people: [
-      { who: 'guest', x: [[0, 930], [9, 930]], up: [[0, 0], [2.2, 0], [2.9, 1], [5, 1], [5.8, 0], [9, 0]], both: true }] },
-    handoff: { T: 25, place: 'keynote', floor: 806, tall: 304, crowd: '#050508', cut: [[0, 0], [4.4, 0], [7.4, 1], [16.6, 1], [19.6, 0], [25, 0]], people: [
-      { who: 'speaker', x: [[0, 860], [5.4, 860], [10.4, -270], [12.6, -270], [18, 860], [25, 860]] },
-      { who: 'guest', x: [[0, 2190], [.6, 2190], [6, 1120], [18.4, 1120], [23.6, 2190], [25, 2190]] }] },
-    band: { T: 18, place: 'band', floor: 812, tall: 300, crowd: '#030206', people: [
-      { who: 'singer', x: [[0, 700], [2, 700], [5.4, 1090], [8.4, 1090], [11, 1290], [13, 1290], [17, 700], [18, 700]], up: [[0, 0], [6.4, 0], [6.9, 1], [8, 1], [8.5, 0], [18, 0]] }] },
-    bench: { T: 16, place: 'bench', front: 'benchFront', floor: 940, tall: 520, people: [
-      { who: 'maker', x: [[0, 640], [3.4, 640], [6, 1010], [9.4, 1010], [11.4, 1270], [13.4, 1270], [15.9, 640], [16, 640]] }] },
   };
   const ready = {};
   function scene(name) {
@@ -187,26 +155,21 @@ const AutoOpStage = (() => {
       return { x: clamp(x[i] - w / 2, 0, W - w), y: clamp(y, 0, H - h), w, h, cx: x[i] };
     };
   }
-  function draw(g, name, i, view, marks) {
-    const s = scene(name), k = g.canvas.width / view.w, t = i / FPS;
-    g.setTransform(k, 0, 0, k, -view.x * k, -view.y * k); g.globalAlpha = 1;
-    PLACES[s.place](g);
-    const put = [];
-    for (const p of [...s.people].reverse()) {
-      if (p.x[i] < -200 || p.x[i] > W + 200) continue;
-      put.push(p);
-      person(g, p.who, { x: p.x[i], y: s.floor, v: p.v[i], f: clamp(p.f[i], -1, 1), dist: p.dist[i], up: p.up[i], up2: p.both ? p.up[i] : 0, t, tall: s.tall, gest: 1 });
-    }
-    if (s.front) PLACES[s.front](g);
-    if (s.crowd) crowd(g, 905, s.crowd);
-    if (!marks) return;
-    const px = view.w / g.canvas.clientWidth;      // one screen point, in stage units
-    if (marks.boxes) { g.strokeStyle = '#fff'; g.lineWidth = 1.6 * px; for (const p of put) { const x = p.x[i], q = 46, y0 = s.floor - s.tall - 6, y1 = s.front ? 646 : s.floor + 6, e = 14; g.beginPath(); for (const [a, b, c, d] of [[-1, y0, 1, 1], [1, y0, -1, 1], [-1, y1, 1, -1], [1, y1, -1, -1]]) { g.moveTo(x + a * q + c * e, b); g.lineTo(x + a * q, b); g.lineTo(x + a * q, b + d * e); } g.stroke(); } }
-    for (const [tag, col, v] of marks.frames) {
-      g.strokeStyle = col; g.lineWidth = 2.4 * px; g.strokeRect(v.x, v.y, v.w, v.h);
-      if (!tag) continue;
-      const q = 17 * px; g.fillStyle = col; g.beginPath(); g.roundRect(v.x, v.y - q - 3 * px, q, q, 4 * px); g.fill(); g.fillStyle = '#17120F'; g.font = `600 ${11.5 * px}px Inter, system-ui, sans-serif`; g.textAlign = 'center'; g.fillText(tag, v.x + q / 2, v.y - 7 * px);
+  // An empty place, filling the canvas.
+  function place(g, name) {
+    const k = g.canvas.width / W; g.setTransform(k, 0, 0, k, 0, 0);
+    PLACES[name](g); if (PLACES[name + 'Front']) PLACES[name + 'Front'](g);
+  }
+  // The stage with a follow spot at x, and the frames the cameras would take.
+  function spot(g, x, frames) {
+    place(g, 'keynote');
+    beam(g, 960, 60, x, 812, 74, 'rgba(255,236,200,.5)'); beam(g, 960, 60, x, 812, 46, 'rgba(255,240,214,.35)');
+    glow(g, x, 806, 120, 'rgba(255,238,205,.95)', .2);
+    const px = W / (g.canvas.clientWidth || W);
+    for (const [tag, col, v] of frames) {
+      g.strokeStyle = col; g.lineWidth = 3 * px; g.strokeRect(v.x, v.y, v.w, v.h);
+      const q = 21 * px; g.fillStyle = col; g.beginPath(); g.roundRect(v.x, v.y - q - 4 * px, q, q, 5 * px); g.fill(); g.fillStyle = '#17120F'; g.font = `600 ${14 * px}px Inter, system-ui, sans-serif`; g.textAlign = 'center'; g.fillText(tag, v.x + q / 2, v.y - 9.5 * px);
     }
   }
-  return { W, H, FPS, scene, shot, draw, SIZES, OPS };
+  return { W, H, FPS, scene, shot, place, spot };
 })();
