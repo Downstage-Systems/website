@@ -78,9 +78,9 @@
       <li>Download Show Builder, open the disk image, and drag it to Applications.</li>
       <li>Open it and press <b>Open</b> when macOS checks with you. The app is signed and notarized by Apple.</li>
       <li>Allow Local Network access if macOS asks, and Documents access so your shows save there.</li>
-      <li>Type your Companion's address in the header, such as <code>192.168.1.20:8000</code>, and choose <b>Refresh ATEM names</b>. On the same Mac, use <code>127.0.0.1:8000</code>.</li>
+      <li>The app looks for Companion on this Mac by itself. If yours runs somewhere else, click the Companion status at the top right, type its address, such as <code>192.168.1.20:8000</code>, and choose <b>Connect and read names</b>.</li>
       </ol>
-      <p>A green dot means you're connected, and your switcher's source names appear.</p>
+      <p>A green dot means you're connected, and your switcher's source names appear. The first time, a short setup asks which deck you use and what to start with.</p>
   </div>
 </section>
 <section class="sec" id="build-your-first-page" aria-labelledby="build-your-first-page-h">
@@ -89,12 +89,12 @@
   </div>
   <div class="guide" data-rise>
       <ol>
-      <li>Choose your Stream Deck from <b>Deck type</b>, above the keys.</li>
-      <li>Open <b>ATEM &gt; Sources</b>, then choose an <b>M/E</b> and a <b>Recipe</b>.</li>
-      <li>Click a source, then click a key on the deck.</li>
-      <li>In <b>Output</b>, choose <b>Send to Companion</b>, and pick an empty page or a new page at the end.</li>
+      <li>Choose your Stream Deck from <b>Deck</b>, above the keys.</li>
+      <li>On the left, choose <b>Switcher sources</b>. Under <b>A press</b>, choose what the key does, then choose an <b>M/E</b>.</li>
+      <li>Click a source, then click a key on the deck. You can also drag it there.</li>
+      <li>Pick an empty page, or <b>New page at the end</b>, from <b>Companion page</b> above the keys. Then press <b>Send to Companion</b>.</li>
       <li>Choose <b>Open in Companion</b> to see it there.</li>
-      <li>Name it in <b>Show name</b> and choose <b>Save</b>. Next gig, open the show, change what's different, and send it again.</li>
+      <li>Choose <b>Save</b> from the <b>...</b> menu at the top right and give the show a name. Next gig, open the show, change what's different, and send it again.</li>
       </ol>
   </div>
 </section>
@@ -105,12 +105,12 @@
   <div class="guide" data-rise>
       <p>A recipe is what happens when you press a source. The source stays a blank slot, so one recipe works on every input.</p>
       <div class="guide-table"><table><thead><tr><th>Recipe</th><th>What a press does</th></tr></thead><tbody>
-      <tr><td><b>PVW</b></td><td>Puts the source in preview. Nothing changes on air.</td></tr>
-      <tr><td><b>HOT</b></td><td>Puts the source straight on program.</td></tr>
-      <tr><td><b>CUT</b></td><td>Puts the source in preview, waits briefly, then cuts to it.</td></tr>
-      <tr><td><b>AUTO</b></td><td>Puts the source in preview, waits briefly, then runs the transition.</td></tr>
+      <tr><td><b>Preview</b></td><td>Puts the source in preview. Nothing changes on air.</td></tr>
+      <tr><td><b>Hot</b></td><td>Puts the source straight on program.</td></tr>
+      <tr><td><b>Cut</b></td><td>Puts the source in preview, waits briefly, then cuts to it.</td></tr>
+      <tr><td><b>Auto</b></td><td>Puts the source in preview, waits briefly, then runs the transition.</td></tr>
       </tbody></table></div>
-      <p>Select <b>+</b> beside the recipes to build your own.</p>
+      <p>Recipes are under <b>A press</b>. Select <b>+</b> there to build your own.</p>
   </div>
 </section>
 <section class="sec" id="combine-keys" aria-labelledby="combine-keys-h">
@@ -142,7 +142,7 @@
   <div class="faq">
     <details name="questions">
       <summary>My switcher's source names don't appear.</summary>
-      <div class="ans">Check the address, then choose <b>Refresh ATEM names</b>. With more than one ATEM connection, pick one from the <b>ATEM connection</b> menu.</div>
+      <div class="ans">Click the Companion status at the top right, check the address, then choose <b>Connect and read names</b>. With more than one ATEM connection, pick the one to use there.</div>
     </details>
     <details name="questions">
       <summary>The page already has keys.</summary>
@@ -154,7 +154,7 @@
     </details>
     <details name="questions">
       <summary>How do I add gear other than an ATEM?</summary>
-      <div class="ans">The <b>Connections</b> tab has the presets from every connection on your Companion. Presets need <b>Send to Companion</b>, because page files leave them out.</div>
+      <div class="ans">Choose <b>Connections on your Companion</b> from the list on the left. It has the presets from every connection on your Companion. Presets need <b>Send to Companion</b>, because page files leave them out.</div>
     </details>
     <details name="questions">
       <summary>How do I update?</summary>
