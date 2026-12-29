@@ -693,3 +693,8 @@ html.v3d-open, html.v3d-open body { overflow: hidden; overscroll-behavior: none;
 .dl-box .dl-note { font-size: 13px; line-height: 1.45; color: #6e6e73; margin: 14px 0 0; }
 .dl-box .dl-note a { color: inherit; text-decoration: underline; }
 .dl-box .dl-x { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: #6e6e73; font-size: 28px; line-height: 1; cursor: pointer; }
+
+/* Home page with two Mac apps, and the Beta mark on an app's own pages. */
+@media (min-width: 735px) { .home-apps.two { max-width: 860px; grid-template-columns: repeat(2, 1fr); } }
+.beta-tag { display: inline-block; margin: 12px auto 0; padding: 3px 12px; border: 1px solid currentColor; border-radius: 99px; font-size: 14px; font-weight: 600; }
+@media (min-width: 1069px) { .tuts.three { grid-template-columns: repeat(3, 1fr); } }
