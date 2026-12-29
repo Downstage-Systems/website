@@ -1,6 +1,6 @@
 /* The Apps lineup, the strip of app icons, and the shared layout of each app's page. */
 .strip { background: var(--black); color: var(--paper); border-bottom: 1px solid #26262a; }
-.strip div { max-width: 760px; margin: 0 auto; padding: 14px 10px 12px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.strip div { max-width: 760px; margin: 0 auto; padding: 14px 10px 12px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
 .strip a { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 6px 2px; font-size: 13px; line-height: 1.2; letter-spacing: -.01em; text-align: center; color: #c7c7cc; border-radius: 12px; }
 .strip a:hover, .strip a[aria-current] { color: #fff; }
 .strip a[aria-current] { background: #242428; }
@@ -91,3 +91,16 @@
 .beta b { display: block; font-size: 17px; font-weight: 600; color: var(--ink); }
 .beta .more { flex: none; }
 @media (max-width: 734px) { .beta .more { display: none; } }
+
+@media (min-width: 735px) and (max-width: 960px) { .lineup li:last-child { grid-column: 1 / -1; } }
+
+.packs { max-width: 1024px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.packs article { background: var(--white); border-radius: 28px; overflow: hidden; padding-bottom: 26px; }
+.packs .all { display: flex; flex-direction: column; justify-content: flex-end; background: #1d1d1f; color: #fff; }
+.packs .all .amount { margin-bottom: auto; padding-top: 24px; font-size: 48px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; color: var(--green); }
+.packs .all p { color: #b0b0b6; }
+.packs video { display: block; width: 100%; height: auto; background: #1f2f49; }
+.all-looks { display: block; width: 100%; max-width: 1024px; height: auto; margin: 20px auto 0; border-radius: 28px; }
+.packs h3 { font-size: 24px; margin: 22px 26px 0; }
+.packs p { color: var(--grey); margin: 6px 26px 0; }
+@media (max-width: 734px) { .packs { grid-template-columns: minmax(0, 1fr); } .packs article { border-radius: 22px; } .all-looks { border-radius: 14px; } }
