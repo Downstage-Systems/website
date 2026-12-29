@@ -676,3 +676,20 @@ html.v3d-open, html.v3d-open body { overflow: hidden; overscroll-behavior: none;
   .home-app { border-radius: 22px; padding: 20px 20px 26px; }
   .home-app h3 { font-size: 24px; }
 }
+
+/* The name and email step before a free download (download.js) */
+.dl-box { width: min(420px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 0; border-radius: 26px; background: #fff; color: #1d1d1f; box-shadow: 0 30px 80px rgba(0,0,0,.45); overflow: auto; }
+.dl-box::backdrop { background: rgba(0,0,0,.6); }
+.dl-box form, .dl-box .dl-done { position: relative; padding: 32px 28px 26px; text-align: center; }
+.dl-box [hidden] { display: none; }
+.dl-box .dl-icon { width: 72px; height: 72px; border-radius: 17px; display: block; margin: 0 auto 14px; }
+.dl-box h2 { font-size: 27px; line-height: 1.15; margin: 0; outline: none; }
+.dl-box .dl-sub { font-size: 16px; line-height: 1.4; color: #6e6e73; margin: 8px 0 18px; }
+.dl-box label { display: block; text-align: left; font-size: 14px; font-weight: 600; margin-top: 12px; }
+.dl-box input { display: block; width: 100%; box-sizing: border-box; min-height: 48px; margin-top: 6px; padding: 0 16px; border: 1px solid #c7c7cc; border-radius: 13px; background: #fff; color: #1d1d1f; font: inherit; font-size: 16px; font-weight: 400; }
+.dl-box input:focus { outline: 2px solid var(--green); outline-offset: 0; border-color: transparent; }
+.dl-box .dl-err { min-height: 20px; margin: 8px 0 6px; font-size: 14px; line-height: 20px; color: #c4271b; }
+.dl-box .pill { width: 100%; min-height: 50px; border: 0; cursor: pointer; }
+.dl-box .dl-note { font-size: 13px; line-height: 1.45; color: #6e6e73; margin: 14px 0 0; }
+.dl-box .dl-note a { color: inherit; text-decoration: underline; }
+.dl-box .dl-x { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: #6e6e73; font-size: 28px; line-height: 1; cursor: pointer; }
