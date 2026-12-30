@@ -26,10 +26,11 @@ const AutoOpStage = (() => {
 
   // How each operator runs the camera. wait: seconds late (minus = sees it coming). pull and damp: how hard and how calmly they chase.
   const OPS = {
-    pro:      { wait: -.72, pull: 2.5, damp: .82, roam: .05, soft: .3, room: 1 },
-    espresso: { wait: -.2, pull: 5.2, damp: .13, roam: 0, soft: 0, room: 1 },
-    sam:      { wait: .6, pull: 1.25, damp: 1, roam: .1, soft: .35, room: 1.3 },
-    first:    { wait: .3, pull: 2.7, damp: .2, roam: .05, soft: 0, room: 1 },
+    house:    { wait: -.48, pull: 2.7, damp: .82, roam: .04, soft: .42, room: 1 },
+    podium:   { wait: .5, pull: 1.7, damp: .85, roam: .09, soft: .35, room: .92 },
+    music:    { wait: -.1, pull: 3.4, damp: .38, roam: .03, soft: .1, room: 1.2 },
+    sam:      { wait: 1, pull: 1.25, damp: .8, roam: .12, soft: .35, room: 1 },
+    espresso: { wait: -.2, pull: 5.2, damp: .13, roam: .01, soft: 0, room: 1 },
   };
   const camera = (x, op, width) => {
     const n = x.length, o = OPS[op], out = new Float32Array(n), late = Math.round(o.wait * FPS), roam = o.roam * width;
@@ -41,7 +42,7 @@ const AutoOpStage = (() => {
       c += v / FPS;
       if (i >= 0) out[i] = c;
     }
-    const s = gauss(out, o.soft), keep = width * .34;  // never lets them out of the shot
+    const s = gauss(out, o.soft), keep = width * .6;  // keeps the line near them
     return gauss(Float32Array.from(s, (v, i) => clamp(v, x[i] - keep, x[i] + keep)), .06);
   };
 
@@ -123,6 +124,9 @@ const AutoOpStage = (() => {
   const SCENES = {
     talk: { T: 26, place: 'keynote', floor: 806, tall: 304, people: [
       { who: 'speaker', x: [[0, 640], [2.5, 640], [6.4, 1080], [9.4, 1080], [10.2, 1040], [12.6, 1040], [16.8, 1370], [19.4, 1370], [24.6, 640], [26, 640]], up: [[0, 0], [10.9, 0], [11.5, 1], [12.5, 1], [13.2, 0], [26, 0]] }] },
+    // for the style lines: a sway on the spot, a brisk walk, a stop and a small step back
+    walk: { T: 20, place: 'keynote', floor: 806, tall: 304, people: [
+      { who: 'speaker', x: [[0, 700], [1.8, 700], [2.3, 716], [2.9, 690], [3.4, 700], [4, 700], [5.6, 900], [8.8, 900], [9.3, 876], [14, 876], [18, 700], [20, 700]] }] },
   };
   const ready = {};
   function scene(name) {
@@ -143,7 +147,7 @@ const AutoOpStage = (() => {
   }
   const paths = {};
   // A camera for a scene: where its picture is at every moment.
-  function shot(name, size, op = 'pro') {
+  function shot(name, size, op = 'house') {
     const key = [name, size, op].join(); if (paths[key]) return paths[key];
     const s = scene(name), h0 = (100 - SIZES[size]) / 100 * s.tall / (1 - HEAD) * OPS[op].room, w0 = h0 * 16 / 9;
     const x = s.cut ? gauss(s.aim, .7) : camera(s.aim, op, w0), top = s.floor - s.tall;

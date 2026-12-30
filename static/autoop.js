@@ -23,11 +23,11 @@
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { still(); requestAnimationFrame(frame); });
   }
 
-  // The style lines: the same walk, followed four ways
+  // The style lines: the same walk, followed by each style
   const line = (f, from, to, lo, hi) => { let d = ''; for (let k = 0; k <= 240; k++) { const i = Math.round(from + (to - from) * k / 240); d += (k ? 'L' : 'M') + (k / 240 * 1000).toFixed(1) + ' ' + ((f(i) - lo) / (hi - lo) * 100).toFixed(2); } return d; };
   document.querySelectorAll('.crew article').forEach(el => {
-    const p = S.scene('talk').people[0], cam = S.shot('talk', 'waist', el.dataset.op), up = v => 2010 - v;
-    el.querySelector('svg').innerHTML = `<path class="who" d="${line(i => up(p.x[i]), 90, 740, 790, 1500)}"/><path d="${line(i => up(cam(i).cx), 90, 740, 790, 1500)}"/>`;
+    const p = S.scene('walk').people[0], cam = S.shot('walk', 'waist', el.dataset.op), up = v => 2010 - v;
+    el.querySelector('svg').innerHTML = `<path class="who" d="${line(i => up(p.x[i]), 75, 740, 1075, 1345)}"/><path d="${line(i => up(cam(i).cx), 75, 740, 1075, 1345)}"/>`;
   });
 
   // The site's own email list, the same fields as the form on the home page.

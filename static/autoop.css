@@ -48,11 +48,14 @@
 .reshape svg { display: block; width: 100%; height: auto; }
 
 /* the crew */
-.crew { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.crew { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .crew article { background: var(--panel); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; }
 .crew h3 { font-size: 21px; } .crew p { font-size: 15px; color: var(--dim); margin: 8px 0 18px; }
 .crew svg { display: block; width: 100%; height: 96px; margin-top: auto; background: var(--well); border-radius: 10px; overflow: hidden; }
 .crew path { fill: none; vector-effect: non-scaling-stroke; stroke: var(--a); stroke-width: 2.5; } .crew .who { stroke: #8B9098; stroke-width: 1.5; stroke-dasharray: 4 4; }
+.crew .lead { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px; align-items: center; padding: 28px; }
+.crew .lead h3 { font-size: 28px; } .crew .lead p { font-size: 17px; margin-bottom: 0; } .crew .lead svg { height: 150px; margin: 0; }
+.crew .fun { grid-column: 1 / -1; margin: 28px 0 4px; } .crew .fun span { display: block; font-size: 15px; font-weight: 400; letter-spacing: 0; color: var(--dim); margin-top: 6px; }
 
 .uses { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .uses h3 { font-size: 24px; margin-top: 18px; } .uses p { color: var(--grey); margin-top: 6px; }
@@ -60,12 +63,13 @@
 .again h3 { font-size: 28px; } .again p { color: var(--grey); margin: 10px auto 0; max-width: 620px; }
 
 .ao .signup-card p, .ao .dark .small, .ao .dark .signup-ok { color: var(--dim); } .ao .small a { text-decoration: underline; }
-@media (max-width: 1000px) { .crew, .sizes { grid-template-columns: repeat(2, minmax(0, 1fr)); }   .move.wide { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 1000px) { .sizes { grid-template-columns: repeat(2, minmax(0, 1fr)); }   .move.wide { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 734px) {
   .ao-hero { padding-top: 40px; padding-bottom: 56px; } .ao-hero h1 { font-size: 52px; } .ao-hero .icon { width: 80px; height: 80px; }
   .stage { margin: 32px -10px 0; } .ao .stage canvas { border-radius: 14px; }
   .moves, .uses { grid-template-columns: minmax(0, 1fr); } .move, .again { padding: 20px; }
 }
+@media (max-width: 734px) { .crew .lead { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 22px; } .crew .lead svg { height: 110px; } }
 @media (max-width: 480px) { .crew { grid-template-columns: minmax(0, 1fr); } .sizes h3 { font-size: 21px; } .sizes p { font-size: 15px; } }
 @media (prefers-reduced-motion: reduce) { .meters i::before { animation: none; transform: scaleX(.5); } }
 
