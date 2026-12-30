@@ -29,11 +29,16 @@
     .home-ed { background: #0E0B12; padding-bottom: 72px; }
     .home-ed .who { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 18px; color: #FFC145; font-weight: 600; font-size: 19px; text-decoration: none; }
     .home-ed .who img { width: 56px; height: 56px; border-radius: 13px; }
-    .home-ed .pill { background: #FFC145; color: #201300; }
-    .home-ed .pill.ghost { background: none; color: #FFC145; box-shadow: inset 0 0 0 1.5px #FFC145; }
-    .home-ed .home-shot { display: block; }
+    .home-ed .pill { background: #FFC145; border-color: #FFC145; color: #201300; }
+    .home-ed .pill.ghost { background: none; border-color: #FFC145; color: #FFC145; }
     .home-ed .sub .line { display: block; }
-    .home-ed .home-shot img { width: 100%; height: auto; display: block; border-radius: inherit; }
+    .home-ed .clip { max-width: 1024px; margin: 48px auto 0; position: relative; }
+    .home-ed .clip a { display: block; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px #3A3144, 0 40px 90px rgba(0,0,0,.5); }
+    .home-ed .clip video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; background: #15101B; }
+    .home-ed .play { position: absolute; right: -60px; bottom: 0; width: 44px; height: 44px; border: 0; border-radius: 12px; background: #2A2333; color: #F5F2F8; cursor: pointer; display: grid; place-items: center; }
+    .home-ed .play svg { width: 20px; height: 20px; fill: currentColor; } .home-ed .play .go { display: none; } .home-ed .play.off .go { display: block; } .home-ed .play.off .hold { display: none; }
+    @media (max-width: 1180px) { .home-ed .play { position: static; margin: 16px auto 0; } }
+    @media (max-width: 734px) { .home-ed .clip { margin-top: 36px; max-width: 300px; } .home-ed .clip a { border-radius: 40px; } .home-ed .clip video { aspect-ratio: 440 / 968; } }
     .home-ed-points { list-style: none; max-width: 1024px; margin: 40px auto 0; padding: 0 22px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; text-align: left; color: #A9B2BB; font-size: 15px; line-height: 1.4; }
     .home-ed-points b { display: block; color: #F5F2F8; font-size: 17px; margin-bottom: 4px; }
     .home-ao { background: #131416; margin-top: 12px; padding-bottom: 72px; }
@@ -86,7 +91,11 @@
     <a class="pill" href="/edit-desk/">See Edit Desk</a>
     <a class="pill ghost" href="/edit-desk/#signup">Tell me when it's out</a>
   </div>
-  <a class="home-shot" href="/edit-desk/" data-rise style="--i:4"><img src="/static/edit-desk/desk-night-edit.webp" alt="Edit Desk on an iPad: drives, a coffee and stacks of prints for each show on a walnut desk" width="1600" height="1200"></a>
+  <!-- DEMO: Edit Desk in use. Files are /static/edit-desk/video/use.mp4 and .jpg (iPad, 4:3) and use-tall.mp4 and .jpg (iPhone, for narrow screens). Swap them there. -->
+  <figure class="clip" data-rise style="--i:4">
+    <a href="/edit-desk/"><video muted loop playsinline preload="none" poster="/static/edit-desk/video/use.jpg" data-wide="/static/edit-desk/video/use" data-tall="/static/edit-desk/video/use-tall" aria-label="Edit Desk in use: a talk is opened, its start, end and a long gap are already marked, a cut is changed and the talk is exported."></video></a>
+    <button class="play" type="button" aria-label="Pause the video"><svg class="hold" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="4.5" height="14" rx="1"/><rect x="11.5" y="3" width="4.5" height="14" rx="1"/></svg><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z"/></svg></button>
+  </figure>
   <ul class="home-ed-points" data-rise>
     <li><b>Finds the trim</b>The start, the end and the long gaps, found for you.</li>
     <li><b>Evens the sound</b>Every talk at the same loudness.</li>
@@ -227,8 +236,8 @@
       paint();
     }));
 
-    // The AutoOp demo: a silent loop that plays only while on screen, with a taller cut for phones.
-    document.querySelectorAll('.home-ao .clip').forEach(fig => {
+    // The demos: silent loops that play only while on screen, with a taller cut for phones.
+    document.querySelectorAll('.clip').forEach(fig => {
       const v = fig.querySelector('video'), b = fig.querySelector('.play'), small = matchMedia('(max-width: 734px)');
       let want = !matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false;
       const go = () => { if (want && seen) v.play().catch(e => { if (e.name === 'NotAllowedError') { want = false; mark(); } }); else v.pause(); };
