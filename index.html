@@ -38,7 +38,7 @@
     .home-ed .play { position: absolute; right: -60px; bottom: 0; width: 44px; height: 44px; border: 0; border-radius: 12px; background: #2A2333; color: #F5F2F8; cursor: pointer; display: grid; place-items: center; }
     .home-ed .play svg { width: 20px; height: 20px; fill: currentColor; } .home-ed .play .go { display: none; } .home-ed .play.off .go { display: block; } .home-ed .play.off .hold { display: none; }
     @media (max-width: 1180px) { .home-ed .play { position: static; margin: 16px auto 0; } }
-    @media (max-width: 734px) { .home-ed .clip { margin-top: 36px; max-width: 300px; } .home-ed .clip a { border-radius: 40px; } .home-ed .clip video { aspect-ratio: 440 / 968; } }
+    @media (max-width: 734px) { .home-ed .clip { margin-top: 36px; max-width: 300px; } .home-ed .clip a { border-radius: 40px; } .home-ed .clip video { aspect-ratio: 660 / 1434; } }
     .home-ed-points { list-style: none; max-width: 1024px; margin: 40px auto 0; padding: 0 22px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; text-align: left; color: #A9B2BB; font-size: 15px; line-height: 1.4; }
     .home-ed-points b { display: block; color: #F5F2F8; font-size: 17px; margin-bottom: 4px; }
     .home-ao { background: #131416; margin-top: 12px; padding-bottom: 72px; }
@@ -93,7 +93,7 @@
   </div>
   <!-- DEMO: Edit Desk in use. Files are /static/edit-desk/video/use.mp4 and .jpg (iPad, 4:3) and use-tall.mp4 and .jpg (iPhone, for narrow screens). Swap them there. -->
   <figure class="clip" data-rise style="--i:4">
-    <a href="/edit-desk/"><video muted loop playsinline preload="none" poster="/static/edit-desk/video/use.jpg" data-wide="/static/edit-desk/video/use" data-tall="/static/edit-desk/video/use-tall" aria-label="Edit Desk in use: the editor with a talk open, its waveform, the start and end markers and a cut."></video></a>
+    <a href="/edit-desk/"><video muted loop playsinline preload="none" poster="/static/edit-desk/video/use.jpg" data-wide="/static/edit-desk/video/use" data-tall="/static/edit-desk/video/use-tall" aria-label="Edit Desk in use: a talk plays in the editor while the playhead moves along its waveform, past the start and end markers and a cut."></video></a>
     <button class="play" type="button" aria-label="Pause the video"><svg class="hold" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="4.5" height="14" rx="1"/><rect x="11.5" y="3" width="4.5" height="14" rx="1"/></svg><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z"/></svg></button>
   </figure>
   <ul class="home-ed-points" data-rise>
