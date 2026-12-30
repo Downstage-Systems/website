@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Downstage Systems - Edit Desk, and free Mac apps for your show</title>
-  <meta name="description" content="Edit Desk trims recorded talks on iPad and iPhone, coming to the App Store. Plus Mac apps for your show: Name Desk, SuperSource Builder and Virtual Deck.">
+  <meta name="description" content="Edit Desk trims recorded talks on iPad and iPhone, coming to the App Store. Plus Mac apps for your show: AutoOp, Name Desk, SuperSource Builder and Virtual Deck.">
   <meta property="og:title" content="Downstage Systems: apps for your show">
   <meta property="og:description" content="Edit Desk for iPad and iPhone, and Mac apps for your show.">
   <meta property="og:image" content="https://downstage.systems/static/edit-desk/share.jpg">
@@ -36,6 +36,20 @@
     .home-ed .home-shot img { width: 100%; height: auto; display: block; border-radius: inherit; }
     .home-ed-points { list-style: none; max-width: 1024px; margin: 40px auto 0; padding: 0 22px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; text-align: left; color: #A9B2BB; font-size: 15px; line-height: 1.4; }
     .home-ed-points b { display: block; color: #F5F2F8; font-size: 17px; margin-bottom: 4px; }
+    .home-ao { background: #131416; margin-top: 12px; padding-bottom: 72px; }
+    .home-ao .who { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 18px; color: #F5F5F7; font-weight: 600; font-size: 19px; text-decoration: none; }
+    .home-ao .who img { width: 56px; height: 56px; }
+    .home-ao .h1 { text-wrap: balance; max-width: 900px; margin-inline: auto; }
+    .home-ao .sub { color: #A9ADB4; } .home-ao .sub .line { display: block; text-wrap: balance; }
+    .home-ao .pill { background: #FF5C47; border-color: #FF5C47; color: #1C0703; }
+    .home-ao .pill.ghost { background: none; border-color: #FF8A7A; color: #FF8A7A; }
+    .home-ao .clip { max-width: 1120px; margin: 48px auto 0; position: relative; }
+    .home-ao .clip a { display: block; border-radius: 14px; overflow: hidden; box-shadow: 0 0 0 1px #303338, 0 40px 90px rgba(0,0,0,.5); }
+    .home-ao .clip video { display: block; width: 100%; height: auto; aspect-ratio: 2400 / 1500; background: #0B0C12; }
+    .home-ao figcaption { margin: 18px auto 0; padding: 0 60px; max-width: 760px; font-size: 14px; color: #A9ADB4; }
+    .home-ao .play { position: absolute; right: 0; bottom: 0; width: 44px; height: 44px; border: 0; border-radius: 12px; background: #26282C; color: #F5F5F7; cursor: pointer; display: grid; place-items: center; }
+    .home-ao .play svg { width: 20px; height: 20px; fill: currentColor; } .home-ao .play .go { display: none; } .home-ao .play.off .go { display: block; } .home-ao .play.off .hold { display: none; }
+    @media (max-width: 734px) { .home-ao .clip { margin-top: 36px; } .home-ao .clip video { aspect-ratio: 858 / 1064; } .home-ao figcaption { padding: 0; } .home-ao .play { position: static; margin: 16px auto 0; } }
     @media (max-width: 734px) { .home-ed-points { grid-template-columns: 1fr 1fr; gap: 20px 16px; } }
   </style>
 </head>
@@ -79,6 +93,21 @@
     <li><b>Flags issues</b>Mic cut-outs, clipping and strong language, marked for you.</li>
     <li><b>Stays on your device</b>Your client's footage never leaves it.</li>
   </ul>
+</section>
+
+<section class="hero dark home-ao" id="autoop" aria-labelledby="ao-h">
+  <a class="who" href="/autoop/" data-rise><img src="/static/autoop/icon.png" alt="" width="64" height="64"><span>AutoOp</span></a>
+  <h2 class="h1" id="ao-h" data-rise style="--i:1">More angles from the shot you already have.</h2>
+  <p class="sub" data-rise style="--i:2"><span class="line">AutoOp takes a wide recording and gives you close-ups that follow the action.</span><strong class="line">Coming soon to the Mac App Store. $9.99.</strong></p>
+  <div class="pills" data-rise style="--i:3">
+    <a class="pill" href="/autoop/">See AutoOp</a>
+    <a class="pill ghost" href="/autoop/#signup">Tell me when it's out</a>
+  </div>
+  <!-- DEMO: the same files as the AutoOp page, in /static/autoop/demo/ (AI-made presenter, Google Flow). Swap them there, or take out this figure -->
+  <figure class="clip" data-rise>
+    <a href="/autoop/"><video muted loop playsinline preload="none" poster="/static/autoop/demo/app.jpg" data-wide="/static/autoop/demo/app" data-tall="/static/autoop/demo/app-tall" aria-label="AutoOp playing a recording. The wide shot has a red box that follows a presenter across the stage, next to the waist-up shot that comes out of it."></video></a>
+    <figcaption>The presenter is AI-generated, and the footage was enlarged to 4K before it went into AutoOp. The tracking is AutoOp's own.</figcaption><button class="play" type="button" aria-label="Pause the video"><svg class="hold" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="4.5" height="14" rx="1"/><rect x="11.5" y="3" width="4.5" height="14" rx="1"/></svg><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8a.8.8 0 0 0-1.2.7z"/></svg></button>
+  </figure>
 </section>
 
 <section class="sec" id="apps" aria-labelledby="apps-h">
@@ -197,6 +226,20 @@
       note.textContent = words[state];
       paint();
     }));
+
+    // The AutoOp demo: a silent loop that plays only while on screen, with a taller cut for phones.
+    document.querySelectorAll('.home-ao .clip').forEach(fig => {
+      const v = fig.querySelector('video'), b = fig.querySelector('.play'), small = matchMedia('(max-width: 734px)');
+      let want = !matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false;
+      const go = () => { if (want && seen) v.play().catch(e => { if (e.name === 'NotAllowedError') { want = false; mark(); } }); else v.pause(); };
+      const mark = () => { b.classList.toggle('off', !want); b.setAttribute('aria-label', want ? 'Pause the video' : 'Play the video'); };
+      const src = () => { const s = small.matches ? v.dataset.tall : v.dataset.wide; v.poster = s + '.jpg'; v.src = s + '.mp4'; go(); };
+      v.muted = true;
+      b.addEventListener('click', () => { want = !want; mark(); go(); });
+      small.addEventListener('change', src);
+      new IntersectionObserver(l => { seen = l[l.length - 1].isIntersecting; go(); }).observe(fig);
+      mark(); src();
+    });
 
     // A link to a question opens it.
     function openAsked() { const d = location.hash && document.querySelector('details' + location.hash); if (d) d.open = true; }
