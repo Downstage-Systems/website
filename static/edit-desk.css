@@ -33,14 +33,14 @@
 .trim { max-width: 1024px; margin: 0 auto; background: var(--panel); border: 1px solid var(--edge); border-radius: 28px; padding: 28px; }
 .trim .ed-seg { margin: 0 auto 26px; }
 .wave { position: relative; display: flex; align-items: center; height: 230px; padding: 0 2px; }
-.wave i { flex: 1 1 0; min-width: 0; height: calc(var(--h) * 34%); min-height: 2px; margin: 0 .5px; border-radius: 3px; background: linear-gradient(#FF7A59, #FFC145 50%, #FF7A59); transition: flex-grow .9s var(--ease), height .9s var(--ease), margin .9s var(--ease), opacity .5s; }
+.wave i { flex: 1 1 0; min-width: 0; height: calc(var(--h) * 34%); min-height: 2px; margin: 0 .5px; border-radius: 3px; background: linear-gradient(#69C9D9, #93FFB8 50%, #69C9D9); transition: flex-grow .9s var(--ease), height .9s var(--ease), margin .9s var(--ease), opacity .5s; }
 .wave i.out { background: #5a5064; }
 .wave i.cut { background: #ff7a7f; height: 100%; border-radius: 0; margin: 0; opacity: .34; }
 .trim.after .wave i { height: calc(var(--h) * 92%); }
 .trim.after .wave i.out, .trim.after .wave i.cut { flex-grow: 0; margin: 0; opacity: 0; }
 .marks { position: relative; height: 34px; margin-bottom: 8px; transition: opacity .3s; font-size: 13px; font-weight: 600; }
 .trim.after .marks { opacity: 0; }
-.marks span { position: absolute; padding: 4px 10px; border-radius: 8px; white-space: nowrap; background: var(--amber); color: #201300; }
+.marks span { position: absolute; padding: 4px 10px; border-radius: 8px; white-space: nowrap; background: #45F585; color: #052412; }
 .marks .m-cut { background: #ff9a9e; color: #2b0508; transform: translateX(-50%); }
 .marks .m-end { transform: translateX(-100%); }
 .sums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
@@ -78,7 +78,7 @@
 @media (max-width: 1000px) { .flags { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .flags { grid-template-columns: 1fr; } }
 .sugline { position: relative; height: 54px; margin: 46px 0 6px; border-radius: 12px; background: repeating-linear-gradient(90deg, #3a2d47 0 3px, transparent 3px 7px) center / 100% 46% no-repeat, #211A2A; }
-.sugline b { position: absolute; top: 0; bottom: 0; border-radius: 8px; box-shadow: inset 0 0 0 2px var(--amber); background: rgba(255, 193, 69, .08); }
+.sugline b { position: absolute; top: 0; bottom: 0; border-radius: 8px; box-shadow: inset 0 0 0 2px #45F585; background: rgba(69, 245, 133, .08); }
 .sugline i { position: absolute; top: -4px; bottom: 0; width: 2px; background: #8FD3FF; font-style: normal; }
 .sugline i.e { background: var(--violet); }
 .sugline em { position: absolute; left: 0; bottom: 100%; padding: 2px 8px; border-radius: 6px 6px 6px 0; background: #8FD3FF; color: #06202e; font-size: 12px; font-weight: 600; font-style: normal; white-space: nowrap; }
