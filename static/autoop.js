@@ -4,6 +4,7 @@
   const fit = c => { const k = Math.min(2, devicePixelRatio || 1), w = Math.round(Math.min(c.clientWidth * k, 2000)), h = Math.round(w * 9 / 16); if (w && c.width !== w) { c.width = w; c.height = h; } return c.getContext('2d'); };
   const stage = $('stage'), places = [...document.querySelectorAll('canvas[data-place]')];
 
+  if (!stage) { const still = () => places.forEach(c => S.place(fit(c), c.dataset.place)); addEventListener('resize', still); (document.fonts ? document.fonts.ready : Promise.resolve()).then(still); }
   if (stage) {
     const walk = S.scene('talk'), x = walk.people[0].x, a = S.shot('talk', 'waist'), b = S.shot('talk', 'toe'), play = $('play');
     let on = !matchMedia('(prefers-reduced-motion: reduce)').matches, seen = true, at = 520, last = 0, stale = true;
@@ -40,5 +41,20 @@
     fetch('https://assets.mailerlite.com/jsonp/2501298/forms/192577505529431556/subscribe', { method: 'POST', mode: 'no-cors', body })
       .then(() => { form.reset(); ok.textContent = 'You\'re on the list.'; })
       .catch(() => { ok.textContent = 'Something went wrong. Email hello@downstage.systems and we\'ll add you.'; });
+  });
+
+  // The demo videos: silent loops that play only while on screen, with a taller cut for phones where there is one.
+  const small = matchMedia('(max-width: 734px)'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.clip').forEach(fig => {
+    const v = fig.querySelector('video'), b = fig.querySelector('.play');
+    let want = !calm, seen = false;
+    const src = () => { const s = (small.matches && v.dataset.tall) || v.dataset.wide; v.poster = s + '.jpg'; v.src = s + '.mp4'; go(); };
+    const go = () => { if (want && seen) v.play().catch(e => { if (e.name === 'NotAllowedError') { want = false; mark(); } }); else v.pause(); };
+    const mark = () => { b.classList.toggle('off', !want); b.setAttribute('aria-label', want ? 'Pause the video' : 'Play the video'); };
+    v.muted = true;
+    b.addEventListener('click', () => { want = !want; mark(); go(); });
+    small.addEventListener('change', src);
+    new IntersectionObserver(l => { seen = l[l.length - 1].isIntersecting; go(); }).observe(fig);
+    mark(); src();
   });
 }

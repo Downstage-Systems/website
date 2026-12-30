@@ -68,3 +68,10 @@
 }
 @media (max-width: 480px) { .crew { grid-template-columns: minmax(0, 1fr); } .sizes h3 { font-size: 21px; } .sizes p { font-size: 15px; } }
 @media (prefers-reduced-motion: reduce) { .meters i::before { animation: none; transform: scaleX(.5); } }
+
+/* the demo videos */
+.clip .frame{position:relative;border-radius:20px;overflow:hidden;background:#0B0C12;box-shadow:0 0 0 1px var(--edge),0 40px 90px rgba(0,0,0,.5)}
+.clip video{display:block;width:100%;height:auto}.clip.app{max-width:1240px}.clip.app .frame{border-radius:14px}.clip.app video{aspect-ratio:2400/1500}.clip.app figcaption{padding:0 60px}.clip.app small{max-width:640px;margin-inline:auto}.clip.solo{max-width:640px}.clip.solo video{aspect-ratio:16/9}
+.clip figcaption{text-align:center}
+.clip .play{top:auto;bottom:14px;right:14px}.clip.app .play{bottom:auto;right:0;top:auto;margin-top:-64px;background:#26282C}.clip small{display:block;margin-top:6px;font-size:14px;color:var(--dim)}
+@media (max-width:734px){.clip.app video{aspect-ratio:858/1064}.clip.app figcaption{padding:0}.clip.app .play{position:static;margin:16px auto 0}}
