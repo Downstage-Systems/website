@@ -31,7 +31,9 @@
     .home-ed .who img { width: 56px; height: 56px; border-radius: 13px; }
     .home-ed .pill { background: #FFC145; border-color: #FFC145; color: #201300; }
     .home-ed .pill.ghost { background: none; border-color: #FFC145; color: #FFC145; }
-    .home-ed .sub .line { display: block; }
+    .home-ed .sub { margin-bottom: 18px; } .home-ed .sub strong { display: block; margin-bottom: 8px; } .home-ed .sub .line { display: block; text-wrap: balance; }
+    .home-ed .avail { margin: 0 auto 28px; padding: 0 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; font-size: 14px; line-height: 1.2; color: #FFC145; } .home-ed .avail span { white-space: nowrap; padding: 7px 14px; border-radius: 980px; background: rgba(255, 193, 69, .1); box-shadow: inset 0 0 0 1px rgba(255, 193, 69, .45); }
+    @media (max-width: 374px) { .home-ed .avail { font-size: 13px; padding: 0 10px; } }
     .home-ed .clip { max-width: 1024px; margin: 48px auto 0; position: relative; }
     .home-ed .clip a { display: block; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px #3A3144, 0 40px 90px rgba(0,0,0,.5); }
     .home-ed .clip video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; background: #15101B; }
@@ -42,7 +44,7 @@
     .home-ao .who { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 18px; color: #F5F5F7; font-weight: 600; font-size: 19px; text-decoration: none; }
     .home-ao .who img { width: 56px; height: 56px; }
     .home-ao .h1 { text-wrap: balance; max-width: 900px; margin-inline: auto; }
-    .home-ao .sub { color: #A9ADB4; } .home-ao .sub .line { display: block; text-wrap: balance; }
+    .home-ao .sub { color: #A9ADB4; } .home-ao .sub .line { display: block; text-wrap: balance; } .home-ao .sub strong.line { margin-top: 8px; }
     .home-ao .pill { background: #FF5C47; border-color: #FF5C47; color: #1C0703; }
     .home-ao .pill.ghost { background: none; border-color: #FF8A7A; color: #FF8A7A; }
     .home-ao .clip { max-width: 1120px; margin: 48px auto 0; position: relative; }
@@ -81,7 +83,9 @@
 <section class="hero dark home-ed" aria-labelledby="home-h">
   <a class="who" href="/edit-desk/" data-rise><img src="/static/edit-desk/icon.png" alt="" width="64" height="64"><span>Edit Desk</span></a>
   <h1 id="home-h" data-rise style="--i:1">From drive to done.</h1>
-  <p class="sub" data-rise style="--i:2"><strong>Streamline your deliverables.</strong><span class="line">Trim a recorded talk, fix its sound and hand it back.</span><span class="line">For iPad and iPhone, coming to the App Store. Edit Desk Pro for Mac: coming soon.</span></p>
+  <p class="sub" data-rise style="--i:2"><strong>Streamline your deliverables.</strong><span class="line">Trim a recorded talk, fix its sound and hand it back.</span></p>
+  <!-- At launch, the App Store badge goes here in place of the first label -->
+  <p class="avail" data-rise style="--i:2"><span>iPad and iPhone: coming to the App Store</span><span>Edit Desk Pro for Mac: coming soon</span></p>
   <div class="pills" data-rise style="--i:3">
     <a class="pill" href="/edit-desk/">See Edit Desk</a>
     <a class="pill ghost" href="/edit-desk/#signup">Tell me when it's out</a>
